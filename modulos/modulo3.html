@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Módulo 3: Multiplicação e Divisão - A √Raiz do Estudo</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/modulos.css">
+    <link rel="stylesheet" href="../css/modulo2.css">
+    <link rel="stylesheet" href="../css/modulo3.css">
+    <script src="../js/script.js" defer></script>
+    <script src="../js/modulos.js" defer></script>
+    <script src="../js/modulo3Interacao.js" defer></script>
+</head>
+<body class="pagina-modulo">
+    <header>
+        <input type="search" placeholder="Pesquisar ramos, folhas ou raízes..." id="pesquisar">
+        <a href="../index.html" class="logo">
+            <h1>A √Raiz do Estudo</h1>
+        </a>
+        <div></div>
+    </header>
+
+    <main class="modulo-main">
+        <div class="modulo-quadro" data-paginas="4">
+            <nav class="modulo-abas" role="tablist" aria-label="Etapas do Módulo 2">
+                <button type="button" class="aba-btn ativa" id="aba-btn-teoria" role="tab" aria-selected="true" aria-controls="painel-teoria">
+                    Teoria
+                </button>
+                <button type="button" class="aba-btn" id="aba-btn-exercicios" role="tab" aria-selected="false" aria-controls="painel-exercicios">
+                    Exercícios
+                </button>
+            </nav>
+
+            <div id="painel-teoria" class="painel-aba ativo" role="tabpanel" aria-labelledby="aba-btn-teoria">
+                <div class="modulo-conteudo">
+                    <section class="pagina ativa">
+                        <div class="teoria">
+                            <div class="teoria-texto">
+                                <h2>Multiplicação</h2>
+                                <p>Pode ser visto como uma série de adições, o resultado é chamado de <strong>produto</strong>.</p>
+                                <div class="exemplo-operacao-box">
+                                    2 x 3 = 3 + 3 = 6 (Duas vezes três significa somar <strong>3 duas vezes!</strong>)
+                                </div>
+                                <p>A seguir veremos a explicação da regra dos sinais.</p>
+                            </div>
+                            <div class="teoria-imagem">
+                                <img src="../img/multiplicacao.png" alt="Símbolo da multiplicação, terceira operação fundamental da matemática." width="140px">
+                                <label for="Sinal de vezes (x), símbolo da multiplicação."></label>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="pagina">
+                        <div class="teoria-imagem">
+                            <div class="exemplo-operacao-box" style="display: flex;">
+                                <img src="../img/soma.png" alt="Símbolo da adição, primeira operação fundamental da matemática." width="100px">
+                                <img src="../img/multiplicacao.png" alt="Símbolo da multiplicação, terceira operação fundamental da matemática." width="100px">
+                                <img src="../img/soma.png" alt="Símbolo da adição, primeira operação fundamental da matemática." width="100px">
+                                <img src="../img/igual.png" alt="Símbolo de igual." width="100px">
+                                <img src="../img/soma.png" alt="Símbolo da adição, primeira operação fundamental da matemática." width="100px">
+                            </div>
+                            <label>Multiplicação entre dois números positivos concede um produto positivo.</label>
+                            <div class="exemplo-operacao-box" style="display: flex;">
+                                <img src="../img/soma.png" alt="Símbolo da adição, primeira operação fundamental da matemática." width="100px">
+                                <img src="../img/multiplicacao.png" alt="Símbolo da multiplicação, terceira operação fundamental da matemática." width="100px">
+                                <img src="../img/subtracao.png" alt="Simbolo da subtração, segunda operação fundamental da matemática" width="100px">
+                                <img src="../img/igual.png" alt="Símbolo de igual." width="100px">
+                                <img src="../img/subtracao.png" alt="Simbolo da subtração, segunda operação fundamental da matemática" width="100px">
+                            </div>
+                            <label>Multiplicação entre dois números de sinais opostos concede um produto negativo.</label>
+                            <div class="exemplo-operacao-box" style="display: flex;">
+                                <img src="../img/subtracao.png" alt="Simbolo da subtração, segunda operação fundamental da matemática" width="100px">
+                                <img src="../img/multiplicacao.png" alt="Símbolo da multiplicação, terceira operação fundamental da matemática." width="100px">
+                                <img src="../img/subtracao.png" alt="Simbolo da subtração, segunda operação fundamental da matemática" width="100px">
+                                <img src="../img/igual.png" alt="Símbolo de igual." width="100px">
+                                <img src="../img/soma.png" alt="Símbolo da adição, primeira operação fundamental da matemática." width="100px">
+                            </div>
+                            <label>Multiplicação entre dois números negativos concede um produto positivo.</label>
+                        </div>
+                        <div class="teoria-texto">
+                            <p>Se tiver mais de dois números em uma multiplicação e estiver com dúvida, dá sempre para reduzir ela em dois números.</p>
+                            <div class="exemplo-operacao-box">
+                                <p>3 x (-4) x 2</p>
+                                <p>(-12) x 2</p>
+                                <p>-24</p>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="pagina">
+                        <div class="teoria">
+                            <div class="teoria-texto">
+                                <h2>Divisão</h2>
+                                <p>Um pão pode ser cortado por diversas partes, ou uma quantidade de dinheiro ser <strong>dividida</strong> para diversas pessoas.</p>
+                                <p>O <strong>quociente</strong> é o nome que se dá ao resultado da divisão, e é justamente ela que diz quantas fatia de pão cada um recebe ou quanto de dinheiro cada um recebeu.</p>
+                                <p>Como a divisão é considerada uma operação inversa da multiplicação, a regra dos sinais é considerada a mesma.</p>
+                            </div>
+                            <div class="teoria-imagem">
+                                <img src="../img/divisao.png" alt="Símbolo da divisão, quarta operação fundamental da matemática." width="140px">
+                                <label for="">Sinal da divisão</label>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="pagina">
+                        <div class="interacao" style="display: flex; flex-direction: column;">
+                            <img src="../img/cofre.png" alt="Símbolo de um porquinho, simbolizando um cofrinho.">
+                            <div id="cofre">
+                                <img src="../img/moeda.png" alt="Moeda" class="moeda">
+                                <img src="../img/moeda.png" alt="Moeda" class="moeda">
+                                <img src="../img/moeda.png" alt="Moeda" class="moeda">
+                                <img src="../img/moeda.png" alt="Moeda" class="moeda">
+                                <img src="../img/moeda.png" alt="Moeda" class="moeda">
+                                <img src="../img/moeda.png" alt="Moeda" class="moeda">
+                                <img src="../img/moeda.png" alt="Moeda" class="moeda">
+                                <img src="../img/moeda.png" alt="Moeda" class="moeda">
+                                <img src="../img/moeda.png" alt="Moeda" class="moeda">
+                                <img src="../img/moeda.png" alt="Moeda" class="moeda">
+                            </div>
+                        </div>
+                    </section>
+                </div>
+
+                <div class="modulo-botoes">
+                    <button type="button" id="btn-voltar">Voltar</button>
+                    <span id="indicador-pagina" class="indicador-pagina">Página 1 de 4</span>
+                    <button type="button" id="btn-avancar">Avançar</button>
+                </div>
+            </div>
+
+            <div id="painel-exercicios" class="painel-aba" role="tabpanel" aria-labelledby="aba-btn-exercicios">
+                <div class="exercicios-wrapper">
+                    
+                </div>
+            </div>
+        </div>
+    </main>
+</body>
+</html>
