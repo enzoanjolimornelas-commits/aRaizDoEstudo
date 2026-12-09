@@ -1,8 +1,5 @@
 # A √Raiz do Estudo
 
-![GitHub repo size](https://img.shields.io/github/repo-size/enzoanjolimornelas-commits/aRaizDoEstudo?style=for-the-badge)
-![GitHub language count](https://img.shields.io/github/languages/count/enzoanjolimornelas-commits/aRaizDoEstudo?style=for-the-badge)
-
 <img src="imagem.png" alt="Tela inicial do projeto A Raiz do Estudo apresentando uma árvore com módulos nas raízes">
 
 > Plataforma web de cursos interativos e lúdicos de matemática voltada inicialmente ao Ensino Fundamental (com expansão planejada para o Ensino Médio e Superior). A estilização é inspirada na natureza, organizando a sequência de módulos como as raízes de uma árvore e unindo teoria, história da matemática, jogos e foco em acessibilidade.
