@@ -22,8 +22,8 @@
     </header>
 
     <main class="modulo-main">
-        <div class="modulo-quadro" data-paginas="4">
-            <nav class="modulo-abas" role="tablist" aria-label="Etapas do Módulo 2">
+        <div class="modulo-quadro" data-paginas="7">
+            <nav class="modulo-abas" role="tablist" aria-label="Etapas do Módulo 3">
                 <button type="button" class="aba-btn ativa" id="aba-btn-teoria" role="tab" aria-selected="true" aria-controls="painel-teoria">
                     Teoria
                 </button>
@@ -35,55 +35,218 @@
             <div id="painel-teoria" class="painel-aba ativo" role="tabpanel" aria-labelledby="aba-btn-teoria">
                 <div class="modulo-conteudo">
                     <section class="pagina ativa">
-                        <div class="teoria">
-                            <div class="teoria-texto">
-                                <h2>Multiplicação</h2>
-                                <p>Pode ser visto como uma série de adições, o resultado é chamado de <strong>produto</strong>.</p>
-                                <div class="exemplo-operacao-box">
-                                    2 x 3 = 3 + 3 = 6 (Duas vezes três significa somar <strong>3 duas vezes!</strong>)
+                        <div class="picnic-secao">
+                            <div class="pascalina-cabecalho">
+                                <h2>Quantas cadeiras tem este cinema?</h2>
+                                <p>Antes de qualquer conta, olhe a sala abaixo. Você pode contar as cadeiras <strong>uma por uma</strong> (clique nelas) ou descobrir um <strong>jeito mais rápido</strong>.</p>
+                            </div>
+
+                            <div class="cinema-palco">
+                                <div class="cinema-tela">Tela do cinema</div>
+                                <div class="cinema-sala" id="cena-cinema" data-fileiras="4" data-por-fileira="6" aria-label="Sala de cinema com fileiras de cadeiras"></div>
+                                <div class="cinema-status">
+                                    <span>Cadeiras contadas: <strong id="cinema-contagem">0</strong></span>
+                                    <button type="button" id="btn-cinema-rapido" class="btn-destaque-modulo">Mostrar o jeito rápido</button>
                                 </div>
-                                <p>A seguir veremos a explicação da regra dos sinais.</p>
-                            </div>
-                            <div class="teoria-imagem">
-                                <img src="../img/multiplicacao.png" alt="Símbolo da multiplicação, terceira operação fundamental da matemática." width="140px">
-                                <label for="Sinal de vezes (x), símbolo da multiplicação."></label>
+                                <div class="cinema-revelacao" id="cinema-revelacao" hidden>
+                                    <p class="revelacao-linha">Cada fileira tem <strong>6</strong> cadeiras e são <strong>4</strong> fileiras iguais.</p>
+                                    <p class="revelacao-conta">6 + 6 + 6 + 6 = 24</p>
+                                    <p class="revelacao-conta revelacao-destaque">4 × 6 = 24</p>
+                                    <p class="revelacao-linha">Em vez de somar o mesmo número várias vezes, a <strong>multiplicação</strong> economiza essas contagens repetidas.</p>
+                                    <p class="revelacao-linha">E se <strong>24 pessoas</strong> chegarem e precisarem sentar <strong>igualmente</strong> nas 4 fileiras? A <strong>divisão</strong> desfaz o total em partes: <strong>24 ÷ 4 = 6</strong> pessoas em cada fileira.</p>
+                                </div>
                             </div>
                         </div>
                     </section>
 
                     <section class="pagina">
-                        <div class="teoria-imagem">
-                            <div class="exemplo-operacao-box" style="display: flex;">
-                                <img src="../img/soma.png" alt="Símbolo da adição, primeira operação fundamental da matemática." width="100px">
-                                <img src="../img/multiplicacao.png" alt="Símbolo da multiplicação, terceira operação fundamental da matemática." width="100px">
-                                <img src="../img/soma.png" alt="Símbolo da adição, primeira operação fundamental da matemática." width="100px">
-                                <img src="../img/igual.png" alt="Símbolo de igual." width="100px">
-                                <img src="../img/soma.png" alt="Símbolo da adição, primeira operação fundamental da matemática." width="100px">
+                        <div class="picnic-secao">
+                            <div class="pascalina-cabecalho">
+                                <h2>Multiplicação: desenho, soma e conta lado a lado</h2>
+                                <p>A multiplicação pode ser vista como uma <strong>série de adições</strong> do mesmo número. Use os botões para mudar a quantidade de grupos e de estrelas em cada grupo e veja as três formas de mostrar a mesma ideia.</p>
                             </div>
-                            <label>Multiplicação entre dois números positivos concede um produto positivo.</label>
-                            <div class="exemplo-operacao-box" style="display: flex;">
-                                <img src="../img/soma.png" alt="Símbolo da adição, primeira operação fundamental da matemática." width="100px">
-                                <img src="../img/multiplicacao.png" alt="Símbolo da multiplicação, terceira operação fundamental da matemática." width="100px">
-                                <img src="../img/subtracao.png" alt="Simbolo da subtração, segunda operação fundamental da matemática" width="100px">
-                                <img src="../img/igual.png" alt="Símbolo de igual." width="100px">
-                                <img src="../img/subtracao.png" alt="Simbolo da subtração, segunda operação fundamental da matemática" width="100px">
+
+                            <div class="lado-a-lado">
+                                <div class="lado-coluna lado-desenho">
+                                    <span class="lado-titulo">Desenho</span>
+                                    <div id="montador-teoria" class="montador-grupos"></div>
+                                </div>
+                                <div class="lado-coluna">
+                                    <span class="lado-titulo">Soma repetida</span>
+                                    <p class="lado-conta" id="teoria-soma-repetida">4 + 4 + 4 = 12</p>
+                                    <span class="lado-titulo">Multiplicação</span>
+                                    <div class="lado-conta lado-conta-destaque">
+                                        <span id="teoria-multiplicacao">3 × 4 = 12</span>
+                                        <img src="../img/multiplicacao.png" alt="Sinal de vezes, símbolo da multiplicação" class="sinal-mini">
+                                    </div>
+                                    <p class="lado-leitura" id="teoria-leitura">3 grupos de 4 estrelas: 3 vezes 4 é igual a 12.</p>
+                                    <button type="button" id="btn-trocar-ordem" class="btn-secundario-modulo">Trocar a ordem</button>
+                                </div>
                             </div>
-                            <label>Multiplicação entre dois números de sinais opostos concede um produto negativo.</label>
-                            <div class="exemplo-operacao-box" style="display: flex;">
-                                <img src="../img/subtracao.png" alt="Simbolo da subtração, segunda operação fundamental da matemática" width="100px">
-                                <img src="../img/multiplicacao.png" alt="Símbolo da multiplicação, terceira operação fundamental da matemática." width="100px">
-                                <img src="../img/subtracao.png" alt="Simbolo da subtração, segunda operação fundamental da matemática" width="100px">
-                                <img src="../img/igual.png" alt="Símbolo de igual." width="100px">
-                                <img src="../img/soma.png" alt="Símbolo da adição, primeira operação fundamental da matemática." width="100px">
-                            </div>
-                            <label>Multiplicação entre dois números negativos concede um produto positivo.</label>
                         </div>
-                        <div class="teoria-texto">
-                            <p>Se tiver mais de dois números em uma multiplicação e estiver com dúvida, dá sempre para reduzir ela em dois números.</p>
-                            <div class="exemplo-operacao-box">
-                                <p>3 x (-4) x 2</p>
-                                <p>(-12) x 2</p>
-                                <p>-24</p>
+                    </section>
+
+                    <section class="pagina">
+                        <div class="teoria teoria-vertical">
+                            <div class="teoria texto-com-simbolo">
+                                <div class="teoria-texto">
+                                    <h2>Divisão: a mesma cena, duas perguntas</h2>
+                                    <p>Um pão pode ser cortado em várias partes, ou uma quantidade de dinheiro pode ser <strong>dividida</strong> entre várias pessoas. A divisão serve para <strong>desfazer um total</strong> em partes iguais ou em grupos.</p>
+                                    <p>Com as mesmas <strong>12 estrelas</strong> da página anterior, a divisão responde a duas perguntas diferentes:</p>
+                                </div>
+                                <div class="teoria-imagem">
+                                    <img src="../img/divisao.png" alt="Sinal da divisão" width="120">
+                                    <label>Sinal da divisão (÷).</label>
+                                </div>
+                            </div>
+
+                            <div class="divisao-perguntas">
+                                <div class="divisao-card">
+                                    <h3>Repartir igualmente</h3>
+                                    <p class="divisao-pergunta">Repartindo 12 estrelas em <strong>3 grupos</strong>, quantas ficam em <strong>cada grupo</strong>?</p>
+                                    <div class="cena-estrelas" data-grupos="3" data-por-grupo="4"></div>
+                                    <p class="divisao-conta">12 ÷ 3 = 4 estrelas em cada grupo</p>
+                                </div>
+                                <div class="divisao-card">
+                                    <h3>Formar grupos</h3>
+                                    <p class="divisao-pergunta">Formando grupos de <strong>4 estrelas</strong>, quantos <strong>grupos cabem</strong> em 12?</p>
+                                    <div class="cena-estrelas" data-grupos="3" data-por-grupo="4"></div>
+                                    <p class="divisao-conta">12 ÷ 4 = 3 grupos</p>
+                                </div>
+                            </div>
+                            <p class="divisao-nota">O resultado da divisão se chama <strong>quociente</strong>: é ele que diz quantas fatias de pão cada um recebe ou quanto dinheiro cada pessoa ganhou. Como a divisão é a operação <strong>inversa</strong> da multiplicação, 3 × 4 = 12 já nos conta que 12 ÷ 3 = 4 e 12 ÷ 4 = 3.</p>
+                        </div>
+                    </section>
+
+                    <section class="pagina">
+                        <div class="picnic-secao">
+                            <div class="pascalina-cabecalho">
+                                <h2>O Cofrinho da Divisão</h2>
+                                <p>Escolha como dividir as moedas do cofrinho. Em <strong>Repartir igualmente</strong>, cada pessoa recebe uma moeda por vez. Em <strong>Formar grupos</strong>, cada pessoa recebe um grupo inteiro de moedas. O que não der para dividir fica no cofrinho: é o <strong>resto</strong>.</p>
+                            </div>
+
+                            <div class="cofrinho-palco" id="cofrinho-palco">
+                                <div class="cofrinho-modos" role="group" aria-label="Forma de dividir">
+                                    <button type="button" class="cofrinho-modo-btn ativo" data-modo="repartir" aria-pressed="true">Repartir igualmente</button>
+                                    <button type="button" class="cofrinho-modo-btn" data-modo="grupos" aria-pressed="false">Formar grupos</button>
+                                </div>
+
+                                <div class="cofrinho-controles">
+                                    <div class="controle-contador">
+                                        <span class="controle-rotulo">Moedas no cofrinho</span>
+                                        <div class="controle-botoes">
+                                            <button type="button" class="btn-contador" id="btn-cofrinho-total-menos" aria-label="Diminuir moedas">-</button>
+                                            <strong class="controle-valor" id="cofrinho-total">13</strong>
+                                            <button type="button" class="btn-contador" id="btn-cofrinho-total-mais" aria-label="Aumentar moedas">+</button>
+                                        </div>
+                                    </div>
+                                    <div class="controle-contador">
+                                        <span class="controle-rotulo" id="cofrinho-rotulo-divisor">Pessoas</span>
+                                        <div class="controle-botoes">
+                                            <button type="button" class="btn-contador" id="btn-cofrinho-divisor-menos" aria-label="Diminuir">-</button>
+                                            <strong class="controle-valor" id="cofrinho-divisor">3</strong>
+                                            <button type="button" class="btn-contador" id="btn-cofrinho-divisor-mais" aria-label="Aumentar">+</button>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="cofrinho-area">
+                                    <div class="cofre-caixa" id="cofre-caixa">
+                                        <div class="cofre-topo">
+                                            <img src="../img/cofre.png" alt="Cofrinho em forma de porquinho" class="cofre-img">
+                                            <span class="cofre-rotulo">Cofrinho: <strong id="cofre-restantes">13</strong></span>
+                                        </div>
+                                        <div id="cofre" class="cofre-moedas"></div>
+                                    </div>
+                                    <div class="cofrinho-pessoas" id="cofrinho-pessoas"></div>
+                                </div>
+
+                                <div class="cofrinho-acoes">
+                                    <button type="button" id="btn-cofrinho-passo" class="btn-destaque-modulo">Dar uma moeda</button>
+                                    <button type="button" id="btn-cofrinho-tudo" class="btn-secundario-modulo">Dividir tudo</button>
+                                    <button type="button" id="btn-cofrinho-recomecar" class="btn-mini-pascalina">Recomeçar</button>
+                                </div>
+                                <p class="discP" id="cofrinho-resultado">13 moedas no cofrinho para repartir entre 3 pessoas.</p>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="pagina">
+                        <div class="teoria teoria-vertical">
+                            <div class="teoria-texto vocab-intro">
+                                <h2>Os nomes de cada parte da conta</h2>
+                                <p>Não precisa decorar agora. Veja os nomes aparecendo dentro de exemplos que você já conhece:</p>
+                            </div>
+
+                            <div class="vocab-exemplos">
+                                <div class="vocab-exemplo">
+                                    <h3>Na multiplicação</h3>
+                                    <div class="vocab-conta">
+                                        <span class="vocab-termo"><strong>3</strong><small>fator</small></span>
+                                        <span class="vocab-sinal">×</span>
+                                        <span class="vocab-termo"><strong>4</strong><small>fator</small></span>
+                                        <span class="vocab-sinal">=</span>
+                                        <span class="vocab-termo vocab-resultado"><strong>12</strong><small>produto</small></span>
+                                    </div>
+                                    <div class="cena-estrelas" data-grupos="3" data-por-grupo="4"></div>
+                                    <p>Os números que multiplicamos são os <strong>fatores</strong> (3 grupos e 4 estrelas em cada um). O resultado, 12, é o <strong>produto</strong>.</p>
+                                </div>
+
+                                <div class="vocab-exemplo">
+                                    <h3>Na divisão</h3>
+                                    <div class="vocab-conta">
+                                        <span class="vocab-termo"><strong>14</strong><small>dividendo</small></span>
+                                        <span class="vocab-sinal">÷</span>
+                                        <span class="vocab-termo"><strong>4</strong><small>divisor</small></span>
+                                        <span class="vocab-sinal">=</span>
+                                        <span class="vocab-termo vocab-resultado"><strong>3</strong><small>quociente</small></span>
+                                        <span class="vocab-termo vocab-resto"><strong>2</strong><small>resto</small></span>
+                                    </div>
+                                    <div class="cena-estrelas" data-grupos="3" data-por-grupo="4" data-soltos="2"></div>
+                                    <p>Dividimos 14 estrelas (<strong>dividendo</strong>) em grupos de 4 (<strong>divisor</strong>). Cabem 3 grupos (<strong>quociente</strong>) e sobram 2 estrelas que não completam outro grupo (<strong>resto</strong>).</p>
+                                    <p class="vocab-prova">Para conferir: 3 × 4 + 2 = 14</p>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="pagina">
+                        <div class="picnic-secao">
+                            <div class="pascalina-cabecalho">
+                                <h2>Antes de avançar</h2>
+                                <p>Três perguntas rápidas para pensar com calma. Não valem pontos: são só para conferir a ideia antes das contas maiores.</p>
+                            </div>
+
+                            <div class="checagem-lista" id="checagem-lista">
+                                <div class="checagem-item" data-correta="b">
+                                    <p class="checagem-pergunta"><strong>1.</strong> O que muda se tivermos <strong>2 grupos de 5</strong> em vez de <strong>5 grupos de 2</strong>?</p>
+                                    <div class="checagem-opcoes">
+                                        <button type="button" class="checagem-opcao" data-opcao="a">O total muda: um dá 10 e o outro dá 7</button>
+                                        <button type="button" class="checagem-opcao" data-opcao="b">O total continua 10, só muda a arrumação dos grupos</button>
+                                        <button type="button" class="checagem-opcao" data-opcao="c">Não é possível fazer 5 grupos de 2</button>
+                                    </div>
+                                    <p class="checagem-feedback" data-certo="Isso! 2 × 5 e 5 × 2 dão 10. Trocar a ordem dos fatores não muda o produto, só a forma de organizar." data-errado="Desenhe os dois casos: 5 + 5 = 10 e 2 + 2 + 2 + 2 + 2 = 10. O total é o mesmo!"></p>
+                                </div>
+
+                                <div class="checagem-item" data-correta="c">
+                                    <p class="checagem-pergunta"><strong>2.</strong> Quando sobra <strong>resto</strong> em uma divisão, o que ele significa?</p>
+                                    <div class="checagem-opcoes">
+                                        <button type="button" class="checagem-opcao" data-opcao="a">Que a conta foi feita errado</button>
+                                        <button type="button" class="checagem-opcao" data-opcao="b">Que cada grupo ganhou mais um</button>
+                                        <button type="button" class="checagem-opcao" data-opcao="c">São os itens que não dão para repartir igualmente ou completar outro grupo</button>
+                                    </div>
+                                    <p class="checagem-feedback" data-certo="Exato! O resto é o que fica sobrando, como as moedas que ficaram no cofrinho." data-errado="Lembre do cofrinho: as moedas que ficaram lá dentro não davam para mais uma rodada igual. Isso é o resto."></p>
+                                </div>
+
+                                <div class="checagem-item" data-correta="a">
+                                    <p class="checagem-pergunta"><strong>3.</strong> Repartir <strong>15 figurinhas</strong> entre <strong>3 amigos</strong> responde a qual pergunta?</p>
+                                    <div class="checagem-opcoes">
+                                        <button type="button" class="checagem-opcao" data-opcao="a">Quantas figurinhas cada amigo recebe</button>
+                                        <button type="button" class="checagem-opcao" data-opcao="b">Quantos amigos cabem em 15</button>
+                                        <button type="button" class="checagem-opcao" data-opcao="c">Quantas figurinhas existem ao todo</button>
+                                    </div>
+                                    <p class="checagem-feedback" data-certo="Muito bem! Repartir igualmente responde quanto fica para cada um: 15 ÷ 3 = 5 figurinhas." data-errado="Quando repartimos igualmente, já sabemos quantos amigos são. A pergunta é quanto cada um recebe: 15 ÷ 3 = 5."></p>
+                                </div>
                             </div>
                         </div>
                     </section>
@@ -91,32 +254,42 @@
                     <section class="pagina">
                         <div class="teoria">
                             <div class="teoria-texto">
-                                <h2>Divisão</h2>
-                                <p>Um pão pode ser cortado por diversas partes, ou uma quantidade de dinheiro ser <strong>dividida</strong> para diversas pessoas.</p>
-                                <p>O <strong>quociente</strong> é o nome que se dá ao resultado da divisão, e é justamente ela que diz quantas fatia de pão cada um recebe ou quanto de dinheiro cada um recebeu.</p>
-                                <p>Como a divisão é considerada uma operação inversa da multiplicação, a regra dos sinais é considerada a mesma.</p>
+                                <h2>Para ir além: a regra dos sinais</h2>
+                                <p>Quando aparecem números negativos, primeiro multiplicamos normalmente e depois olhamos os sinais:</p>
+                                <p><strong>Sinais iguais</strong> dão resultado positivo. <strong>Sinais diferentes</strong> dão resultado negativo.</p>
+                                <p>Se tiver mais de dois números e você ficar com dúvida, dá sempre para reduzir a conta a dois números de cada vez:</p>
+                                <div class="exemplo-operacao-box sinais-passos">
+                                    <p>3 × (-4) × 2</p>
+                                    <p>(-12) × 2</p>
+                                    <p><strong>-24</strong></p>
+                                </div>
+                                <p>Como a divisão é a operação inversa da multiplicação, a regra dos sinais é a mesma para dividir.</p>
                             </div>
-                            <div class="teoria-imagem">
-                                <img src="../img/divisao.png" alt="Símbolo da divisão, quarta operação fundamental da matemática." width="140px">
-                                <label for="">Sinal da divisão</label>
-                            </div>
-                        </div>
-                    </section>
-
-                    <section class="pagina">
-                        <div class="interacao" style="display: flex; flex-direction: column;">
-                            <img src="../img/cofre.png" alt="Símbolo de um porquinho, simbolizando um cofrinho.">
-                            <div id="cofre">
-                                <img src="../img/moeda.png" alt="Moeda" class="moeda">
-                                <img src="../img/moeda.png" alt="Moeda" class="moeda">
-                                <img src="../img/moeda.png" alt="Moeda" class="moeda">
-                                <img src="../img/moeda.png" alt="Moeda" class="moeda">
-                                <img src="../img/moeda.png" alt="Moeda" class="moeda">
-                                <img src="../img/moeda.png" alt="Moeda" class="moeda">
-                                <img src="../img/moeda.png" alt="Moeda" class="moeda">
-                                <img src="../img/moeda.png" alt="Moeda" class="moeda">
-                                <img src="../img/moeda.png" alt="Moeda" class="moeda">
-                                <img src="../img/moeda.png" alt="Moeda" class="moeda">
+                            <div class="teoria-imagem sinais-quadro">
+                                <div class="sinal-linha">
+                                    <img src="../img/soma.png" alt="Mais">
+                                    <img src="../img/multiplicacao.png" alt="vezes">
+                                    <img src="../img/soma.png" alt="mais">
+                                    <img src="../img/igual.png" alt="igual a">
+                                    <img src="../img/soma.png" alt="mais">
+                                </div>
+                                <label>Positivo vezes positivo dá positivo.</label>
+                                <div class="sinal-linha">
+                                    <img src="../img/soma.png" alt="Mais">
+                                    <img src="../img/multiplicacao.png" alt="vezes">
+                                    <img src="../img/subtracao.png" alt="menos">
+                                    <img src="../img/igual.png" alt="igual a">
+                                    <img src="../img/subtracao.png" alt="menos">
+                                </div>
+                                <label>Sinais diferentes dão negativo.</label>
+                                <div class="sinal-linha">
+                                    <img src="../img/subtracao.png" alt="Menos">
+                                    <img src="../img/multiplicacao.png" alt="vezes">
+                                    <img src="../img/subtracao.png" alt="menos">
+                                    <img src="../img/igual.png" alt="igual a">
+                                    <img src="../img/soma.png" alt="mais">
+                                </div>
+                                <label>Negativo vezes negativo dá positivo.</label>
                             </div>
                         </div>
                     </section>
@@ -124,14 +297,59 @@
 
                 <div class="modulo-botoes">
                     <button type="button" id="btn-voltar">Voltar</button>
-                    <span id="indicador-pagina" class="indicador-pagina">Página 1 de 4</span>
+                    <span id="indicador-pagina" class="indicador-pagina">Página 1 de 7</span>
                     <button type="button" id="btn-avancar">Avançar</button>
                 </div>
             </div>
 
             <div id="painel-exercicios" class="painel-aba" role="tabpanel" aria-labelledby="aba-btn-exercicios">
                 <div class="exercicios-wrapper">
-                    
+                    <div class="exercicios-topo">
+                        <div class="exercicios-status">
+                            <span id="exercicio-progresso-texto" class="badge-progresso">Questão 1 de 20</span>
+                            <span id="exercicio-tipo-badge" class="badge-tipo-questao">Montando Grupos</span>
+                            <span id="exercicio-placar" class="badge-placar">Acertos: 0 / 20</span>
+                        </div>
+                        <div class="exercicios-trilha" id="exercicios-trilha" aria-label="Navegação pelas 20 questões"></div>
+                    </div>
+
+                    <div class="exercicio-card" id="exercicio-card">
+                        <h3 id="exercicio-titulo" class="exercicio-titulo">Questão 1</h3>
+                        <p id="exercicio-enunciado" class="exercicio-enunciado"></p>
+
+                        <div id="exercicio-quadro-visual" class="exercicio-quadro-visual" style="display: none;"></div>
+
+                        <div id="exercicio-grupos-area" class="exercicio-pascalina-area exercicio-grupos-area" style="display: none;">
+                            <div class="exercicio-pascalina-instrucao">
+                                <span id="exercicio-grupos-dica">Use os botões para montar os grupos!</span>
+                                <button type="button" id="btn-resetar-grupos-ex" class="btn-mini-pascalina">Recomeçar montagem</button>
+                            </div>
+                            <div id="montador-exercicio" class="montador-grupos"></div>
+                            <div class="pascalina-ex-status">
+                                <span>Total montado: <strong id="grupos-ex-total">0</strong></span>
+                                <button type="button" id="btn-responder-grupos" class="btn-destaque-modulo">Responder com os Grupos</button>
+                            </div>
+                        </div>
+
+                        <div id="exercicio-input-box" class="exercicio-input-box" style="display: none;">
+                            <label for="exercicio-input-resposta">Digite sua resposta:</label>
+                            <div class="exercicio-input-linha">
+                                <input type="text" id="exercicio-input-resposta" placeholder="Digite o resultado..." autocomplete="off">
+                                <button type="button" id="btn-verificar-input" class="btn-destaque-modulo">Responder</button>
+                            </div>
+                        </div>
+
+                        <div id="exercicio-opcoes" class="exercicio-opcoes" style="display: none;"></div>
+
+                        <div id="exercicio-feedback-inline" class="exercicio-feedback-inline" style="display: none;"></div>
+
+                        <div id="exercicio-resumo-final" class="exercicio-resumo-final" style="display: none;"></div>
+                    </div>
+
+                    <div class="exercicios-rodape">
+                        <button type="button" id="btn-questao-anterior">← Questão Anterior</button>
+                        <button type="button" id="btn-proxima-questao">Próxima Questão →</button>
+                    </div>
                 </div>
             </div>
         </div>

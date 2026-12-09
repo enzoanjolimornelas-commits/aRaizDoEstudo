@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Módulo 4: Expressões Numéricas - A √Raiz do Estudo</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/modulos.css">
+    <link rel="stylesheet" href="../css/modulo2.css">
+    <link rel="stylesheet" href="../css/modulo4.css">
+    <script src="../js/script.js" defer></script>
+    <script src="../js/modulos.js" defer></script>
+    <script src="../js/modulo4Interacao.js" defer></script>
+</head>
+<body class="pagina-modulo">
+    <header>
+        <input type="search" placeholder="Pesquisar ramos, folhas ou raízes..." id="pesquisar">
+        <a href="../index.html" class="logo">
+            <h1>A √Raiz do Estudo</h1>
+        </a>
+        <div></div>
+    </header>
+
+    <main class="modulo-main">
+        <div class="modulo-quadro" data-paginas="6">
+            <nav class="modulo-abas" role="tablist" aria-label="Etapas do Módulo 4">
+                <button type="button" class="aba-btn ativa" id="aba-btn-teoria" role="tab" aria-selected="true" aria-controls="painel-teoria">
+                    Teoria
+                </button>
+                <button type="button" class="aba-btn" id="aba-btn-exercicios" role="tab" aria-selected="false" aria-controls="painel-exercicios">
+                    Exercícios
+                </button>
+            </nav>
+
+            <div id="painel-teoria" class="painel-aba ativo" role="tabpanel" aria-labelledby="aba-btn-teoria">
+                <div class="modulo-conteudo">
+                    <section class="pagina ativa">
+                        <div class="picnic-secao">
+                            <div class="pascalina-cabecalho">
+                                <h2>O que é uma expressão numérica e por que a ordem importa?</h2>
+                                <p>Uma <strong>expressão numérica</strong> reúne várias operações em uma única escrita. Para que todo mundo chegue ao <strong>mesmo resultado</strong>, a matemática usa um combinado de ordem: <strong>quem vem primeiro</strong> e <strong>como resolver linha por linha</strong>.</p>
+                            </div>
+
+                            <div class="papelaria-palco">
+                                <div class="papelaria-cena">
+                                    <div class="papelaria-item">
+                                        <span class="papelaria-qtd">1 caderno</span>
+                                        <strong class="papelaria-preco">R$ 2</strong>
+                                    </div>
+                                    <span class="papelaria-mais">+</span>
+                                    <div class="papelaria-item">
+                                        <span class="papelaria-qtd">3 canetas</span>
+                                        <strong class="papelaria-preco">R$ 4 cada</strong>
+                                    </div>
+                                    <span class="papelaria-mais">=</span>
+                                    <div class="papelaria-item papelaria-item-expressao">
+                                        <span class="papelaria-qtd">Expressão da compra</span>
+                                        <strong class="papelaria-preco">2 + 3 × 4</strong>
+                                    </div>
+                                </div>
+
+                                <p class="papelaria-pergunta">Teste os dois caminhos abaixo para calcular <strong>2 + 3 × 4</strong> e veja qual deles representa de verdade a compra:</p>
+
+                                <div class="papelaria-caminhos">
+                                    <button type="button" class="caminho-btn" id="btn-caminho-soma" data-caminho="errado">
+                                        <span class="caminho-titulo">Caminho 1: Somar 2 + 3 primeiro</span>
+                                        <span class="caminho-conta">5 × 4 = 20</span>
+                                    </button>
+                                    <button type="button" class="caminho-btn" id="btn-caminho-mult" data-caminho="certo">
+                                        <span class="caminho-titulo">Caminho 2: Multiplicar 3 × 4 primeiro</span>
+                                        <span class="caminho-conta">2 + 12 = 14</span>
+                                    </button>
+                                </div>
+
+                                <div class="papelaria-explicacao" id="papelaria-explicacao">
+                                    Toque em um dos dois caminhos acima para comparar o que acontece com o valor da compra.
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="pagina">
+                        <div class="teoria teoria-vertical">
+                            <div class="pascalina-cabecalho" style="align-self: center;">
+                                <h2>A ordem das operações (sem sinais de associação)</h2>
+                                <p>Quando não há parênteses, colchetes ou chaves, seguimos dois degraus de prioridade — e resolvemos os empates sempre da <strong>esquerda para a direita</strong>.</p>
+                            </div>
+
+                            <div class="prioridade-grade">
+                                <div class="prioridade-card prioridade-nivel-1">
+                                    <span class="prioridade-selo">1º Lugar</span>
+                                    <h3>Multiplicação (×) e Divisão (÷)</h3>
+                                    <p>Têm a <strong>mesma prioridade</strong>: uma não manda mais que a outra. Quando aparecem juntas, faça a que vier <strong>primeiro da esquerda para a direita</strong>.</p>
+                                </div>
+                                <div class="prioridade-card prioridade-nivel-2">
+                                    <span class="prioridade-selo">2º Lugar</span>
+                                    <h3>Adição (+) e Subtração (−)</h3>
+                                    <p>Depois que não houver mais × nem ÷, resolva adições e subtrações na ordem em que aparecem, da <strong>esquerda para a direita</strong>.</p>
+                                </div>
+                            </div>
+
+                            <div class="exemplo-caderno-box">
+                                <div class="exemplo-caderno-topo">
+                                    <strong>Exemplo 1 resolvido linha por linha: 20 − 12 ÷ 3 + 2 × 4</strong>
+                                    <div class="exemplo-caderno-controles">
+                                        <button type="button" class="btn-mini-pascalina" id="btn-ex1-passo">Próximo passo</button>
+                                        <button type="button" class="btn-secundario-modulo" id="btn-ex1-tudo">Ver tudo</button>
+                                    </div>
+                                </div>
+                                <div class="caderno-linhas" id="exemplo1-linhas"></div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="pagina">
+                        <div class="picnic-secao">
+                            <div class="pascalina-cabecalho">
+                                <h2>Caderno Interativo: Quem vem primeiro?</h2>
+                                <p>Escolha uma expressão abaixo e <strong>clique no sinal da operação</strong> que deve ser feita primeiro em cada linha. O caderno reescreve o restante automaticamente!</p>
+                            </div>
+
+                            <div class="resolvedor-palco">
+                                <div class="resolvedor-seletor" id="seletor-sem-sinais" role="group" aria-label="Escolha uma expressão sem sinais de associação"></div>
+                                <div class="caderno-folha" id="caderno-sem-sinais"></div>
+                                <div class="resolvedor-rodape">
+                                    <span class="resolvedor-dica" id="dica-sem-sinais">Clique no operador que deve ser calculado agora.</span>
+                                    <button type="button" class="btn-mini-pascalina" id="btn-reset-sem-sinais">Recomeçar linha por linha</button>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="pagina">
+                        <div class="teoria teoria-vertical">
+                            <div class="pascalina-cabecalho" style="align-self: center;">
+                                <h2>Sinais de associação: parênteses, colchetes e chaves</h2>
+                                <p>Quando queremos mudar a prioridade natural das contas ou organizar cálculos dentro de outros, resolvemos os blocos <strong>de dentro para fora</strong>:</p>
+                            </div>
+
+                            <div class="camadas-sinais">
+                                <div class="camada-box camada-chaves">
+                                    <span class="camada-ordem">3º Chaves { }</span>
+                                    <div class="camada-box camada-colchetes">
+                                        <span class="camada-ordem">2º Colchetes [ ]</span>
+                                        <div class="camada-box camada-parenteses">
+                                            <span class="camada-ordem">1º Parênteses ( ) — resolvidos primeiro</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="dica-ouro-box">
+                                <strong>Dica de ouro:</strong> Dentro de cada parêntese, colchete ou chave, você continua respeitando a regra de fazer <strong>× e ÷ antes de + e −</strong>. O sinal de associação apenas define qual bloco precisa ser terminado antes de sair dele.
+                            </div>
+
+                            <div class="exemplos-duplos">
+                                <div class="exemplo-mini-card">
+                                    <h3>Exemplo 2: Com parênteses</h3>
+                                    <div class="funil-estatico">
+                                        <p><span class="trecho-foco">(15 − 7)</span> × 3 + 6</p>
+                                        <p><span class="trecho-foco">8 × 3</span> + 6</p>
+                                        <p><span class="trecho-foco">24 + 6</span></p>
+                                        <p class="funil-resultado">30</p>
+                                    </div>
+                                </div>
+                                <div class="exemplo-mini-card">
+                                    <h3>Exemplo 3: Expressão completa</h3>
+                                    <div class="funil-estatico">
+                                        <p>{30 − [4 + (<span class="trecho-foco">8 ÷ 2</span> + 1) × 2]} + 5</p>
+                                        <p>{30 − [4 + (<span class="trecho-foco">4 + 1</span>) × 2]} + 5</p>
+                                        <p>{30 − [4 + <span class="trecho-foco">5 × 2</span>]} + 5</p>
+                                        <p>{30 − [<span class="trecho-foco">4 + 10</span>]} + 5</p>
+                                        <p>{<span class="trecho-foco">30 − 14</span>} + 5</p>
+                                        <p><span class="trecho-foco">16 + 5</span> = <strong class="funil-resultado-inline">21</strong></p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="pagina">
+                        <div class="picnic-secao">
+                            <div class="pascalina-cabecalho">
+                                <h2>Desmontando Camadas: ( ), [ ] e { }</h2>
+                                <p>Agora pratique com sinais de associação! Clique na operação correta dentro do bloco mais interno e veja os parênteses, colchetes e chaves desaparecerem quando cada bloco vira um único número.</p>
+                            </div>
+
+                            <div class="resolvedor-palco">
+                                <div class="resolvedor-seletor" id="seletor-com-sinais" role="group" aria-label="Escolha uma expressão com sinais de associação"></div>
+                                <div class="caderno-folha" id="caderno-com-sinais"></div>
+                                <div class="resolvedor-rodape">
+                                    <span class="resolvedor-dica" id="dica-com-sinais">Comece pelo bloco mais interno!</span>
+                                    <button type="button" class="btn-mini-pascalina" id="btn-reset-com-sinais">Recomeçar linha por linha</button>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="pagina">
+                        <div class="picnic-secao">
+                            <div class="pascalina-cabecalho">
+                                <h2>Como escrever bem no caderno e verificação rápida</h2>
+                                <p>Três cuidados evitam quase todos os erros ao resolver expressões no papel:</p>
+                            </div>
+
+                            <div class="dicas-caderno-grade">
+                                <div class="dica-caderno-card">
+                                    <h3>1. Reescreva a linha inteira</h3>
+                                    <p>Copie os números e sinais que ainda não foram usados na mesma ordem. Evite contas soltas no canto da folha sem saber onde encaixar depois.</p>
+                                </div>
+                                <div class="dica-caderno-card">
+                                    <h3>2. Uma operação por vez</h3>
+                                    <p>Resolver um passo por linha reduz trocas de sinal e distrações, principalmente quando há colchetes e chaves.</p>
+                                </div>
+                                <div class="dica-caderno-card dica-caderno-alerta">
+                                    <h3>3. Não pule para + ou − antes da hora</h3>
+                                    <p>Em <strong>10 − 2 × 3</strong>, fazemos <strong>10 − 6 = 4</strong>. Nunca faça 8 × 3 = 24!</p>
+                                </div>
+                            </div>
+
+                            <div class="checagem-lista" id="checagem-modulo4">
+                                <div class="checagem-item" data-correta="b">
+                                    <p class="checagem-pergunta"><strong>1.</strong> Em <strong>18 ÷ 3 × 2</strong>, qual conta vem primeiro e por quê?</p>
+                                    <div class="checagem-opcoes">
+                                        <button type="button" class="checagem-opcao" data-opcao="a">3 × 2 = 6, porque a multiplicação sempre vem antes da divisão</button>
+                                        <button type="button" class="checagem-opcao" data-opcao="b">18 ÷ 3 = 6, porque ÷ e × têm a mesma prioridade e aparecem nessa ordem da esquerda para a direita</button>
+                                        <button type="button" class="checagem-opcao" data-opcao="c">Tanto faz a ordem, os dois jeitos dão 12</button>
+                                    </div>
+                                    <p class="checagem-feedback" data-certo="Exato! 18 ÷ 3 = 6 e depois 6 × 2 = 12. Se fizéssemos 3 × 2 antes, daria 18 ÷ 6 = 3, que está errado." data-errado="Multiplicação e divisão têm a mesma prioridade! No empate, fazemos a que vem primeiro da esquerda para a direita: 18 ÷ 3 = 6, e depois 6 × 2 = 12."></p>
+                                </div>
+
+                                <div class="checagem-item" data-correta="a">
+                                    <p class="checagem-pergunta"><strong>2.</strong> O que muda entre <strong>(6 + 4) ÷ 2</strong> e <strong>6 + 4 ÷ 2</strong>?</p>
+                                    <div class="checagem-opcoes">
+                                        <button type="button" class="checagem-opcao" data-opcao="a">Na primeira os parênteses mandam somar antes (10 ÷ 2 = 5); na segunda dividimos antes (6 + 2 = 8)</button>
+                                        <button type="button" class="checagem-opcao" data-opcao="b">Nada muda: as duas expressões dão 5</button>
+                                        <button type="button" class="checagem-opcao" data-opcao="c">Na primeira o resultado é 8 e na segunda é 5</button>
+                                    </div>
+                                    <p class="checagem-feedback" data-certo="Perfeito! Os parênteses mudam quem é resolvido primeiro: (6 + 4) ÷ 2 = 10 ÷ 2 = 5, enquanto 6 + 4 ÷ 2 = 6 + 2 = 8." data-errado="Compare passo a passo: com parênteses fazemos 6 + 4 = 10 e 10 ÷ 2 = 5; sem parênteses a divisão vem primeiro: 4 ÷ 2 = 2 e 6 + 2 = 8."></p>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+                </div>
+
+                <div class="modulo-botoes">
+                    <button type="button" id="btn-voltar">Voltar</button>
+                    <span id="indicador-pagina" class="indicador-pagina">Página 1 de 6</span>
+                    <button type="button" id="btn-avancar">Avançar</button>
+                </div>
+            </div>
+
+            <div id="painel-exercicios" class="painel-aba" role="tabpanel" aria-labelledby="aba-btn-exercicios">
+                <div class="exercicios-wrapper">
+                    <div class="exercicios-topo">
+                        <div class="exercicios-status">
+                            <span id="exercicio-progresso-texto" class="badge-progresso">Questão 1 de 20</span>
+                            <span id="exercicio-tipo-badge" class="badge-tipo-questao">Passo a Passo no Caderno</span>
+                            <span id="exercicio-placar" class="badge-placar">Acertos: 0 / 20</span>
+                        </div>
+                        <div class="exercicios-trilha" id="exercicios-trilha" aria-label="Navegação pelas 20 questões"></div>
+                    </div>
+
+                    <div class="exercicio-card" id="exercicio-card">
+                        <h3 id="exercicio-titulo" class="exercicio-titulo">Questão 1</h3>
+                        <p id="exercicio-enunciado" class="exercicio-enunciado"></p>
+
+                        <div id="exercicio-quadro-visual" class="exercicio-quadro-visual" style="display: none;"></div>
+
+                        <div id="exercicio-passo-area" class="exercicio-pascalina-area exercicio-passo-area" style="display: none;">
+                            <div class="exercicio-pascalina-instrucao">
+                                <span id="exercicio-passo-dica">Clique no operador que deve ser resolvido primeiro em cada linha!</span>
+                                <button type="button" id="btn-resetar-passo-ex" class="btn-mini-pascalina">Recomeçar expressão</button>
+                            </div>
+                            <div id="caderno-exercicio" class="caderno-folha"></div>
+                        </div>
+
+                        <div id="exercicio-input-box" class="exercicio-input-box" style="display: none;">
+                            <label for="exercicio-input-resposta">Digite sua resposta:</label>
+                            <div class="exercicio-input-linha">
+                                <input type="text" id="exercicio-input-resposta" placeholder="Digite o resultado..." autocomplete="off">
+                                <button type="button" id="btn-verificar-input" class="btn-destaque-modulo">Responder</button>
+                            </div>
+                        </div>
+
+                        <div id="exercicio-opcoes" class="exercicio-opcoes" style="display: none;"></div>
+
+                        <div id="exercicio-feedback-inline" class="exercicio-feedback-inline" style="display: none;"></div>
+
+                        <div id="exercicio-resumo-final" class="exercicio-resumo-final" style="display: none;"></div>
+                    </div>
+
+                    <div class="exercicios-rodape">
+                        <button type="button" id="btn-questao-anterior">← Questão Anterior</button>
+                        <button type="button" id="btn-proxima-questao">Próxima Questão →</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+</body>
+</html>

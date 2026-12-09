@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Módulo 5: Frações e Números Decimais - A √Raiz do Estudo</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/modulos.css">
+    <link rel="stylesheet" href="../css/modulo2.css">
+    <link rel="stylesheet" href="../css/modulo5.css">
+    <script src="../js/script.js" defer></script>
+    <script src="../js/modulos.js" defer></script>
+    <script src="../js/modulo5Interacao.js" defer></script>
+</head>
+<body class="pagina-modulo">
+    <header>
+        <input type="search" placeholder="Pesquisar ramos, folhas ou raízes..." id="pesquisar">
+        <a href="../index.html" class="logo">
+            <h1>A √Raiz do Estudo</h1>
+        </a>
+        <div></div>
+    </header>
+
+    <main class="modulo-main">
+        <div class="modulo-quadro" data-paginas="6">
+            <nav class="modulo-abas" role="tablist" aria-label="Etapas do Módulo 5">
+                <button type="button" class="aba-btn ativa" id="aba-btn-teoria" role="tab" aria-selected="true" aria-controls="painel-teoria">
+                    Teoria
+                </button>
+                <button type="button" class="aba-btn" id="aba-btn-exercicios" role="tab" aria-selected="false" aria-controls="painel-exercicios">
+                    Exercícios
+                </button>
+            </nav>
+
+            <div id="painel-teoria" class="painel-aba ativo" role="tabpanel" aria-labelledby="aba-btn-teoria">
+                <div class="modulo-conteudo">
+                    <section class="pagina ativa">
+                        <div class="teoria teoria-vertical">
+                            <div class="pascalina-cabecalho" style="align-self: center;">
+                                <h2>Partes de um Todo: Por que frações e decimais existem?</h2>
+                                <p>Para contar pessoas ou cadeiras usamos números inteiros (1, 2, 3...). Mas no dia a dia nem tudo vem inteiro: comemos <strong>metade</strong> de um chocolate, bebemos <strong>um quarto</strong> de litro de suco ou pagamos <strong>R$ 2,50</strong> em um lanche. Frações e números decimais são duas formas de escrever a mesma ideia: <strong>partes de um todo dividido em pedaços iguais</strong>.</p>
+                            </div>
+
+                            <div class="pizza-teoria-grade">
+                                <div class="facao-anatomia-card">
+                                    <h3>Como lemos uma fração</h3>
+                                    <div class="anatomia-destaque">
+                                        <div class="anatomia-fracao">
+                                            <span class="anatomia-num">Numerador</span>
+                                            <span class="anatomia-den">Denominador</span>
+                                        </div>
+                                    </div>
+                                    <p><strong>Denominador (baixo):</strong> indica em <strong>quantas partes iguais</strong> o inteiro foi dividido.</p>
+                                    <p><strong>Numerador (cima):</strong> indica <strong>quantas dessas partes</strong> foram escolhidas ou comidas.</p>
+                                </div>
+
+                                <div class="pizza-card">
+                                    <h3>Pizza em 8 fatias iguais (clique nas fatias!)</h3>
+                                    <svg id="pizza-svg" class="pizza-svg" viewBox="0 0 220 220" aria-label="Pizza dividida em 8 fatias iguais"></svg>
+                                    <div class="pizza-placar">
+                                        <div class="pizza-placar-item">
+                                            <span>Você comeu:</span>
+                                            <strong id="pizza-comida-frac"><span class="frac"><span class="frac-num">3</span><span class="frac-den">8</span></span></strong>
+                                        </div>
+                                        <div class="pizza-placar-item">
+                                            <span>Restante da pizza:</span>
+                                            <strong id="pizza-restante-frac"><span class="frac"><span class="frac-num">5</span><span class="frac-den">8</span></span></strong>
+                                        </div>
+                                    </div>
+                                    <p class="pizza-leitura" id="pizza-leitura-texto">Você comeu três oitavos (0,375 da pizza) e restaram cinco oitavos.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="pagina">
+                        <div class="picnic-secao">
+                            <div class="pascalina-cabecalho">
+                                <h2>Frações Equivalentes: Barras de Chocolate</h2>
+                                <p>Frações diferentes que representam a <strong>mesma parte do todo</strong> são chamadas de <strong>frações equivalentes</strong>. Basta multiplicar ou dividir o numerador e o denominador pelo <strong>mesmo número</strong>. Compare as duas barras abaixo clicando nos pedaços ou nos botões:</p>
+                            </div>
+
+                            <div class="equivalencia-palco">
+                                <div class="chocolate-bloco" id="choc-bloco-a"></div>
+                                <div class="chocolate-bloco" id="choc-bloco-b"></div>
+                                <div class="equivalencia-resultado" id="equivalencia-resultado"></div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="pagina">
+                        <div class="teoria teoria-vertical">
+                            <div class="pascalina-cabecalho" style="align-self: center;">
+                                <h2>Números Decimais: A vírgula entrando em cena</h2>
+                                <p>Os números decimais seguem a base 10 do nosso sistema de numeração, usando a <strong>vírgula</strong> para separar a parte inteira das partes menores que 1:</p>
+                            </div>
+
+                            <div class="casas-decimais-quadro">
+                                <div class="casa-decimal-item casa-inteira">
+                                    <span class="casa-titulo">Parte Inteira</span>
+                                    <strong class="casa-exemplo">2</strong>
+                                    <small>Unidades inteiras</small>
+                                </div>
+                                <div class="casa-virgula">,</div>
+                                <div class="casa-decimal-item">
+                                    <span class="casa-titulo">1ª Casa: Décimos</span>
+                                    <strong class="casa-exemplo">0,1 = <span class="frac"><span class="frac-num">1</span><span class="frac-den">10</span></span></strong>
+                                    <small>Inteiro dividido por 10</small>
+                                </div>
+                                <div class="casa-decimal-item">
+                                    <span class="casa-titulo">2ª Casa: Centésimos</span>
+                                    <strong class="casa-exemplo">0,01 = <span class="frac"><span class="frac-num">1</span><span class="frac-den">100</span></span></strong>
+                                    <small>Inteiro dividido por 100</small>
+                                </div>
+                                <div class="casa-decimal-item">
+                                    <span class="casa-titulo">3ª Casa: Milésimos</span>
+                                    <strong class="casa-exemplo">0,001 = <span class="frac"><span class="frac-num">1</span><span class="frac-den">1000</span></span></strong>
+                                    <small>Inteiro dividido por 1000</small>
+                                </div>
+                            </div>
+
+                            <div class="zeros-direita-card">
+                                <div class="zeros-texto">
+                                    <h3>Dica importante: Zeros à direita após a vírgula</h3>
+                                    <p>Zeros colocados à direita do último algarismo decimal <strong>não mudam o valor</strong> do número: <strong>0,5 = 0,50 = 0,500</strong> (meio real é R$ 0,50, que vale 0,5 de 1 real).</p>
+                                    <div class="zeros-botoes" role="group" aria-label="Comparar zeros à direita">
+                                        <button type="button" class="zero-btn ativo" data-casas="10">Ver 0,5 (5 décimos)</button>
+                                        <button type="button" class="zero-btn" data-casas="100">Ver 0,50 (50 centésimos)</button>
+                                    </div>
+                                </div>
+                                <div class="zeros-visual">
+                                    <div class="barra-centesimos" id="barra-zeros-demo"></div>
+                                    <span class="zeros-legenda" id="zeros-legenda-demo">5 de 10 partes pintadas = metade exata do inteiro (0,5)</span>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="pagina">
+                        <div class="teoria teoria-vertical">
+                            <div class="pascalina-cabecalho" style="align-self: center;">
+                                <h2>Transformando Fração em Decimal (e vice-versa)</h2>
+                                <p>Toda fração representa uma <strong>divisão</strong> entre o numerador e o denominador.</p>
+                            </div>
+
+                            <div class="conversao-dupla">
+                                <div class="conversao-card">
+                                    <h3>Exemplo 1: Fração <span class="frac"><span class="frac-num">3</span><span class="frac-den">4</span></span> em decimal</h3>
+                                    <p>Calculamos <strong>3 ÷ 4</strong>:</p>
+                                    <div class="passos-lista">
+                                        <p><strong>Passo 1:</strong> Como 3 é menor que 4, escrevemos <strong>0,</strong> no resultado e trocamos 3 por <strong>30 décimos</strong>: 30 ÷ 4 cabe <strong>7</strong> vezes (7 × 4 = 28).</p>
+                                        <p><strong>Passo 2:</strong> Sobram 30 − 28 = 2. Trocamos por <strong>20 centésimos</strong>: 20 ÷ 4 = <strong>5</strong> (resto 0).</p>
+                                        <p class="passo-resultado-destaque"><span class="frac"><span class="frac-num">3</span><span class="frac-den">4</span></span> = 0,75</p>
+                                    </div>
+                                </div>
+
+                                <div class="conversao-card">
+                                    <h3>Exemplo 2: Decimal 0,6 em fração</h3>
+                                    <p>Contamos quantas casas há depois da vírgula:</p>
+                                    <div class="passos-lista">
+                                        <p><strong>Passo 1:</strong> Há <strong>1 casa</strong> (décimos), então o denominador é <strong>10</strong> e o numerador é o número sem vírgula (<strong>6</strong>): 0,6 = <span class="frac"><span class="frac-num">6</span><span class="frac-den">10</span></span>.</p>
+                                        <p><strong>Passo 2:</strong> Simplifique dividindo cima e baixo por 2:</p>
+                                        <p class="passo-resultado-destaque"><span class="frac"><span class="frac-num">6 ÷ 2</span><span class="frac-den">10 ÷ 2</span></span> = <span class="frac"><span class="frac-num">3</span><span class="frac-den">5</span></span></p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="pagina">
+                        <div class="teoria teoria-vertical">
+                            <div class="pascalina-cabecalho" style="align-self: center;">
+                                <h2>Operações com Frações e com Números Decimais</h2>
+                                <p>Tanto nas frações quanto nos decimais, só somamos ou subtraímos partes do <strong>mesmo tamanho</strong>:</p>
+                            </div>
+
+                            <div class="conversao-dupla">
+                                <div class="conversao-card">
+                                    <h3>A) Soma e subtração de frações</h3>
+                                    <p>Com <strong>denominadores iguais</strong>, mantemos o denominador e operamos os numeradores. Com <strong>denominadores diferentes</strong>, primeiro igualamos o tamanho dos pedaços:</p>
+                                    <div class="passos-lista">
+                                        <p><strong>Exemplo 3:</strong> <span class="frac"><span class="frac-num">1</span><span class="frac-den">2</span></span> + <span class="frac"><span class="frac-num">1</span><span class="frac-den">6</span></span></p>
+                                        <p><strong>1.</strong> Transforme <span class="frac"><span class="frac-num">1</span><span class="frac-den">2</span></span> multiplicando por 3: <span class="frac"><span class="frac-num">3</span><span class="frac-den">6</span></span> + <span class="frac"><span class="frac-num">1</span><span class="frac-den">6</span></span></p>
+                                        <p><strong>2.</strong> Some os numeradores: <span class="frac"><span class="frac-num">3 + 1</span><span class="frac-den">6</span></span> = <span class="frac"><span class="frac-num">4</span><span class="frac-den">6</span></span></p>
+                                        <p class="passo-resultado-destaque">Simplificando por 2: <span class="frac"><span class="frac-num">4 ÷ 2</span><span class="frac-den">6 ÷ 2</span></span> = <span class="frac"><span class="frac-num">2</span><span class="frac-den">3</span></span></p>
+                                    </div>
+                                </div>
+
+                                <div class="conversao-card">
+                                    <h3>B) Soma e subtração de decimais</h3>
+                                    <p>Alinhe <strong>vírgula debaixo de vírgula</strong> e complete com zeros para igualar as casas:</p>
+                                    <div class="passos-lista">
+                                        <p><strong>Exemplo 4:</strong> <strong>5,4 − 1,25</strong> (escreva 5,4 como <strong>5,40</strong>)</p>
+                                        <div class="conta-armada-decimal" aria-label="5,40 menos 1,25 igual a 4,15">
+                                            <div>&nbsp;&nbsp;5,40</div>
+                                            <div class="conta-armada-linha">− 1,25</div>
+                                            <div class="conta-armada-total">&nbsp;&nbsp;4,15</div>
+                                        </div>
+                                        <p>Subtraímos centésimos e décimos (40 − 25 = 15) e inteiros (5 − 1 = 4): <strong>4,15</strong>.</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="pagina">
+                        <div class="picnic-secao">
+                            <div class="pascalina-cabecalho">
+                                <h2>Equivalências de Cabeça e Verificação Rápida</h2>
+                                <p>Cinco equivalências aparecem o tempo todo no cotidiano e valem reconhecer de imediato:</p>
+                            </div>
+
+                            <div class="tabela-equivalencias-wrap">
+                                <table class="tabela-equivalencias">
+                                    <thead>
+                                        <tr>
+                                            <th>Fração</th>
+                                            <th>Decimal</th>
+                                            <th>Leitura no dia a dia</th>
+                                            <th>Parte do todo</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td><span class="frac"><span class="frac-num">1</span><span class="frac-den">2</span></span></td>
+                                            <td><strong>0,5</strong></td>
+                                            <td>Metade</td>
+                                            <td><div class="mini-barra"><span style="width: 50%;"></span></div></td>
+                                        </tr>
+                                        <tr>
+                                            <td><span class="frac"><span class="frac-num">1</span><span class="frac-den">4</span></span></td>
+                                            <td><strong>0,25</strong></td>
+                                            <td>Um quarto (metade da metade)</td>
+                                            <td><div class="mini-barra"><span style="width: 25%;"></span></div></td>
+                                        </tr>
+                                        <tr>
+                                            <td><span class="frac"><span class="frac-num">3</span><span class="frac-den">4</span></span></td>
+                                            <td><strong>0,75</strong></td>
+                                            <td>Três quartos</td>
+                                            <td><div class="mini-barra"><span style="width: 75%;"></span></div></td>
+                                        </tr>
+                                        <tr>
+                                            <td><span class="frac"><span class="frac-num">1</span><span class="frac-den">5</span></span></td>
+                                            <td><strong>0,2</strong></td>
+                                            <td>Um quinto</td>
+                                            <td><div class="mini-barra"><span style="width: 20%;"></span></div></td>
+                                        </tr>
+                                        <tr>
+                                            <td><span class="frac"><span class="frac-num">1</span><span class="frac-den">10</span></span></td>
+                                            <td><strong>0,1</strong></td>
+                                            <td>Um décimo</td>
+                                            <td><div class="mini-barra"><span style="width: 10%;"></span></div></td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+
+                            <div class="checagem-lista" id="checagem-modulo5">
+                                <div class="checagem-item" data-correta="b">
+                                    <p class="checagem-pergunta"><strong>1.</strong> Por que precisamos deixar os denominadores iguais antes de somar <span class="frac"><span class="frac-num">1</span><span class="frac-den">2</span></span> + <span class="frac"><span class="frac-num">1</span><span class="frac-den">6</span></span>?</p>
+                                    <div class="checagem-opcoes">
+                                        <button type="button" class="checagem-opcao" data-opcao="a">Porque é proibido somar números pares diferentes</button>
+                                        <button type="button" class="checagem-opcao" data-opcao="b">Porque metades e sextos têm tamanhos diferentes; igualar o denominador deixa todos os pedaços do mesmo tamanho</button>
+                                        <button type="button" class="checagem-opcao" data-opcao="c">Não precisamos: basta somar 1 + 1 em cima e 2 + 6 embaixo</button>
+                                    </div>
+                                    <p class="checagem-feedback" data-certo="Exato! Transformando 1/2 em 3/6, todos os pedaços passam a ser sextos e podemos somar 3/6 + 1/6 = 4/6 = 2/3." data-errado="Cuidado: somar os denominadores está errado! Precisamos deixar os pedaços do mesmo tamanho usando frações equivalentes (1/2 = 3/6)."></p>
+                                </div>
+
+                                <div class="checagem-item" data-correta="a">
+                                    <p class="checagem-pergunta"><strong>2.</strong> Qual número é maior: <strong>0,4</strong> ou <strong>0,35</strong>? (Dica: escreva os dois com duas casas decimais!)</p>
+                                    <div class="checagem-opcoes">
+                                        <button type="button" class="checagem-opcao" data-opcao="a">0,4 é maior, pois 0,4 = 0,40 (40 centésimos é maior que 35 centésimos)</button>
+                                        <button type="button" class="checagem-opcao" data-opcao="b">0,35 é maior, porque 35 é maior que 4</button>
+                                        <button type="button" class="checagem-opcao" data-opcao="c">Os dois números são iguais</button>
+                                    </div>
+                                    <p class="checagem-feedback" data-certo="Muito bem! Igualando as casas decimais vemos 0,40 contra 0,35: 40 centésimos é maior que 35 centésimos!" data-errado="Olhe as casas decimais: 0,4 tem 4 décimos, que equivalem a 0,40 (40 centésimos), superando 0,35 (35 centésimos)."></p>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+                </div>
+
+                <div class="modulo-botoes">
+                    <button type="button" id="btn-voltar">Voltar</button>
+                    <span id="indicador-pagina" class="indicador-pagina">Página 1 de 6</span>
+                    <button type="button" id="btn-avancar">Avançar</button>
+                </div>
+            </div>
+
+            <div id="painel-exercicios" class="painel-aba" role="tabpanel" aria-labelledby="aba-btn-exercicios">
+                <div class="exercicios-wrapper">
+                    <div class="exercicios-topo">
+                        <div class="exercicios-status">
+                            <span id="exercicio-progresso-texto" class="badge-progresso">Questão 1 de 20</span>
+                            <span id="exercicio-tipo-badge" class="badge-tipo-questao">Barra de Frações</span>
+                            <span id="exercicio-placar" class="badge-placar">Acertos: 0 / 20</span>
+                        </div>
+                        <div class="exercicios-trilha" id="exercicios-trilha" aria-label="Navegação pelas 20 questões"></div>
+                    </div>
+
+                    <div class="exercicio-card" id="exercicio-card">
+                        <h3 id="exercicio-titulo" class="exercicio-titulo">Questão 1</h3>
+                        <p id="exercicio-enunciado" class="exercicio-enunciado"></p>
+
+                        <div id="exercicio-quadro-visual" class="exercicio-quadro-visual" style="display: none;"></div>
+
+                        <div id="exercicio-barra-area" class="exercicio-pascalina-area exercicio-barra-area" style="display: none;">
+                            <div class="exercicio-pascalina-instrucao">
+                                <span id="exercicio-barra-dica">Ajuste em quantas partes dividir e quantas partes pintar!</span>
+                                <button type="button" id="btn-resetar-barra-ex" class="btn-mini-pascalina">Zerar barra</button>
+                            </div>
+                            <div id="montador-barra-exercicio" class="montador-barra-wrap"></div>
+                            <div class="pascalina-ex-status">
+                                <span>Fração montada: <strong id="barra-ex-valor">0 / 1</strong></span>
+                                <button type="button" id="btn-responder-barra" class="btn-destaque-modulo">Responder com a Barra</button>
+                            </div>
+                        </div>
+
+                        <div id="exercicio-input-box" class="exercicio-input-box" style="display: none;">
+                            <label for="exercicio-input-resposta">Digite o número decimal (use vírgula):</label>
+                            <div class="exercicio-input-linha">
+                                <input type="text" id="exercicio-input-resposta" placeholder="Ex.: 0,75" autocomplete="off">
+                                <button type="button" id="btn-verificar-input" class="btn-destaque-modulo">Responder</button>
+                            </div>
+                        </div>
+
+                        <div id="exercicio-opcoes" class="exercicio-opcoes" style="display: none;"></div>
+
+                        <div id="exercicio-feedback-inline" class="exercicio-feedback-inline" style="display: none;"></div>
+
+                        <div id="exercicio-resumo-final" class="exercicio-resumo-final" style="display: none;"></div>
+                    </div>
+
+                    <div class="exercicios-rodape">
+                        <button type="button" id="btn-questao-anterior">← Questão Anterior</button>
+                        <button type="button" id="btn-proxima-questao">Próxima Questão →</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+</body>
+</html>
