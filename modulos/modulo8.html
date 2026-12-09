@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Módulo 8: Álgebra e Equações - A √Raiz do Estudo</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/modulos.css">
+    <link rel="stylesheet" href="../css/modulo2.css">
+    <link rel="stylesheet" href="../css/modulo8.css">
+    <script src="../js/script.js" defer></script>
+    <script src="../js/modulos.js" defer></script>
+    <script src="../js/modulo8Interacao.js" defer></script>
+</head>
+<body class="pagina-modulo">
+    <header>
+        <input type="search" placeholder="Pesquisar ramos, folhas ou raízes..." id="pesquisar">
+        <a href="../index.html" class="logo">
+            <h1>A √Raiz do Estudo</h1>
+        </a>
+        <div></div>
+    </header>
+
+    <main class="modulo-main">
+        <div class="modulo-quadro" data-paginas="7">
+            <nav class="modulo-abas" role="tablist" aria-label="Etapas do Módulo 8">
+                <button type="button" class="aba-btn ativa" id="aba-btn-teoria" role="tab" aria-selected="true" aria-controls="painel-teoria">
+                    Teoria
+                </button>
+                <button type="button" class="aba-btn" id="aba-btn-exercicios" role="tab" aria-selected="false" aria-controls="painel-exercicios">
+                    Exercícios
+                </button>
+            </nav>
+
+            <div id="painel-teoria" class="painel-aba ativo" role="tabpanel" aria-labelledby="aba-btn-teoria">
+                <div class="modulo-conteudo">
+                    <section class="pagina ativa">
+                        <div class="teoria teoria-vertical">
+                            <div class="pascalina-cabecalho" style="align-self: center;">
+                                <h2>O que é Álgebra? Por que usar letras na matemática?</h2>
+                                <p>Na <strong>álgebra</strong>, usamos letras (como <strong>x, y, n</strong> ou <strong>a</strong>) como um <strong>espaço reservado</strong> para um número desconhecido ou que pode variar. Se você tinha algumas figurinhas, ganhou 6 e ficou com 15, escrevemos <strong>x + 6 = 15</strong> e descobrimos que <strong>x = 9</strong>!</p>
+                            </div>
+
+                            <div class="alg-dupla">
+                                <div class="alg-card">
+                                    <h3>Expressões Algébricas (sem sinal de =)</h3>
+                                    <p>Combinam números, letras e operações para traduzir ideias. Colar um número na letra significa <strong>multiplicação</strong>:</p>
+                                    <div class="alg-lista-exemplos">
+                                        <p><strong>3p</strong> = 3 · p (preço de 3 cadernos de p reais)</p>
+                                        <p><strong>x − 12</strong> (tinha x reais e gastou R$ 12)</p>
+                                        <p><strong>2n</strong> e <span class="frac-alg"><span>n</span><span>2</span></span> (o dobro e a metade de n)</p>
+                                    </div>
+                                    <p><strong>Exemplo 1 (Valor Numérico):</strong> Para calcular <strong>2x + 5</strong> quando <strong>x = 4</strong>, trocamos x por 4: <strong>2 · 4 + 5 = 8 + 5 = 13</strong>.</p>
+                                </div>
+
+                                <div class="alg-card">
+                                    <h3>Teste o Valor Numérico (2x não é x + 2!)</h3>
+                                    <p>Mude o valor de <strong>x</strong> abaixo e compare os resultados em tempo real:</p>
+                                    <div class="controle-alg-valor">
+                                        <span>Valor de x:</span>
+                                        <button type="button" class="btn-alg-fixo" id="btn-vn-menos" aria-label="Diminuir x">-</button>
+                                        <strong id="vn-x-atual">5</strong>
+                                        <button type="button" class="btn-alg-fixo" id="btn-vn-mais" aria-label="Aumentar x">+</button>
+                                    </div>
+                                    <div class="vn-resultados-grade" id="vn-resultados-grade"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="pagina">
+                        <div class="teoria teoria-vertical">
+                            <div class="pascalina-cabecalho" style="align-self: center;">
+                                <h2>O que é uma Equação? A Ideia de Balança em Equilíbrio</h2>
+                                <p>Uma <strong>equação</strong> é uma <strong>igualdade (=)</strong> com pelo menos uma letra desconhecida (a <strong>incógnita</strong>). O lado esquerdo do <strong>=</strong> é o <strong>1º membro</strong> e o lado direito é o <strong>2º membro</strong>. Para manter o equilíbrio, <strong>tudo o que fizermos de um lado precisamos fazer do outro</strong>!</p>
+                            </div>
+
+                            <div class="alg-dupla">
+                                <div class="alg-card">
+                                    <h3>Exemplo 2: x + 7 = 19</h3>
+                                    <div class="passos-alg-box">
+                                        <p><strong>Objetivo:</strong> deixar o x sozinho em um dos lados.</p>
+                                        <p><strong>Passo 1:</strong> Para eliminar +7, subtraia 7 dos <strong>dois lados</strong>:<br><span class="conta-alg-inline">x + 7 − 7 = 19 − 7</span></p>
+                                        <p><strong>Passo 2:</strong> Simplifique cada membro:<br><span class="conta-alg-inline">x = 12</span></p>
+                                        <p class="alg-destaque-final">Verificação: 12 + 7 = 19 (verdadeiro!)</p>
+                                    </div>
+                                </div>
+
+                                <div class="alg-card">
+                                    <h3>Exemplo 3: 3x − 4 = 11</h3>
+                                    <div class="passos-alg-box">
+                                        <p><strong>Passo 1:</strong> Elimine o −4 somando 4 aos <strong>dois lados</strong>:<br><span class="conta-alg-inline">3x − 4 + 4 = 11 + 4 → 3x = 15</span></p>
+                                        <p><strong>Passo 2:</strong> Como 3x significa 3 · x, divida os <strong>dois lados por 3</strong>:<br><span class="conta-alg-inline"><span class="frac-alg"><span>3x</span><span>3</span></span> = <span class="frac-alg"><span>15</span><span>3</span></span></span></p>
+                                        <p class="alg-destaque-final">Resultado: x = 5</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="pagina">
+                        <div class="picnic-secao">
+                            <div class="pascalina-cabecalho">
+                                <h2>A Balança das Equações</h2>
+                                <p>Experimente mexer em <strong>um prato só</strong> para ver a igualdade desequilibrar, ou use as <strong>operações nos dois lados</strong> para isolar a caixa <strong>x</strong> mantendo a balança nivelada!</p>
+                            </div>
+
+                            <div class="balanca-palco-completo">
+                                <div class="balanca-seletor" id="balanca-teoria-seletor" role="group" aria-label="Escolha uma equação para a balança"></div>
+                                <div id="balanca-teoria-container" class="balanca-container"></div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="pagina">
+                        <div class="teoria teoria-vertical">
+                            <div class="pascalina-cabecalho" style="align-self: center;">
+                                <h2>Parênteses, Incógnita nos Dois Lados, MMC e MDC</h2>
+                                <p>Com a mesma regra da balança — e usando o MMC e o MDC do módulo anterior — resolvemos equações mais completas:</p>
+                            </div>
+
+                            <div class="alg-tripla">
+                                <div class="alg-card">
+                                    <h3>Parênteses e x nos 2 lados</h3>
+                                    <div class="passos-alg-box">
+                                        <p><strong>Distributiva:</strong> em <strong>2(x + 3) = 16</strong>, o 2 multiplica tudo dentro:<br><span class="conta-alg-inline">2x + 6 = 16 → 2x = 10 → x = 5</span></p>
+                                        <p><strong>x nos 2 membros:</strong> em <strong>5x − 3 = 2x + 9</strong>, tire 2x dos dois lados:<br><span class="conta-alg-inline">3x − 3 = 9 → 3x = 12 → x = 4</span></p>
+                                    </div>
+                                </div>
+
+                                <div class="alg-card">
+                                    <h3>Exemplo 4: Frações com MMC</h3>
+                                    <div class="passos-alg-box">
+                                        <p><span class="frac-alg"><span>x</span><span>2</span></span> + <span class="frac-alg"><span>x</span><span>3</span></span> = 5 &nbsp;(MMC(2, 3) = 6)</p>
+                                        <p>Iguale os denominadores:<br><span class="conta-alg-inline"><span class="frac-alg"><span>3x</span><span>6</span></span> + <span class="frac-alg"><span>2x</span><span>6</span></span> = 5 → <span class="frac-alg"><span>5x</span><span>6</span></span> = 5</span></p>
+                                        <p>Multiplique os 2 lados por 6:<br><span class="conta-alg-inline">5x = 30 → x = 6</span></p>
+                                    </div>
+                                </div>
+
+                                <div class="alg-card">
+                                    <h3>Exemplo 5: Problema com MDC</h3>
+                                    <div class="passos-alg-box">
+                                        <p>24 lápis azuis e 36 vermelhos em <strong>n</strong> kits iguais do maior tamanho <strong>k</strong>:</p>
+                                        <p><strong>1.</strong> k = MDC(24, 36) = <strong>12 lápis/kit</strong>.</p>
+                                        <p><strong>2.</strong> Total = 60 lápis → <strong>12n = 60</strong>.</p>
+                                        <p><strong>3.</strong> Dividindo por 12: <strong>n = 5 kits</strong>!</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="pagina">
+                        <div class="teoria teoria-vertical">
+                            <div class="pascalina-cabecalho" style="align-self: center;">
+                                <h2>Equações com Potências, Raízes e Exponenciais (x no Expoente!)</h2>
+                                <p>E quando o <strong>x</strong> aparece elevado a um expoente, dentro de uma raiz ou <strong>no próprio expoente</strong>? Basta aplicar o caminho inverso ou igualar as bases:</p>
+                            </div>
+
+                            <div class="alg-dupla">
+                                <div class="alg-card">
+                                    <h3>Potência na base (x²) e Raiz (√x)</h3>
+                                    <div class="passos-alg-box">
+                                        <p><strong>Quando x está elevado:</strong> isole a potência e aplique a raiz!<br><span class="conta-alg-inline">x<sup>2</sup> − 5 = 20 → x<sup>2</sup> = 25</span><br>Para x positivo: <strong>x = √25 = 5</strong> (note que (−5)<sup>2</sup> também dá 25!).</p>
+                                        <p><strong>Quando x está na raiz:</strong> isole a raiz e eleve os dois lados!<br><span class="conta-alg-inline">√x + 2 = 8 → √x = 6 → x = 6<sup>2</sup> = 36</span></p>
+                                    </div>
+                                </div>
+
+                                <div class="alg-card">
+                                    <h3>Equações Exponenciais (x é o expoente!)</h3>
+                                    <div class="passos-alg-box">
+                                        <p>Em <strong>2<sup>x</sup> = 16</strong> ou <strong>3<sup>x + 1</sup> = 27</strong>, o segredo é <strong>fatorar para deixar a mesma base dos dois lados</strong> (a<sup>x</sup> = a<sup>n</sup> ⇒ x = n):</p>
+                                        <p><strong>Caso 1:</strong> 2<sup>x</sup> = 16 → como 16 = 2<sup>4</sup>, temos 2<sup>x</sup> = 2<sup>4</sup> → <strong>x = 4</strong>.</p>
+                                        <p><strong>Caso 2:</strong> 3<sup>x + 1</sup> = 27 → 3<sup>x + 1</sup> = 3<sup>3</sup> → x + 1 = 3 → <strong>x = 2</strong>.</p>
+                                        <p><strong>Caso 3 (igual a 1):</strong> 5<sup>x</sup> = 1 → como 5<sup>0</sup> = 1, temos 5<sup>x</sup> = 5<sup>0</sup> → <strong>x = 0</strong>!</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="pagina">
+                        <div class="picnic-secao">
+                            <div class="pascalina-cabecalho">
+                                <h2>Igualador de Bases: Dominando Equações Exponenciais</h2>
+                                <p>Escolha uma equação exponencial e ajuste o expoente da base à direita até atingir o número alvo. Assim que as <strong>bases ficarem iguais</strong>, descubra o valor de <strong>x</strong>!</p>
+                            </div>
+
+                            <div class="exponencial-lab-palco">
+                                <div class="balanca-seletor" id="exp-lab-seletor" role="group" aria-label="Escolha uma equação exponencial"></div>
+
+                                <div class="exp-lab-corpo">
+                                    <div class="exp-equacao-original" id="exp-equacao-original"></div>
+
+                                    <div class="controle-alg-valor">
+                                        <span id="exp-controle-rotulo">Teste o expoente na base 2:</span>
+                                        <button type="button" class="btn-alg-fixo" id="btn-exp-menos" aria-label="Diminuir expoente">-</button>
+                                        <strong id="exp-teste-valor">1</strong>
+                                        <button type="button" class="btn-alg-fixo" id="btn-exp-mais" aria-label="Aumentar expoente">+</button>
+                                    </div>
+
+                                    <div class="exp-comparacao-box" id="exp-comparacao-box"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="pagina">
+                        <div class="picnic-secao">
+                            <div class="pascalina-cabecalho">
+                                <h2>Erros Comuns para Evitar + Verificação Rápida</h2>
+                                <p>Quatro cuidados protegem suas resoluções em qualquer tipo de equação algébrica:</p>
+                            </div>
+
+                            <div class="erros-alg-grade">
+                                <div class="erro-alg-card">
+                                    <h3>1. Operar só de um lado</h3>
+                                    <p>Se somar ou dividir apenas em um membro, a balança desequilibra e o resultado muda.</p>
+                                </div>
+                                <div class="erro-alg-card">
+                                    <h3>2. Confundir 2x com x + 2</h3>
+                                    <p><strong>2x</strong> é o dobro (2 · x), enquanto <strong>x + 2</strong> é somar 2. Para x = 5, 2x = 10 e x + 2 = 7.</p>
+                                </div>
+                                <div class="erro-alg-card">
+                                    <h3>3. Trocar MMC e MDC</h3>
+                                    <p>Use <strong>MMC</strong> para igualar denominadores/ciclos e <strong>MDC</strong> para dividir no maior tamanho igual.</p>
+                                </div>
+                                <div class="erro-alg-card">
+                                    <h3>4. Dividir na exponencial</h3>
+                                    <p>Em <strong>2<sup>x</sup> = 8</strong>, nunca faça 8 ÷ 2 = 4! Fatore 8 = 2<sup>3</sup> para achar <strong>x = 3</strong>.</p>
+                                </div>
+                            </div>
+
+                            <div class="checagem-lista" id="checagem-modulo8">
+                                <div class="checagem-item" data-correta="b">
+                                    <p class="checagem-pergunta"><strong>1.</strong> Na equação <strong>2x + 3 = 11</strong>, qual é o primeiro passo para começar a isolar o <strong>x</strong>?</p>
+                                    <div class="checagem-opcoes">
+                                        <button type="button" class="checagem-opcao" data-opcao="a">Somar 2 + 3 para transformar em 5x = 11</button>
+                                        <button type="button" class="checagem-opcao" data-opcao="b">Subtrair 3 dos dois lados da igualdade, obtendo 2x = 8</button>
+                                        <button type="button" class="checagem-opcao" data-opcao="c">Somar 3 aos dois lados, obtendo 2x = 14</button>
+                                    </div>
+                                    <p class="checagem-feedback" data-certo="Exato! Tiramos 3 dos dois pratos da balança (2x = 8) e depois dividimos os dois lados por 2 (x = 4)." data-errado="Não podemos juntar 2x com 3! Primeiro eliminamos o +3 subtraindo 3 dos dois lados: 2x = 11 − 3 = 8."></p>
+                                </div>
+
+                                <div class="checagem-item" data-correta="a">
+                                    <p class="checagem-pergunta"><strong>2.</strong> Por que na equação <span class="frac-alg"><span>x</span><span>2</span></span> + <span class="frac-alg"><span>x</span><span>3</span></span> = 5 usamos o <strong>MMC(2, 3) = 6</strong>?</p>
+                                    <div class="checagem-opcoes">
+                                        <button type="button" class="checagem-opcao" data-opcao="a">Para reescrever as frações com o mesmo denominador (3x/6 + 2x/6 = 5) e poder somar os numeradores</button>
+                                        <button type="button" class="checagem-opcao" data-opcao="b">Para somar os denominadores 2 + 3 e encontrar 6</button>
+                                        <button type="button" class="checagem-opcao" data-opcao="c">Porque toda equação tem resposta igual a 6</button>
+                                    </div>
+                                    <p class="checagem-feedback" data-certo="Perfeito! Com denominador comum 6 temos 5x/6 = 5, multiplicamos os dois lados por 6 (5x = 30) e achamos x = 6." data-errado="Assim como nas frações numéricas, precisamos do MMC(2, 3) = 6 para igualar os denominadores antes de somar x/2 com x/3."></p>
+                                </div>
+
+                                <div class="checagem-item" data-correta="c">
+                                    <p class="checagem-pergunta"><strong>3.</strong> Qual é o valor de <strong>x</strong> na equação exponencial <strong>2<sup>x</sup> = 32</strong>?</p>
+                                    <div class="checagem-opcoes">
+                                        <button type="button" class="checagem-opcao" data-opcao="a">x = 16, pois 32 ÷ 2 = 16</button>
+                                        <button type="button" class="checagem-opcao" data-opcao="b">x = 30, pois 32 − 2 = 30</button>
+                                        <button type="button" class="checagem-opcao" data-opcao="c">x = 5, pois fatorando temos 32 = 2⁵, logo 2ˣ = 2⁵</button>
+                                    </div>
+                                    <p class="checagem-feedback" data-certo="Muito bem! 2 × 2 × 2 × 2 × 2 = 32 = 2⁵. Igualando os expoentes de 2ˣ = 2⁵, encontramos x = 5!" data-errado="Cuidado: x está no expoente! Fatore o 32 dividindo por 2: 2¹=2, 2²=4, 2³=8, 2⁴=16, 2⁵=32. Logo, x = 5."></p>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+                </div>
+
+                <div class="modulo-botoes">
+                    <button type="button" id="btn-voltar">Voltar</button>
+                    <span id="indicador-pagina" class="indicador-pagina">Página 1 de 7</span>
+                    <button type="button" id="btn-avancar">Avançar</button>
+                </div>
+            </div>
+
+            <div id="painel-exercicios" class="painel-aba" role="tabpanel" aria-labelledby="aba-btn-exercicios">
+                <div class="exercicios-wrapper">
+                    <div class="exercicios-topo">
+                        <div class="exercicios-status">
+                            <span id="exercicio-progresso-texto" class="badge-progresso">Questão 1 de 20</span>
+                            <span id="exercicio-tipo-badge" class="badge-tipo-questao">Expressões Algébricas</span>
+                            <span id="exercicio-placar" class="badge-placar">Acertos: 0 / 20</span>
+                        </div>
+                        <div class="exercicios-trilha" id="exercicios-trilha" aria-label="Navegação pelas 20 questões"></div>
+                    </div>
+
+                    <div class="exercicio-card" id="exercicio-card">
+                        <h3 id="exercicio-titulo" class="exercicio-titulo">Questão 1</h3>
+                        <p id="exercicio-enunciado" class="exercicio-enunciado"></p>
+
+                        <div id="exercicio-quadro-visual" class="exercicio-quadro-visual" style="display: none;"></div>
+
+                        <div id="exercicio-balanca-area" class="exercicio-pascalina-area exercicio-balanca-area" style="display: none;">
+                            <div class="exercicio-pascalina-instrucao">
+                                <span id="exercicio-balanca-dica">Aplique a mesma operação nos dois pratos até isolar x!</span>
+                                <button type="button" id="btn-resetar-balanca-ex" class="btn-mini-pascalina">Recomeçar balança</button>
+                            </div>
+                            <div id="balanca-exercicio-container" class="balanca-container"></div>
+                        </div>
+
+                        <div id="exercicio-input-box" class="exercicio-input-box" style="display: none;">
+                            <label for="exercicio-input-resposta">Digite o valor encontrado:</label>
+                            <div class="exercicio-input-linha">
+                                <input type="text" id="exercicio-input-resposta" placeholder="Digite o valor de x..." autocomplete="off">
+                                <button type="button" id="btn-verificar-input" class="btn-destaque-modulo">Responder</button>
+                            </div>
+                        </div>
+
+                        <div id="exercicio-opcoes" class="exercicio-opcoes" style="display: none;"></div>
+
+                        <div id="exercicio-feedback-inline" class="exercicio-feedback-inline" style="display: none;"></div>
+
+                        <div id="exercicio-resumo-final" class="exercicio-resumo-final" style="display: none;"></div>
+                    </div>
+
+                    <div class="exercicios-rodape">
+                        <button type="button" id="btn-questao-anterior">← Questão Anterior</button>
+                        <button type="button" id="btn-proxima-questao">Próxima Questão →</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+</body>
+</html>

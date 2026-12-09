@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Módulo 6: Potências e Raízes - A √Raiz do Estudo</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/modulos.css">
+    <link rel="stylesheet" href="../css/modulo2.css">
+    <link rel="stylesheet" href="../css/modulo6.css">
+    <script src="../js/script.js" defer></script>
+    <script src="../js/modulos.js" defer></script>
+    <script src="../js/modulo6Interacao.js" defer></script>
+</head>
+<body class="pagina-modulo">
+    <header>
+        <input type="search" placeholder="Pesquisar ramos, folhas ou raízes..." id="pesquisar">
+        <a href="../index.html" class="logo">
+            <h1>A √Raiz do Estudo</h1>
+        </a>
+        <div></div>
+    </header>
+
+    <main class="modulo-main">
+        <div class="modulo-quadro" data-paginas="6">
+            <nav class="modulo-abas" role="tablist" aria-label="Etapas do Módulo 6">
+                <button type="button" class="aba-btn ativa" id="aba-btn-teoria" role="tab" aria-selected="true" aria-controls="painel-teoria">
+                    Teoria
+                </button>
+                <button type="button" class="aba-btn" id="aba-btn-exercicios" role="tab" aria-selected="false" aria-controls="painel-exercicios">
+                    Exercícios
+                </button>
+            </nav>
+
+            <div id="painel-teoria" class="painel-aba ativo" role="tabpanel" aria-labelledby="aba-btn-teoria">
+                <div class="modulo-conteudo">
+                    <section class="pagina ativa">
+                        <div class="teoria teoria-vertical">
+                            <div class="pascalina-cabecalho" style="align-self: center;">
+                                <h2>O que é uma potência?</h2>
+                                <p>Vimos que a multiplicação encurta somas de parcelas iguais (3 + 3 + 3 + 3 = 4 × 3). Já a <strong>potência</strong> (ou potenciação) é um jeito curto e organizado de escrever <strong>multiplicações de fatores iguais</strong>!</p>
+                            </div>
+
+                            <div class="potencia-intro-grade">
+                                <div class="potencia-anatomia-card">
+                                    <h3>Os nomes na potenciação</h3>
+                                    <div class="potencia-formula-destaque">
+                                        <span class="pot-bloco"><strong>3<sup class="pot-exp">3</sup></strong><small>Base 3 e Expoente 3</small></span>
+                                        <span class="pot-igual">=</span>
+                                        <span class="pot-bloco"><strong>3 × 3 × 3</strong><small>3 fatores iguais a 3</small></span>
+                                        <span class="pot-igual">=</span>
+                                        <span class="pot-bloco pot-bloco-res"><strong>27</strong><small>Potência</small></span>
+                                    </div>
+                                    <p><strong>Base:</strong> o número que se repete multiplicando.</p>
+                                    <p><strong>Expoente:</strong> indica <strong>quantas vezes</strong> a base aparece na multiplicação.</p>
+                                    <div class="cuidado-classico-box">
+                                        <strong>Cuidado clássico: base e expoente não trocam de lugar!</strong>
+                                        <span><strong>2<sup>3</sup></strong> = 2 × 2 × 2 = <strong>8</strong>, enquanto <strong>3<sup>2</sup></strong> = 3 × 3 = <strong>9</strong>. E atenção: 2<sup>3</sup> <strong>não é</strong> 2 × 3 = 6!</span>
+                                    </div>
+                                </div>
+
+                                <div class="rede-social-card">
+                                    <h3>Compartilhamentos que multiplicam</h3>
+                                    <p class="rede-subtitulo">Se cada pessoa compartilha uma postagem para o mesmo número de amigos, veja como o alcance acelera a cada rodada:</p>
+                                    <div class="rede-controles">
+                                        <div class="controle-pot-mini">
+                                            <span>Amigos (Base)</span>
+                                            <div class="controle-pot-botoes">
+                                                <button type="button" class="btn-pot-fixo" id="btn-rede-base-menos" aria-label="Diminuir base">-</button>
+                                                <strong id="rede-base-valor">3</strong>
+                                                <button type="button" class="btn-pot-fixo" id="btn-rede-base-mais" aria-label="Aumentar base">+</button>
+                                            </div>
+                                        </div>
+                                        <div class="controle-pot-mini">
+                                            <span>Rodada (Expoente)</span>
+                                            <div class="controle-pot-botoes">
+                                                <button type="button" class="btn-pot-fixo" id="btn-rede-exp-menos" aria-label="Diminuir rodada">-</button>
+                                                <strong id="rede-exp-valor">3</strong>
+                                                <button type="button" class="btn-pot-fixo" id="btn-rede-exp-mais" aria-label="Aumentar rodada">+</button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="rede-rodadas-lista" id="rede-rodadas-lista"></div>
+                                    <p class="rede-resumo" id="rede-resumo-texto"></p>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="pagina">
+                        <div class="teoria teoria-vertical">
+                            <div class="pascalina-cabecalho" style="align-self: center;">
+                                <h2>Casos Especiais e Leituras Importantes</h2>
+                                <p>Algumas potências têm nomes ligados à geometria ou regras fixas que facilitam muito as contas:</p>
+                            </div>
+
+                            <div class="casos-especiais-grade">
+                                <div class="caso-card">
+                                    <h3>Quadrado (expoente 2)</h3>
+                                    <p><strong>5<sup>2</sup> = 5 × 5 = 25</strong> lê-se <em>"cinco ao quadrado"</em>: é a área de um quadrado de lado 5.</p>
+                                </div>
+                                <div class="caso-card">
+                                    <h3>Cubo (expoente 3)</h3>
+                                    <p><strong>4<sup>3</sup> = 4 × 4 × 4 = 64</strong> lê-se <em>"quatro ao cubo"</em>: é o volume de um cubo de aresta 4.</p>
+                                </div>
+                                <div class="caso-card">
+                                    <h3>Expoente 1 e Expoente 0</h3>
+                                    <p>Elevado a <strong>1</strong> dá a própria base (<strong>7<sup>1</sup> = 7</strong>). Qualquer base diferente de zero elevada a <strong>0</strong> vale sempre <strong>1</strong> (<strong>9<sup>0</sup> = 1</strong>)!</p>
+                                </div>
+                                <div class="caso-card">
+                                    <h3>Potências de 10</h3>
+                                    <p>O expoente diz <strong>quantos zeros</strong> vêm depois do 1: <strong>10<sup>1</sup> = 10</strong>, <strong>10<sup>2</sup> = 100</strong>, <strong>10<sup>3</sup> = 1.000</strong>.</p>
+                                </div>
+                            </div>
+
+                            <div class="quadrado-interativo-box">
+                                <div class="quadrado-info-lado">
+                                    <h3>Veja por que chamamos de "ao quadrado"</h3>
+                                    <p>Mude o tamanho do lado e conte os quadradinhos formados:</p>
+                                    <div class="controle-pot-mini">
+                                        <span>Lado do quadrado (Base)</span>
+                                        <div class="controle-pot-botoes">
+                                            <button type="button" class="btn-pot-fixo" id="btn-quad-menos" aria-label="Diminuir lado">-</button>
+                                            <strong id="quad-lado-valor">5</strong>
+                                            <button type="button" class="btn-pot-fixo" id="btn-quad-mais" aria-label="Aumentar lado">+</button>
+                                        </div>
+                                    </div>
+                                    <p class="quadrado-conta-destaque" id="quad-conta-texto">5² = 5 × 5 = 25 quadradinhos</p>
+                                </div>
+                                <div class="quadrado-grade-wrap">
+                                    <div class="quadrado-grade" id="quadrado-grade-visual"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="pagina">
+                        <div class="teoria teoria-vertical">
+                            <div class="pascalina-cabecalho" style="align-self: center;">
+                                <h2>Potências Resolvidas Linha a Linha</h2>
+                                <p>Em expressões numéricas, resolvemos os <strong>parênteses</strong> primeiro e logo depois calculamos as <strong>potências</strong> (antes de multiplicar, dividir, somar ou subtrair):</p>
+                            </div>
+
+                            <div class="exemplos-pot-duplos">
+                                <div class="exemplo-pot-card">
+                                    <h3>Exemplo 1: Soma de duas potências</h3>
+                                    <div class="passos-pot-lista">
+                                        <p class="linha-pot-conta"><strong>2<sup>4</sup> + 3<sup>2</sup></strong></p>
+                                        <p><strong>Passo 1:</strong> Escreva 2<sup>4</sup> como quatro fatores iguais a 2:<br><span class="mono-inline">2 × 2 × 2 × 2 + 3<sup>2</sup></span></p>
+                                        <p><strong>Passo 2:</strong> Calcule 2<sup>4</sup> (2×2=4, 4×2=8, 8×2=16):<br><span class="mono-inline">16 + 3<sup>2</sup></span></p>
+                                        <p><strong>Passo 3:</strong> Calcule 3<sup>2</sup> = 3 × 3 = 9:<br><span class="mono-inline">16 + 9</span></p>
+                                        <p class="passo-pot-final">Resultado: 16 + 9 = 25</p>
+                                    </div>
+                                </div>
+
+                                <div class="exemplo-pot-card">
+                                    <h3>Exemplo 2: Parênteses, potência e multiplicação</h3>
+                                    <div class="passos-pot-lista">
+                                        <p class="linha-pot-conta"><strong>(1 + 2)<sup>3</sup> × 2</strong></p>
+                                        <p><strong>Passo 1:</strong> Resolva primeiro os parênteses (1 + 2 = 3):<br><span class="mono-inline">3<sup>3</sup> × 2</span></p>
+                                        <p><strong>Passo 2:</strong> Calcule a potência <strong>antes</strong> da multiplicação (3<sup>3</sup> = 3 × 3 × 3 = 27):<br><span class="mono-inline">27 × 2</span></p>
+                                        <p><strong>Passo 3:</strong> Efetue a multiplicação final:</p>
+                                        <p class="passo-pot-final">Resultado: 27 × 2 = 54</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="pagina">
+                        <div class="teoria teoria-vertical">
+                            <div class="pascalina-cabecalho" style="align-self: center;">
+                                <h2>O que é Raiz? O Caminho de Volta da Potência</h2>
+                                <p>A <strong>radiciação</strong> é a operação inversa da potenciação: ela pergunta <strong>qual número, multiplicado por ele mesmo certa quantidade de vezes, gera o valor dentro do radical</strong>.</p>
+                            </div>
+
+                            <div class="raiz-anatomia-faixa">
+                                <div class="raiz-formula-grande">
+                                    <span class="rad"><sup class="rad-ind">3</sup><span class="rad-simb">√</span><span class="rad-num">8</span></span> = 2 &nbsp;porque&nbsp; 2<sup>3</sup> = 2 × 2 × 2 = 8
+                                </div>
+                                <div class="raiz-termos-grade">
+                                    <div><strong>Radical (√):</strong> o símbolo da operação.</div>
+                                    <div><strong>Radicando (8):</strong> o número que fica dentro do radical.</div>
+                                    <div><strong>Índice (3):</strong> o número pequeno no canto; quando <strong>não aparece</strong>, o índice é <strong>2 (raiz quadrada)</strong>!</div>
+                                    <div><strong>Raiz (2):</strong> o resultado encontrado.</div>
+                                </div>
+                            </div>
+
+                            <div class="exemplos-pot-duplos">
+                                <div class="exemplo-pot-card">
+                                    <h3>Exemplo 3: Raiz quadrada <span class="rad"><span class="rad-simb">√</span><span class="rad-num">81</span></span></h3>
+                                    <div class="passos-pot-lista">
+                                        <p><strong>Pergunta:</strong> Qual número positivo ao quadrado dá 81?</p>
+                                        <p>6 × 6 = 36 (pouco)<br>8 × 8 = 64 (pouco)<br><strong>9 × 9 = 81 (exato!)</strong></p>
+                                        <p class="passo-pot-final"><span class="rad"><span class="rad-simb">√</span><span class="rad-num">81</span></span> = 9 &nbsp;(pois 9<sup>2</sup> = 81)</p>
+                                    </div>
+                                </div>
+
+                                <div class="exemplo-pot-card">
+                                    <h3>Exemplo 4: <span class="rad"><sup class="rad-ind">3</sup><span class="rad-simb">√</span><span class="rad-num">27</span></span> + 2<sup>3</sup></h3>
+                                    <div class="passos-pot-lista">
+                                        <p><strong>Passo 1:</strong> Raiz cúbica de 27: como 3 × 3 × 3 = 27, temos <span class="rad"><sup class="rad-ind">3</sup><span class="rad-simb">√</span><span class="rad-num">27</span></span> = 3 → <span class="mono-inline">3 + 2<sup>3</sup></span></p>
+                                        <p><strong>Passo 2:</strong> Potência 2<sup>3</sup> = 2 × 2 × 2 = 8 → <span class="mono-inline">3 + 8</span></p>
+                                        <p class="passo-pot-final">Resultado: 3 + 8 = 11</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="pagina">
+                        <div class="picnic-secao">
+                            <div class="pascalina-cabecalho">
+                                <h2>Detetive das Raízes: Teste o Caminho de Volta!</h2>
+                                <p>Escolha uma raiz abaixo e use os botões para testar qual número, elevado ao quadrado ou ao cubo, atinge exatamente o radicando:</p>
+                            </div>
+
+                            <div class="detetive-palco">
+                                <div class="detetive-desafios" id="detetive-desafios" role="group" aria-label="Escolha uma raiz para investigar"></div>
+
+                                <div class="detetive-painel">
+                                    <div class="detetive-alvo-box">
+                                        <span>Queremos descobrir:</span>
+                                        <strong class="detetive-alvo-formula" id="detetive-alvo-formula"></strong>
+                                    </div>
+
+                                    <div class="controle-pot-mini">
+                                        <span>Teste um número</span>
+                                        <div class="controle-pot-botoes">
+                                            <button type="button" class="btn-pot-fixo" id="btn-detetive-menos" aria-label="Diminuir tentativa">-</button>
+                                            <strong id="detetive-chute-valor">1</strong>
+                                            <button type="button" class="btn-pot-fixo" id="btn-detetive-mais" aria-label="Aumentar tentativa">+</button>
+                                        </div>
+                                    </div>
+
+                                    <div class="detetive-comparacao" id="detetive-comparacao"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="pagina">
+                        <div class="picnic-secao">
+                            <div class="pascalina-cabecalho">
+                                <h2>Quadrados e Cubos Perfeitos + Verificação Rápida</h2>
+                                <p>Reconhecer rapidamente estes quadrados e cubos perfeitos torna o cálculo de potências e raízes muito mais ágil:</p>
+                            </div>
+
+                            <div class="tabela-potencias-wrap">
+                                <table class="tabela-potencias">
+                                    <thead>
+                                        <tr>
+                                            <th>Número (n)</th>
+                                            <th>Quadrado (n<sup>2</sup>)</th>
+                                            <th>Raiz Quadrada</th>
+                                            <th>Cubo (n<sup>3</sup>)</th>
+                                            <th>Raiz Cúbica</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr><td><strong>1</strong></td><td>1</td><td><span class="rad"><span class="rad-simb">√</span><span class="rad-num">1</span></span> = 1</td><td>1</td><td><span class="rad"><sup class="rad-ind">3</sup><span class="rad-simb">√</span><span class="rad-num">1</span></span> = 1</td></tr>
+                                        <tr><td><strong>2</strong></td><td>4</td><td><span class="rad"><span class="rad-simb">√</span><span class="rad-num">4</span></span> = 2</td><td>8</td><td><span class="rad"><sup class="rad-ind">3</sup><span class="rad-simb">√</span><span class="rad-num">8</span></span> = 2</td></tr>
+                                        <tr><td><strong>3</strong></td><td>9</td><td><span class="rad"><span class="rad-simb">√</span><span class="rad-num">9</span></span> = 3</td><td>27</td><td><span class="rad"><sup class="rad-ind">3</sup><span class="rad-simb">√</span><span class="rad-num">27</span></span> = 3</td></tr>
+                                        <tr><td><strong>4</strong></td><td>16</td><td><span class="rad"><span class="rad-simb">√</span><span class="rad-num">16</span></span> = 4</td><td>64</td><td><span class="rad"><sup class="rad-ind">3</sup><span class="rad-simb">√</span><span class="rad-num">64</span></span> = 4</td></tr>
+                                        <tr><td><strong>5</strong></td><td>25</td><td><span class="rad"><span class="rad-simb">√</span><span class="rad-num">25</span></span> = 5</td><td>125</td><td><span class="rad"><sup class="rad-ind">3</sup><span class="rad-simb">√</span><span class="rad-num">125</span></span> = 5</td></tr>
+                                        <tr><td><strong>6</strong></td><td>36</td><td><span class="rad"><span class="rad-simb">√</span><span class="rad-num">36</span></span> = 6</td><td>216</td><td><span class="rad"><sup class="rad-ind">3</sup><span class="rad-simb">√</span><span class="rad-num">216</span></span> = 6</td></tr>
+                                        <tr><td><strong>10</strong></td><td>100</td><td><span class="rad"><span class="rad-simb">√</span><span class="rad-num">100</span></span> = 10</td><td>1.000</td><td><span class="rad"><sup class="rad-ind">3</sup><span class="rad-simb">√</span><span class="rad-num">1000</span></span> = 10</td></tr>
+                                    </tbody>
+                                </table>
+                            </div>
+
+                            <div class="checagem-lista" id="checagem-modulo6">
+                                <div class="checagem-item" data-correta="c">
+                                    <p class="checagem-pergunta"><strong>1.</strong> Por que <span class="rad"><span class="rad-simb">√</span><span class="rad-num">25</span></span> vale <strong>5</strong> e <strong>não</strong> 12,5 (metade de 25)?</p>
+                                    <div class="checagem-opcoes">
+                                        <button type="button" class="checagem-opcao" data-opcao="a">Porque a raiz quadrada sempre divide o número por 5</button>
+                                        <button type="button" class="checagem-opcao" data-opcao="b">Porque números decimais não existem nas raízes</button>
+                                        <button type="button" class="checagem-opcao" data-opcao="c">Porque raiz quadrada não é metade: ela procura qual número multiplicado por si mesmo dá 25 (5 × 5 = 25)</button>
+                                    </div>
+                                    <p class="checagem-feedback" data-certo="Exato! Raiz quadrada desfaz o quadrado (5² = 5 × 5 = 25), não a multiplicação por 2!" data-errado="Cuidado: dividir por 2 acha a metade (12,5). A raiz quadrada pergunta quem vezes ele mesmo dá 25: 5 × 5 = 25!"></p>
+                                </div>
+
+                                <div class="checagem-item" data-correta="b">
+                                    <p class="checagem-pergunta"><strong>2.</strong> Qual é o valor de <strong>5<sup>0</sup> + <span class="rad"><span class="rad-simb">√</span><span class="rad-num">16</span></span></strong>?</p>
+                                    <div class="checagem-opcoes">
+                                        <button type="button" class="checagem-opcao" data-opcao="a">4, porque 5⁰ = 0 e √16 = 4</button>
+                                        <button type="button" class="checagem-opcao" data-opcao="b">5, porque 5⁰ = 1 e √16 = 4 (1 + 4 = 5)</button>
+                                        <button type="button" class="checagem-opcao" data-opcao="c">9, porque 5⁰ = 5 e √16 = 4</button>
+                                    </div>
+                                    <p class="checagem-feedback" data-certo="Perfeito! Qualquer número diferente de zero elevado a 0 vale 1, e √16 = 4 (4 × 4 = 16). Logo, 1 + 4 = 5!" data-errado="Lembre-se do caso especial: 5⁰ vale 1 (e não 0 nem 5), e √16 vale 4. Somando: 1 + 4 = 5."></p>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+                </div>
+
+                <div class="modulo-botoes">
+                    <button type="button" id="btn-voltar">Voltar</button>
+                    <span id="indicador-pagina" class="indicador-pagina">Página 1 de 6</span>
+                    <button type="button" id="btn-avancar">Avançar</button>
+                </div>
+            </div>
+
+            <div id="painel-exercicios" class="painel-aba" role="tabpanel" aria-labelledby="aba-btn-exercicios">
+                <div class="exercicios-wrapper">
+                    <div class="exercicios-topo">
+                        <div class="exercicios-status">
+                            <span id="exercicio-progresso-texto" class="badge-progresso">Questão 1 de 20</span>
+                            <span id="exercicio-tipo-badge" class="badge-tipo-questao">Montador de Potência</span>
+                            <span id="exercicio-placar" class="badge-placar">Acertos: 0 / 20</span>
+                        </div>
+                        <div class="exercicios-trilha" id="exercicios-trilha" aria-label="Navegação pelas 20 questões"></div>
+                    </div>
+
+                    <div class="exercicio-card" id="exercicio-card">
+                        <h3 id="exercicio-titulo" class="exercicio-titulo">Questão 1</h3>
+                        <p id="exercicio-enunciado" class="exercicio-enunciado"></p>
+
+                        <div id="exercicio-quadro-visual" class="exercicio-quadro-visual" style="display: none;"></div>
+
+                        <div id="exercicio-potencia-area" class="exercicio-pascalina-area exercicio-potencia-area" style="display: none;">
+                            <div class="exercicio-pascalina-instrucao">
+                                <span id="exercicio-potencia-dica">Ajuste a Base e o Expoente para montar a potência pedida!</span>
+                                <button type="button" id="btn-resetar-potencia-ex" class="btn-mini-pascalina">Reiniciar potência</button>
+                            </div>
+                            <div id="montador-potencia-exercicio" class="montador-potencia-wrap"></div>
+                            <div class="pascalina-ex-status">
+                                <span>Potência montada: <strong id="potencia-ex-valor">1¹ = 1</strong></span>
+                                <button type="button" id="btn-responder-potencia" class="btn-destaque-modulo">Responder com a Potência</button>
+                            </div>
+                        </div>
+
+                        <div id="exercicio-input-box" class="exercicio-input-box" style="display: none;">
+                            <label for="exercicio-input-resposta">Digite sua resposta:</label>
+                            <div class="exercicio-input-linha">
+                                <input type="text" id="exercicio-input-resposta" placeholder="Digite o resultado..." autocomplete="off">
+                                <button type="button" id="btn-verificar-input" class="btn-destaque-modulo">Responder</button>
+                            </div>
+                        </div>
+
+                        <div id="exercicio-opcoes" class="exercicio-opcoes" style="display: none;"></div>
+
+                        <div id="exercicio-feedback-inline" class="exercicio-feedback-inline" style="display: none;"></div>
+
+                        <div id="exercicio-resumo-final" class="exercicio-resumo-final" style="display: none;"></div>
+                    </div>
+
+                    <div class="exercicios-rodape">
+                        <button type="button" id="btn-questao-anterior">← Questão Anterior</button>
+                        <button type="button" id="btn-proxima-questao">Próxima Questão →</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+</body>
+</html>

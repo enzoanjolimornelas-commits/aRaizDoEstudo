@@ -1,0 +1,634 @@
+.mult-div-dupla,
+.primos-fatoracao-grade {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+    width: 100%;
+    align-items: stretch;
+}
+
+.conceito-md-card {
+    background-color: #F5F5DC;
+    border: 2px solid #3E2723;
+    border-radius: 12px;
+    padding: 0.95rem 1.05rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.65rem;
+}
+
+.conceito-md-card h3 {
+    color: #344E41;
+    font-size: 1.08rem;
+}
+
+.conceito-md-card p {
+    color: #1F1F1F;
+    font-size: 0.94rem;
+    line-height: 1.45;
+}
+
+.pulos-faixa {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    justify-content: center;
+}
+
+.pulos-faixa span {
+    background-color: #EADBC8;
+    border: 1.5px solid #3E2723;
+    border-radius: 8px;
+    padding: 0.25rem 0.55rem;
+    font-family: 'Courier Prime', monospace;
+    font-size: 0.9rem;
+    color: #1F1F1F;
+}
+
+.moeda-relacao-box {
+    background-color: #3E2723;
+    color: #F5F5DC;
+    border: 2px solid #A3B18A;
+    border-radius: 10px;
+    padding: 0.65rem 0.85rem;
+    font-size: 0.9rem;
+    line-height: 1.42;
+}
+
+.moeda-relacao-box strong {
+    color: #A3B18A;
+}
+
+.testador-divisores-box,
+.ciclos-mmc-box,
+.simultanea-palco {
+    width: 100%;
+    background-color: #F5F5DC;
+    border: 2px solid #3E2723;
+    border-radius: 12px;
+    padding: 0.9rem 1rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.7rem;
+}
+
+.testador-topo {
+    color: #3E2723;
+    font-size: 0.95rem;
+    text-align: center;
+}
+
+.testador-botoes {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.4rem;
+}
+
+.btn-pacote-num,
+.btn-pacote-num:hover,
+.btn-pacote-num:active {
+    width: 38px;
+    min-width: 38px;
+    max-width: 38px;
+    height: 38px;
+    min-height: 38px;
+    max-height: 38px;
+    flex: 0 0 38px;
+    padding: 0;
+    margin: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Courier Prime', monospace;
+    font-size: 1rem;
+    font-weight: bold;
+    border-radius: 8px;
+    background-color: #EADBC8;
+    color: #1F1F1F;
+    border: 2px solid #3E2723;
+    border-bottom-width: 4px;
+    transform: none;
+    touch-action: manipulation;
+}
+
+.btn-pacote-num.eh-divisor {
+    background-color: #588157;
+    color: #F5F5DC;
+    border-color: #344E41;
+    border-bottom-width: 4px;
+}
+
+.btn-pacote-num.nao-divisor {
+    background-color: #c1121f;
+    color: #F5F5DC;
+    border-color: #780000;
+    border-bottom-width: 4px;
+}
+
+.testador-resultado {
+    width: 100%;
+    background-color: #3E2723;
+    color: #F5F5DC;
+    border: 2px solid #A3B18A;
+    border-radius: 10px;
+    padding: 0.65rem 0.9rem;
+    font-size: 0.93rem;
+    text-align: center;
+    line-height: 1.42;
+}
+
+.fatoracao-estatica-wrap {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+    background-color: #FFFDF7;
+    border: 1.5px dashed #8b572a;
+    border-radius: 10px;
+    padding: 0.7rem 0.85rem;
+}
+
+.fatoracao-tabela-vertical {
+    border-collapse: collapse;
+    font-family: 'Courier Prime', monospace;
+    font-weight: bold;
+    font-size: 1.08rem;
+}
+
+.fatoracao-tabela-vertical td {
+    padding: 0.22rem 0.65rem;
+    color: #1F1F1F;
+}
+
+.fatoracao-tabela-vertical .col-esq {
+    text-align: right;
+    border-right: 3px solid #3E2723;
+}
+
+.fatoracao-tabela-vertical .col-dir {
+    text-align: left;
+    color: #344E41;
+}
+
+.fatoracao-tabela-vertical .col-ambos {
+    background-color: #d8e8c8;
+    border-radius: 0 6px 6px 0;
+    color: #1F1F1F;
+}
+
+.fatoracao-explicacao-lado {
+    flex: 1 1 150px;
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+}
+
+.fatoracao-produto-final {
+    background-color: #3A5A40;
+    color: #F5F5DC !important;
+    border-radius: 8px;
+    padding: 0.35rem 0.75rem;
+    font-family: 'Courier Prime', monospace;
+    font-weight: bold;
+    font-size: 0.98rem !important;
+    text-align: center;
+}
+
+.destaque-comum {
+    background-color: #d8e8c8;
+    border-bottom: 2.5px solid #3A5A40;
+    padding: 0.05rem 0.3rem;
+    border-radius: 4px;
+    font-weight: bold;
+}
+
+.seletor-fatoracao-teoria {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.45rem;
+}
+
+.btn-seletor-fator {
+    padding: 0.38rem 0.75rem;
+    font-family: 'Courier Prime', monospace;
+    font-size: 0.92rem;
+    font-weight: bold;
+    border-radius: 8px;
+    background-color: #DAD7CD;
+    color: #344E41;
+    border: 2px solid #588157;
+    border-bottom-width: 3px;
+}
+
+.btn-seletor-fator.ativo {
+    background-color: #3A5A40;
+    color: #F5F5DC;
+    border-color: #344E41;
+}
+
+.maquina-fatorar {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.65rem;
+}
+
+.primos-botoes-faixa {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 0.45rem;
+}
+
+.primos-rotulo {
+    font-size: 0.85rem;
+    font-weight: bold;
+    color: #3E2723;
+}
+
+.btn-primo-escolha,
+.btn-primo-escolha:hover,
+.btn-primo-escolha:active {
+    width: 40px;
+    min-width: 40px;
+    max-width: 40px;
+    height: 38px;
+    min-height: 38px;
+    max-height: 38px;
+    flex: 0 0 40px;
+    padding: 0;
+    margin: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Courier Prime', monospace;
+    font-size: 1.1rem;
+    font-weight: bold;
+    border-radius: 8px;
+    background-color: #3A5A40;
+    color: #F5F5DC;
+    border: 2px solid #344E41;
+    border-bottom-width: 4px;
+    transform: none;
+    touch-action: manipulation;
+}
+
+.btn-primo-escolha:hover:not(:disabled) {
+    background-color: #588157;
+}
+
+.btn-primo-escolha:disabled {
+    opacity: 0.4;
+    cursor: default;
+}
+
+.fatoracao-quadro-vivo {
+    background-color: #FFFDF7;
+    border: 2px solid #3E2723;
+    border-radius: 10px;
+    padding: 0.65rem 1rem;
+    min-width: 220px;
+    display: flex;
+    justify-content: center;
+}
+
+.fatoracao-status-msg {
+    width: 100%;
+    background-color: #EADBC8;
+    border: 1.5px solid #3E2723;
+    border-radius: 8px;
+    padding: 0.5rem 0.75rem;
+    font-size: 0.9rem;
+    color: #1F1F1F;
+    text-align: center;
+    line-height: 1.4;
+}
+
+.fatoracao-status-msg.concluido {
+    background-color: #3A5A40;
+    color: #F5F5DC;
+    border-color: #344E41;
+    font-weight: bold;
+}
+
+.ciclos-controles {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.75rem;
+}
+
+.controle-ciclo-item {
+    background-color: #EADBC8;
+    border: 2px solid #3E2723;
+    border-radius: 10px;
+    padding: 0.35rem 0.7rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    color: #3E2723;
+    font-size: 0.88rem;
+    font-weight: bold;
+}
+
+.controle-ciclo-item strong {
+    min-width: 3.3rem;
+    text-align: center;
+    font-family: 'Courier Prime', monospace;
+    color: #1F1F1F;
+    font-size: 1rem;
+}
+
+.btn-ciclo-fixo,
+.btn-ciclo-fixo:hover,
+.btn-ciclo-fixo:active {
+    width: 30px;
+    min-width: 30px;
+    max-width: 30px;
+    height: 30px;
+    min-height: 30px;
+    max-height: 30px;
+    flex: 0 0 30px;
+    padding: 0;
+    margin: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.1rem;
+    line-height: 1;
+    border-radius: 6px;
+    background-color: #3A5A40;
+    color: #F5F5DC;
+    border: 2px solid #344E41;
+    transform: none;
+    touch-action: manipulation;
+}
+
+.ciclos-trilha {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.3rem;
+    width: 100%;
+}
+
+.minuto-pill {
+    width: 34px;
+    height: 34px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 8px;
+    font-family: 'Courier Prime', monospace;
+    font-size: 0.84rem;
+    font-weight: bold;
+    background-color: #FFFDF7;
+    color: #7a705e;
+    border: 1.5px solid rgba(62, 39, 35, 0.25);
+}
+
+.minuto-pill.so-a {
+    background-color: #EADBC8;
+    color: #3E2723;
+    border-color: #8b572a;
+}
+
+.minuto-pill.so-b {
+    background-color: #DAD7CD;
+    color: #344E41;
+    border-color: #588157;
+}
+
+.minuto-pill.encontro {
+    background-color: #3A5A40;
+    color: #F5F5DC;
+    border: 2px solid #344E41;
+    box-shadow: 0 0 0 2px #A3B18A;
+}
+
+.ciclos-resumo {
+    background-color: #3E2723;
+    color: #F5F5DC !important;
+    border-radius: 8px;
+    padding: 0.5rem 0.9rem;
+    font-size: 0.93rem;
+    text-align: center;
+    width: 100%;
+}
+
+.tabela-resumo-md-wrap {
+    width: 100%;
+    overflow-x: auto;
+    border-radius: 12px;
+    border: 2px solid #3E2723;
+    background-color: #F5F5DC;
+}
+
+.tabela-resumo-md {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+}
+
+.tabela-resumo-md th {
+    background-color: #3E2723;
+    color: #F5F5DC;
+    padding: 0.55rem 0.7rem;
+    font-size: 0.88rem;
+}
+
+.tabela-resumo-md td {
+    padding: 0.5rem 0.7rem;
+    border-bottom: 1px solid rgba(62, 39, 35, 0.2);
+    color: #1F1F1F;
+    font-size: 0.88rem;
+    line-height: 1.35;
+}
+
+.tabela-resumo-md tr:last-child td {
+    border-bottom: none;
+}
+
+.palco-fatorar-exercicio {
+    width: 100%;
+}
+
+.checagem-lista {
+    display: flex;
+    flex-direction: column;
+    gap: 0.8rem;
+    width: 100%;
+}
+
+.checagem-item {
+    background-color: #F5F5DC;
+    border: 2px solid #3E2723;
+    border-radius: 12px;
+    padding: 0.9rem 1rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.55rem;
+}
+
+.checagem-pergunta {
+    color: #1F1F1F;
+    font-size: 0.98rem;
+    line-height: 1.45;
+}
+
+.checagem-opcoes {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 0.55rem;
+}
+
+.checagem-opcao {
+    background-color: #EADBC8;
+    color: #1F1F1F;
+    border: 2px solid #3E2723;
+    border-bottom-width: 4px;
+    border-radius: 10px;
+    padding: 0.6rem 0.8rem;
+    font-size: 0.9rem;
+    text-align: left;
+    line-height: 1.35;
+}
+
+.checagem-opcao.opcao-correta {
+    background-color: #588157 !important;
+    color: #F5F5DC !important;
+    border-color: #344E41 !important;
+}
+
+.checagem-opcao.opcao-errada {
+    background-color: #c1121f !important;
+    color: #F5F5DC !important;
+    border-color: #780000 !important;
+}
+
+.checagem-feedback {
+    display: none;
+    border-radius: 8px;
+    padding: 0.55rem 0.8rem;
+    font-size: 0.9rem;
+    line-height: 1.4;
+}
+
+.checagem-feedback.checagem-certo {
+    display: block;
+    background-color: #3A5A40;
+    color: #F5F5DC;
+    border-left: 5px solid #A3B18A;
+}
+
+.checagem-feedback.checagem-errado {
+    display: block;
+    background-color: #780000;
+    color: #F5F5DC;
+    border-left: 5px solid #EADBC8;
+}
+
+.quadro-md-visual {
+    font-family: 'Courier Prime', monospace;
+    font-size: clamp(1.2rem, 3.5vw, 1.7rem);
+    font-weight: bold;
+    color: #F5F5DC;
+    text-align: center;
+}
+
+body.modo-daltonico .conceito-md-card,
+body.modo-daltonico .testador-divisores-box,
+body.modo-daltonico .ciclos-mmc-box,
+body.modo-daltonico .simultanea-palco,
+body.modo-daltonico .tabela-resumo-md-wrap,
+body.modo-daltonico .checagem-item {
+    background-color: var(--dal-card-claro-bg) !important;
+    color: var(--dal-card-claro-texto) !important;
+    border-color: var(--dal-card-claro-borda) !important;
+}
+
+body.modo-daltonico .pulos-faixa span,
+body.modo-daltonico .btn-pacote-num:not(.eh-divisor):not(.nao-divisor),
+body.modo-daltonico .fatoracao-status-msg:not(.concluido),
+body.modo-daltonico .controle-ciclo-item,
+body.modo-daltonico .checagem-opcao {
+    background-color: var(--dal-quadro-bg) !important;
+    color: var(--dal-card-claro-texto) !important;
+    border-color: var(--dal-card-claro-borda) !important;
+}
+
+body.modo-daltonico .fatoracao-estatica-wrap,
+body.modo-daltonico .fatoracao-quadro-vivo,
+body.modo-daltonico .minuto-pill:not(.encontro) {
+    background-color: var(--dal-input-bg) !important;
+    color: var(--dal-input-texto) !important;
+    border-color: var(--dal-input-borda) !important;
+}
+
+body.modo-daltonico .conceito-md-card h3,
+body.modo-daltonico .conceito-md-card p,
+body.modo-daltonico .testador-topo,
+body.modo-daltonico .fatoracao-tabela-vertical td,
+body.modo-daltonico .primos-rotulo,
+body.modo-daltonico .controle-ciclo-item strong,
+body.modo-daltonico .tabela-resumo-md td,
+body.modo-daltonico .checagem-pergunta {
+    color: var(--dal-card-claro-texto) !important;
+}
+
+body.modo-daltonico .fatoracao-tabela-vertical .col-esq {
+    border-right-color: var(--dal-card-claro-borda) !important;
+}
+
+body.modo-daltonico .btn-pacote-num.eh-divisor,
+body.modo-daltonico .fatoracao-produto-final,
+body.modo-daltonico .btn-seletor-fator.ativo,
+body.modo-daltonico .fatoracao-status-msg.concluido,
+body.modo-daltonico .minuto-pill.encontro,
+body.modo-daltonico .checagem-opcao.opcao-correta,
+body.modo-daltonico .checagem-feedback.checagem-certo {
+    background-color: var(--dal-acerto-bg) !important;
+    color: var(--dal-badge-acao-texto) !important;
+    border-color: var(--dal-acerto-borda) !important;
+}
+
+body.modo-daltonico .btn-pacote-num.nao-divisor,
+body.modo-daltonico .checagem-opcao.opcao-errada,
+body.modo-daltonico .checagem-feedback.checagem-errado {
+    background-color: var(--dal-erro-bg) !important;
+    color: #FFFFFF !important;
+    border-color: var(--dal-erro-borda) !important;
+}
+
+body.modo-daltonico .destaque-comum,
+body.modo-daltonico .fatoracao-tabela-vertical .col-ambos {
+    background-color: var(--dal-no-hover-bg) !important;
+    color: #000000 !important;
+}
+
+body.modo-daltonico .moeda-relacao-box,
+body.modo-daltonico .testador-resultado,
+body.modo-daltonico .ciclos-resumo,
+body.modo-daltonico .tabela-resumo-md th {
+    background-color: var(--dal-painel-escuro-bg) !important;
+    color: var(--dal-painel-escuro-texto) !important;
+    border-color: var(--dal-painel-escuro-borda) !important;
+}
+
+body.modo-daltonico .moeda-relacao-box strong {
+    color: var(--dal-painel-escuro-destaque) !important;
+}
+
+@media (max-width: 768px) {
+    .mult-div-dupla,
+    .primos-fatoracao-grade,
+    .checagem-opcoes {
+        grid-template-columns: 1fr;
+    }
+}

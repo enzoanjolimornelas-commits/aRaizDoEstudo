@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Módulo 7: Múltiplos, Divisores, MMC e MDC - A √Raiz do Estudo</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/modulos.css">
+    <link rel="stylesheet" href="../css/modulo2.css">
+    <link rel="stylesheet" href="../css/modulo7.css">
+    <script src="../js/script.js" defer></script>
+    <script src="../js/modulos.js" defer></script>
+    <script src="../js/modulo7Interacao.js" defer></script>
+</head>
+<body class="pagina-modulo">
+    <header>
+        <input type="search" placeholder="Pesquisar ramos, folhas ou raízes..." id="pesquisar">
+        <a href="../index.html" class="logo">
+            <h1>A √Raiz do Estudo</h1>
+        </a>
+        <div></div>
+    </header>
+
+    <main class="modulo-main">
+        <div class="modulo-quadro" data-paginas="6">
+            <nav class="modulo-abas" role="tablist" aria-label="Etapas do Módulo 7">
+                <button type="button" class="aba-btn ativa" id="aba-btn-teoria" role="tab" aria-selected="true" aria-controls="painel-teoria">
+                    Teoria
+                </button>
+                <button type="button" class="aba-btn" id="aba-btn-exercicios" role="tab" aria-selected="false" aria-controls="painel-exercicios">
+                    Exercícios
+                </button>
+            </nav>
+
+            <div id="painel-teoria" class="painel-aba ativo" role="tabpanel" aria-labelledby="aba-btn-teoria">
+                <div class="modulo-conteudo">
+                    <section class="pagina ativa">
+                        <div class="teoria teoria-vertical">
+                            <div class="pascalina-cabecalho" style="align-self: center;">
+                                <h2>Múltiplos e Divisores: Dois Lados da Mesma Moeda</h2>
+                                <p>Enquanto os <strong>múltiplos</strong> olham para a frente multiplicando em pulos iguais, os <strong>divisores</strong> olham para a divisão exata (com <strong>resto zero</strong>).</p>
+                            </div>
+
+                            <div class="mult-div-dupla">
+                                <div class="conceito-md-card">
+                                    <h3>Múltiplos (conjunto infinito)</h3>
+                                    <p>São os resultados de multiplicar um número por 0, 1, 2, 3, 4... Exemplo com <strong>caixas de 4 sucos</strong>:</p>
+                                    <div class="pulos-faixa">
+                                        <span>4×0 = <strong>0</strong></span>
+                                        <span>4×1 = <strong>4</strong></span>
+                                        <span>4×2 = <strong>8</strong></span>
+                                        <span>4×3 = <strong>12</strong></span>
+                                        <span>4×4 = <strong>16...</strong></span>
+                                    </div>
+                                    <p>Crescem pulando de 4 em 4 e <strong>não têm fim</strong>!</p>
+                                </div>
+
+                                <div class="conceito-md-card">
+                                    <h3>Divisores (conjunto finito)</h3>
+                                    <p>Dividem o número deixando <strong>resto zero</strong>. Começam no <strong>1</strong> e terminam no <strong>próprio número</strong>.</p>
+                                    <div class="moeda-relacao-box">
+                                        <strong>Relação direta:</strong> Se <strong>12 é múltiplo de 3</strong> (pois 3 × 4 = 12), então <strong>3 é divisor de 12</strong> (pois 12 ÷ 3 = 4, resto 0).
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="testador-divisores-box">
+                                <div class="testador-topo">
+                                    <strong>Teste pacotes iguais para 12 figurinhas (clique em um tamanho de pacote):</strong>
+                                </div>
+                                <div class="testador-botoes" id="testador-12-botoes" role="group" aria-label="Tamanhos de pacote de 1 a 12"></div>
+                                <div class="testador-resultado" id="testador-12-resultado">
+                                    Divisores de 12: <strong>1, 2, 3, 4, 6 e 12</strong>. Clique em qualquer número acima (como o 5) para testar se sobra resto!
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="pagina">
+                        <div class="teoria teoria-vertical">
+                            <div class="pascalina-cabecalho" style="align-self: center;">
+                                <h2>Números Primos e Decomposição em Fatores Primos</h2>
+                                <p>Um <strong>número primo</strong> é um natural maior que 1 que tem <strong>apenas dois divisores</strong>: o 1 e ele mesmo (<strong>2, 3, 5, 7, 11, 13...</strong> — o <strong>2</strong> é o único primo par!). Fatorar um número é dividi-lo sucessivamente pelos <strong>menores primos possíveis</strong> até chegar a 1.</p>
+                            </div>
+
+                            <div class="primos-fatoracao-grade">
+                                <div class="conceito-md-card">
+                                    <h3>Exemplo 1: Fatorando o 24</h3>
+                                    <div class="fatoracao-estatica-wrap">
+                                        <table class="fatoracao-tabela-vertical" aria-label="Fatoração de 24 em fatores primos">
+                                            <tbody>
+                                                <tr><td class="col-esq">24</td><td class="col-dir">2</td></tr>
+                                                <tr><td class="col-esq">12</td><td class="col-dir">2</td></tr>
+                                                <tr><td class="col-esq">6</td><td class="col-dir">2</td></tr>
+                                                <tr><td class="col-esq">3</td><td class="col-dir">3</td></tr>
+                                                <tr><td class="col-esq">1</td><td class="col-dir-fim"></td></tr>
+                                            </tbody>
+                                        </table>
+                                        <div class="fatoracao-explicacao-lado">
+                                            <p>24 ÷ 2 = 12</p>
+                                            <p>12 ÷ 2 = 6</p>
+                                            <p>6 ÷ 2 = 3</p>
+                                            <p>3 ÷ 3 = 1 (fim!)</p>
+                                            <p class="fatoracao-produto-final">24 = 2 × 2 × 2 × 3 = 2<sup>3</sup> × 3</p>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="conceito-md-card">
+                                    <h3>Pratique a fatoração!</h3>
+                                    <div class="seletor-fatoracao-teoria" id="seletor-fatorar-unico"></div>
+                                    <div id="palco-fatorar-unico"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="pagina">
+                        <div class="teoria teoria-vertical">
+                            <div class="pascalina-cabecalho" style="align-self: center;">
+                                <h2>MMC: Mínimo Múltiplo Comum</h2>
+                                <p>O <strong>MMC</strong> é o <strong>menor múltiplo positivo</strong> comum a dois ou mais números (sem contar o 0). Ele responde <strong>quando ciclos diferentes voltam a acontecer juntos</strong> ou qual denominador comum usar em frações.</p>
+                            </div>
+
+                            <div class="mult-div-dupla">
+                                <div class="conceito-md-card">
+                                    <h3>Exemplo 2: MMC(6, 8) pelos múltiplos</h3>
+                                    <p><strong>Múltiplos de 6:</strong> 6, 12, 18, <span class="destaque-comum">24</span>, 30, 36, <span class="destaque-comum">48</span>...</p>
+                                    <p><strong>Múltiplos de 8:</strong> 8, 16, <span class="destaque-comum">24</span>, 32, 40, <span class="destaque-comum">48</span>...</p>
+                                    <p>Múltiplos comuns: 24, 48... O menor é <strong>MMC(6, 8) = 24</strong>.</p>
+                                </div>
+
+                                <div class="conceito-md-card">
+                                    <h3>Exemplo 3: MMC(12, 18) pela fatoração</h3>
+                                    <div class="fatoracao-estatica-wrap">
+                                        <table class="fatoracao-tabela-vertical" aria-label="MMC de 12 e 18">
+                                            <tbody>
+                                                <tr><td class="col-esq">12, 18</td><td class="col-dir">2</td></tr>
+                                                <tr><td class="col-esq">6, 9</td><td class="col-dir">2</td></tr>
+                                                <tr><td class="col-esq">3, 9</td><td class="col-dir">3</td></tr>
+                                                <tr><td class="col-esq">1, 3</td><td class="col-dir">3</td></tr>
+                                                <tr><td class="col-esq">1, 1</td><td class="col-dir-fim"></td></tr>
+                                            </tbody>
+                                        </table>
+                                        <div class="fatoracao-explicacao-lado">
+                                            <p>Dividimos se <strong>pelo menos um</strong> dividir (quem não divide, repetimos).</p>
+                                            <p class="fatoracao-produto-final">MMC = 2 × 2 × 3 × 3 = 36</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="ciclos-mmc-box">
+                                <div class="ciclos-controles">
+                                    <div class="controle-ciclo-item">
+                                        <span>Ônibus A sai a cada:</span>
+                                        <button type="button" class="btn-ciclo-fixo" id="btn-ciclo-a-menos" aria-label="Diminuir ciclo A">-</button>
+                                        <strong id="ciclo-a-valor">4 min</strong>
+                                        <button type="button" class="btn-ciclo-fixo" id="btn-ciclo-a-mais" aria-label="Aumentar ciclo A">+</button>
+                                    </div>
+                                    <div class="controle-ciclo-item">
+                                        <span>Ônibus B sai a cada:</span>
+                                        <button type="button" class="btn-ciclo-fixo" id="btn-ciclo-b-menos" aria-label="Diminuir ciclo B">-</button>
+                                        <strong id="ciclo-b-valor">6 min</strong>
+                                        <button type="button" class="btn-ciclo-fixo" id="btn-ciclo-b-mais" aria-label="Aumentar ciclo B">+</button>
+                                    </div>
+                                </div>
+                                <div class="ciclos-trilha" id="ciclos-trilha-visual"></div>
+                                <p class="ciclos-resumo" id="ciclos-resumo-texto"></p>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="pagina">
+                        <div class="teoria teoria-vertical">
+                            <div class="pascalina-cabecalho" style="align-self: center;">
+                                <h2>MDC: Máximo Divisor Comum</h2>
+                                <p>O <strong>MDC</strong> é o <strong>maior divisor</strong> que dois ou mais números têm em comum. Usamos o MDC para <strong>repartir quantidades diferentes em partes iguais do maior tamanho possível, sem sobras e sem misturar</strong>.</p>
+                            </div>
+
+                            <div class="mult-div-dupla">
+                                <div class="conceito-md-card">
+                                    <h3>Exemplo 4: MDC(18, 24) por divisores</h3>
+                                    <p><strong>Divisores de 18:</strong> <span class="destaque-comum">1</span>, <span class="destaque-comum">2</span>, <span class="destaque-comum">3</span>, <span class="destaque-comum">6</span>, 9, 18</p>
+                                    <p><strong>Divisores de 24:</strong> <span class="destaque-comum">1</span>, <span class="destaque-comum">2</span>, <span class="destaque-comum">3</span>, 4, <span class="destaque-comum">6</span>, 8, 12, 24</p>
+                                    <p>Divisores comuns: 1, 2, 3 e 6. O maior deles é:</p>
+                                    <p class="fatoracao-produto-final">MDC(18, 24) = 6</p>
+                                </div>
+
+                                <div class="conceito-md-card">
+                                    <h3>Exemplo 5: MDC(30, 45) pela fatoração</h3>
+                                    <div class="fatoracao-estatica-wrap">
+                                        <table class="fatoracao-tabela-vertical" aria-label="MDC de 30 e 45">
+                                            <tbody>
+                                                <tr><td class="col-esq">30, 45</td><td class="col-dir">2</td></tr>
+                                                <tr><td class="col-esq">15, 45</td><td class="col-dir col-ambos">3 (ambos)</td></tr>
+                                                <tr><td class="col-esq">5, 15</td><td class="col-dir">3</td></tr>
+                                                <tr><td class="col-esq">5, 5</td><td class="col-dir col-ambos">5 (ambos)</td></tr>
+                                                <tr><td class="col-esq">1, 1</td><td class="col-dir-fim"></td></tr>
+                                            </tbody>
+                                        </table>
+                                        <div class="fatoracao-explicacao-lado">
+                                            <p>No MDC, multiplicamos <strong>apenas os primos que dividiram todos ao mesmo tempo</strong> (3 e 5):</p>
+                                            <p class="fatoracao-produto-final">MDC(30, 45) = 3 × 5 = 15</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="pagina">
+                        <div class="picnic-secao">
+                            <div class="pascalina-cabecalho">
+                                <h2>Fatoração Simultânea Interativa: MMC e MDC Juntos!</h2>
+                                <p>Escolha um par de números e clique sempre no <strong>menor número primo</strong> que divide pelo menos um deles. Repare como a tabela marca automaticamente quem divide <strong>ambos ao mesmo tempo</strong>!</p>
+                            </div>
+
+                            <div class="simultanea-palco">
+                                <div class="seletor-fatoracao-teoria" id="seletor-fatorar-duplo"></div>
+                                <div id="palco-fatorar-duplo"></div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="pagina">
+                        <div class="picnic-secao">
+                            <div class="pascalina-cabecalho">
+                                <h2>Resumo Rápido: Não Confunda MMC com MDC!</h2>
+                                <p>Compare o que cada conceito busca, o tamanho do resultado e a situação típica no dia a dia:</p>
+                            </div>
+
+                            <div class="tabela-resumo-md-wrap">
+                                <table class="tabela-resumo-md">
+                                    <thead>
+                                        <tr>
+                                            <th>Conceito</th>
+                                            <th>O que busca</th>
+                                            <th>Tamanho do resultado</th>
+                                            <th>Situação típica</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td><strong>Múltiplo</strong></td>
+                                            <td>Multiplicar por 0, 1, 2, 3...</td>
+                                            <td>Infinito (a partir de 0)</td>
+                                            <td>Pacotes com a mesma quantidade</td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong>Divisor</strong></td>
+                                            <td>Dividir sem deixar resto</td>
+                                            <td>Finito (de 1 até o número)</td>
+                                            <td>Repartir em grupos iguais sem sobra</td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong>MMC</strong></td>
+                                            <td>Menor múltiplo comum (maior que 0)</td>
+                                            <td>Maior ou igual ao maior número</td>
+                                            <td>Encontros periódicos (ônibus, remédios)</td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong>MDC</strong></td>
+                                            <td>Maior divisor comum</td>
+                                            <td>Menor ou igual ao menor número</td>
+                                            <td>Maior tamanho de pedaços/caixas iguais</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+
+                            <div class="checagem-lista" id="checagem-modulo7">
+                                <div class="checagem-item" data-correta="a">
+                                    <p class="checagem-pergunta"><strong>1.</strong> Por que os <strong>divisores</strong> de um número têm fim, mas os <strong>múltiplos</strong> não têm?</p>
+                                    <div class="checagem-opcoes">
+                                        <button type="button" class="checagem-opcao" data-opcao="a">Porque nenhum divisor exato ultrapassa o próprio número (vão de 1 até ele), enquanto nos múltiplos podemos multiplicar por 0, 1, 2, 3... sem parar</button>
+                                        <button type="button" class="checagem-opcao" data-opcao="b">Porque só existem divisores pares</button>
+                                        <button type="button" class="checagem-opcao" data-opcao="c">Na verdade os dois conjuntos são infinitos</button>
+                                    </div>
+                                    <p class="checagem-feedback" data-certo="Exato! Os divisores ficam limitados entre 1 e o próprio número; já os múltiplos crescem sem fim!" data-errado="Se tentarmos dividir 12 por um número maior que 12, nunca dá um número natural exato. Por isso os divisores terminam no próprio número!"></p>
+                                </div>
+
+                                <div class="checagem-item" data-correta="b">
+                                    <p class="checagem-pergunta"><strong>2.</strong> Em um problema que pede <em>"o maior tamanho possível para cortar duas cordas de 24 m e 36 m em pedaços iguais sem sobras"</em>, você usa <strong>MMC</strong> ou <strong>MDC</strong>?</p>
+                                    <div class="checagem-opcoes">
+                                        <button type="button" class="checagem-opcao" data-opcao="a">MMC, encontrando pedaços de 72 metros</button>
+                                        <button type="button" class="checagem-opcao" data-opcao="b">MDC, pois queremos dividir as cordas no maior divisor comum sem sobra (MDC(24, 36) = 12 metros)</button>
+                                        <button type="button" class="checagem-opcao" data-opcao="c">Basta somar 24 + 36 = 60 metros</button>
+                                    </div>
+                                    <p class="checagem-feedback" data-certo="Perfeito! Cortar em pedaços iguais do maior tamanho possível sem sobra é o caso clássico de MDC: 12 metros cada pedaço!" data-errado="Repare: um pedaço cortado não pode ser maior que as próprias cordas! Quando repartimos no maior tamanho igual sem sobra, usamos MDC."></p>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+                </div>
+
+                <div class="modulo-botoes">
+                    <button type="button" id="btn-voltar">Voltar</button>
+                    <span id="indicador-pagina" class="indicador-pagina">Página 1 de 6</span>
+                    <button type="button" id="btn-avancar">Avançar</button>
+                </div>
+            </div>
+
+            <div id="painel-exercicios" class="painel-aba" role="tabpanel" aria-labelledby="aba-btn-exercicios">
+                <div class="exercicios-wrapper">
+                    <div class="exercicios-topo">
+                        <div class="exercicios-status">
+                            <span id="exercicio-progresso-texto" class="badge-progresso">Questão 1 de 20</span>
+                            <span id="exercicio-tipo-badge" class="badge-tipo-questao">Múltiplos e Divisores</span>
+                            <span id="exercicio-placar" class="badge-placar">Acertos: 0 / 20</span>
+                        </div>
+                        <div class="exercicios-trilha" id="exercicios-trilha" aria-label="Navegação pelas 20 questões"></div>
+                    </div>
+
+                    <div class="exercicio-card" id="exercicio-card">
+                        <h3 id="exercicio-titulo" class="exercicio-titulo">Questão 1</h3>
+                        <p id="exercicio-enunciado" class="exercicio-enunciado"></p>
+
+                        <div id="exercicio-quadro-visual" class="exercicio-quadro-visual" style="display: none;"></div>
+
+                        <div id="exercicio-fatoracao-area" class="exercicio-pascalina-area exercicio-fatoracao-area" style="display: none;">
+                            <div class="exercicio-pascalina-instrucao">
+                                <span id="exercicio-fatoracao-dica">Clique sempre no menor número primo que divide a linha atual!</span>
+                                <button type="button" id="btn-resetar-fatoracao-ex" class="btn-mini-pascalina">Recomeçar fatoração</button>
+                            </div>
+                            <div id="palco-fatorar-exercicio" class="palco-fatorar-exercicio"></div>
+                        </div>
+
+                        <div id="exercicio-input-box" class="exercicio-input-box" style="display: none;">
+                            <label for="exercicio-input-resposta">Digite sua resposta:</label>
+                            <div class="exercicio-input-linha">
+                                <input type="text" id="exercicio-input-resposta" placeholder="Digite o resultado..." autocomplete="off">
+                                <button type="button" id="btn-verificar-input" class="btn-destaque-modulo">Responder</button>
+                            </div>
+                        </div>
+
+                        <div id="exercicio-opcoes" class="exercicio-opcoes" style="display: none;"></div>
+
+                        <div id="exercicio-feedback-inline" class="exercicio-feedback-inline" style="display: none;"></div>
+
+                        <div id="exercicio-resumo-final" class="exercicio-resumo-final" style="display: none;"></div>
+                    </div>
+
+                    <div class="exercicios-rodape">
+                        <button type="button" id="btn-questao-anterior">← Questão Anterior</button>
+                        <button type="button" id="btn-proxima-questao">Próxima Questão →</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+</body>
+</html>

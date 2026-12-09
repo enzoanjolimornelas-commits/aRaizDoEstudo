@@ -1,0 +1,799 @@
+.rad {
+    display: inline-flex;
+    align-items: baseline;
+    font-family: 'Courier Prime', monospace;
+    font-weight: bold;
+    white-space: nowrap;
+    margin: 0 0.12rem;
+}
+
+.rad-ind {
+    font-size: 0.68em;
+    margin-right: -0.08em;
+    transform: translateY(-0.35em);
+}
+
+.rad-simb {
+    font-size: 1.12em;
+    line-height: 1;
+}
+
+.rad-num {
+    border-top: 2px solid currentColor;
+    padding: 0.05em 0.22em 0 0.12em;
+    line-height: 1.05;
+}
+
+.potencia-intro-grade {
+    display: grid;
+    grid-template-columns: 1.05fr 1fr;
+    gap: 1rem;
+    width: 100%;
+    align-items: stretch;
+}
+
+.potencia-anatomia-card,
+.rede-social-card {
+    background-color: #F5F5DC;
+    border: 2px solid #3E2723;
+    border-radius: 12px;
+    padding: 1rem 1.1rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.65rem;
+}
+
+.potencia-anatomia-card h3,
+.rede-social-card h3 {
+    color: #344E41;
+    font-size: 1.1rem;
+    text-align: center;
+}
+
+.potencia-anatomia-card p,
+.rede-subtitulo {
+    color: #1F1F1F;
+    font-size: 0.94rem;
+    line-height: 1.45;
+}
+
+.potencia-formula-destaque {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 0.45rem;
+    background-color: #EADBC8;
+    border: 2px solid #3E2723;
+    border-radius: 10px;
+    padding: 0.6rem;
+}
+
+.pot-bloco {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    background-color: #FFFDF7;
+    border: 2px solid #3E2723;
+    border-radius: 8px;
+    padding: 0.25rem 0.55rem;
+    text-align: center;
+}
+
+.pot-bloco strong {
+    font-family: 'Courier Prime', monospace;
+    font-size: 1.2rem;
+    color: #1F1F1F;
+}
+
+.pot-exp {
+    color: #3A5A40;
+    font-size: 0.8em;
+}
+
+.pot-bloco small {
+    font-size: 0.68rem;
+    font-weight: bold;
+    color: #344E41;
+}
+
+.pot-bloco-res {
+    background-color: #3A5A40;
+    border-color: #344E41;
+}
+
+.pot-bloco-res strong,
+.pot-bloco-res small {
+    color: #F5F5DC;
+}
+
+.pot-igual {
+    font-family: 'Courier Prime', monospace;
+    font-weight: bold;
+    font-size: 1.25rem;
+    color: #3E2723;
+}
+
+.cuidado-classico-box {
+    background-color: #3E2723;
+    color: #F5F5DC;
+    border: 2px solid #A3B18A;
+    border-radius: 10px;
+    padding: 0.7rem 0.85rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+    font-size: 0.88rem;
+    line-height: 1.4;
+}
+
+.cuidado-classico-box strong {
+    color: #A3B18A;
+}
+
+.rede-controles {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.6rem;
+}
+
+.controle-pot-mini {
+    background-color: #EADBC8;
+    border: 2px solid #3E2723;
+    border-radius: 10px;
+    padding: 0.4rem 0.7rem;
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.3rem;
+}
+
+.controle-pot-mini > span {
+    font-size: 0.8rem;
+    font-weight: bold;
+    color: #3E2723;
+}
+
+.controle-pot-botoes {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.controle-pot-botoes strong {
+    min-width: 1.9rem;
+    text-align: center;
+    font-family: 'Courier Prime', monospace;
+    font-size: 1.25rem;
+    color: #1F1F1F;
+}
+
+.btn-pot-fixo,
+.btn-pot-fixo:hover,
+.btn-pot-fixo:active {
+    width: 32px;
+    min-width: 32px;
+    max-width: 32px;
+    height: 32px;
+    min-height: 32px;
+    max-height: 32px;
+    flex: 0 0 32px;
+    padding: 0;
+    margin: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.15rem;
+    line-height: 1;
+    border-radius: 8px;
+    background-color: #3A5A40;
+    color: #F5F5DC;
+    border: 2px solid #344E41;
+    border-bottom-width: 3px;
+    transform: none;
+    touch-action: manipulation;
+}
+
+.btn-pot-fixo:hover {
+    background-color: #588157;
+}
+
+.rede-rodadas-lista {
+    background-color: #FFFDF7;
+    border: 1.5px dashed #8b572a;
+    border-radius: 10px;
+    padding: 0.55rem 0.7rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+}
+
+.rede-rodada-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    font-size: 0.88rem;
+    color: #1F1F1F;
+    padding: 0.2rem 0.35rem;
+    border-radius: 6px;
+}
+
+.rede-rodada-item.ativa {
+    background-color: #d8e8c8;
+    font-weight: bold;
+}
+
+.rede-resumo {
+    background-color: #3A5A40;
+    color: #F5F5DC !important;
+    border-radius: 8px;
+    padding: 0.45rem 0.75rem;
+    font-family: 'Courier Prime', monospace;
+    font-weight: bold;
+    font-size: 0.96rem;
+    text-align: center;
+}
+
+.casos-especiais-grade {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.8rem;
+    width: 100%;
+}
+
+.caso-card {
+    background-color: #F5F5DC;
+    border: 2px solid #3E2723;
+    border-left: 6px solid #588157;
+    border-radius: 10px;
+    padding: 0.8rem 0.95rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+}
+
+.caso-card h3 {
+    color: #344E41;
+    font-size: 1rem;
+}
+
+.caso-card p {
+    color: #1F1F1F;
+    font-size: 0.92rem;
+    line-height: 1.42;
+}
+
+.quadrado-interativo-box {
+    width: 100%;
+    background-color: #F5F5DC;
+    border: 2px solid #3E2723;
+    border-radius: 12px;
+    padding: 0.95rem 1.1rem;
+    display: grid;
+    grid-template-columns: 1.1fr 0.9fr;
+    gap: 1rem;
+    align-items: center;
+}
+
+.quadrado-info-lado {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.6rem;
+}
+
+.quadrado-info-lado h3 {
+    color: #344E41;
+    font-size: 1.05rem;
+}
+
+.quadrado-info-lado p {
+    color: #1F1F1F;
+    font-size: 0.94rem;
+}
+
+.quadrado-conta-destaque {
+    background-color: #3A5A40;
+    color: #F5F5DC !important;
+    border-radius: 8px;
+    padding: 0.4rem 0.85rem;
+    font-family: 'Courier Prime', monospace;
+    font-weight: bold;
+    font-size: 1.05rem !important;
+}
+
+.quadrado-grade-wrap {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.quadrado-grade {
+    display: grid;
+    gap: 3px;
+    background-color: #3E2723;
+    border: 3px solid #3E2723;
+    border-radius: 8px;
+    padding: 4px;
+    width: fit-content;
+}
+
+.quad-celula {
+    width: 20px;
+    height: 20px;
+    background-color: #6a994e;
+    border-radius: 3px;
+}
+
+.exemplos-pot-duplos {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+    width: 100%;
+}
+
+.exemplo-pot-card {
+    background-color: #F5F5DC;
+    border: 2px solid #3E2723;
+    border-radius: 12px;
+    padding: 1rem 1.05rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.65rem;
+}
+
+.exemplo-pot-card h3 {
+    color: #344E41;
+    font-size: 1.06rem;
+}
+
+.passos-pot-lista {
+    background-color: #FFFDF7;
+    border: 1.5px dashed #8b572a;
+    border-radius: 10px;
+    padding: 0.75rem 0.85rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.passos-pot-lista p {
+    color: #1F1F1F;
+    font-size: 0.93rem;
+    line-height: 1.45;
+}
+
+.linha-pot-conta {
+    text-align: center;
+    font-family: 'Courier Prime', monospace;
+    font-size: 1.2rem !important;
+    background-color: #EADBC8;
+    border-radius: 6px;
+    padding: 0.25rem 0.5rem;
+}
+
+.mono-inline {
+    font-family: 'Courier Prime', monospace;
+    font-weight: bold;
+    color: #3E2723;
+}
+
+.passo-pot-final {
+    align-self: center;
+    background-color: #3A5A40;
+    color: #F5F5DC !important;
+    border-radius: 8px;
+    padding: 0.35rem 0.85rem;
+    font-family: 'Courier Prime', monospace;
+    font-weight: bold;
+    font-size: 1.04rem !important;
+}
+
+.raiz-anatomia-faixa {
+    width: 100%;
+    background-color: #F5F5DC;
+    border: 2px solid #3E2723;
+    border-radius: 12px;
+    padding: 0.9rem 1.05rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.7rem;
+}
+
+.raiz-formula-grande {
+    background-color: #3E2723;
+    color: #F5F5DC;
+    border: 2px solid #A3B18A;
+    border-radius: 10px;
+    padding: 0.55rem 0.9rem;
+    text-align: center;
+    font-family: 'Courier Prime', monospace;
+    font-size: 1.18rem;
+    font-weight: bold;
+}
+
+.raiz-termos-grade {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.45rem 0.9rem;
+    color: #1F1F1F;
+    font-size: 0.9rem;
+    line-height: 1.4;
+}
+
+.detetive-palco {
+    width: 100%;
+    background-color: #F5F5DC;
+    border: 3px solid #3E2723;
+    border-radius: 14px;
+    padding: 1rem 1.1rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.9rem;
+}
+
+.detetive-desafios {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.5rem;
+}
+
+.detetive-btn-raiz {
+    padding: 0.45rem 0.85rem;
+    font-size: 1rem;
+    border-radius: 10px;
+    background-color: #DAD7CD;
+    color: #344E41;
+    border: 2px solid #588157;
+    border-bottom-width: 4px;
+}
+
+.detetive-btn-raiz.ativo {
+    background-color: #3A5A40;
+    color: #F5F5DC;
+    border-color: #344E41;
+}
+
+.detetive-painel {
+    width: 100%;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 0.9rem;
+}
+
+.detetive-alvo-box {
+    background-color: #EADBC8;
+    border: 2px solid #3E2723;
+    border-radius: 10px;
+    padding: 0.5rem 0.95rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.2rem;
+    color: #3E2723;
+    font-size: 0.85rem;
+    font-weight: bold;
+}
+
+.detetive-alvo-formula {
+    font-size: 1.5rem;
+    color: #1F1F1F;
+}
+
+.detetive-comparacao {
+    width: 100%;
+    background-color: #3E2723;
+    color: #F5F5DC;
+    border: 2px solid #A3B18A;
+    border-radius: 10px;
+    padding: 0.8rem 1rem;
+    text-align: center;
+    font-size: 1rem;
+    line-height: 1.45;
+}
+
+.detetive-comparacao.achou {
+    background-color: #3A5A40;
+    border-color: #344E41;
+}
+
+.tabela-potencias-wrap {
+    width: 100%;
+    overflow-x: auto;
+    border-radius: 12px;
+    border: 2px solid #3E2723;
+    background-color: #F5F5DC;
+}
+
+.tabela-potencias {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: center;
+}
+
+.tabela-potencias th {
+    background-color: #3E2723;
+    color: #F5F5DC;
+    padding: 0.55rem 0.65rem;
+    font-size: 0.88rem;
+}
+
+.tabela-potencias td {
+    padding: 0.42rem 0.65rem;
+    border-bottom: 1px solid rgba(62, 39, 35, 0.2);
+    color: #1F1F1F;
+    font-family: 'Courier Prime', monospace;
+    font-size: 0.95rem;
+}
+
+.tabela-potencias tr:last-child td {
+    border-bottom: none;
+}
+
+.montador-potencia-wrap {
+    width: 100%;
+    background-color: #FFFDF7;
+    border: 2px solid #3E2723;
+    border-radius: 12px;
+    padding: 0.85rem 1rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.montador-pot-topo {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 0.85rem;
+    width: 100%;
+}
+
+.visor-potencia-gigante {
+    background-color: #3E2723;
+    color: #F5F5DC;
+    border: 2px solid #A3B18A;
+    border-radius: 12px;
+    padding: 0.55rem 1.2rem;
+    font-family: 'Courier Prime', monospace;
+    font-size: 2rem;
+    font-weight: bold;
+    min-width: 110px;
+    text-align: center;
+}
+
+.visor-potencia-gigante sup {
+    color: #A3B18A;
+    font-size: 0.68em;
+}
+
+.visor-multiplicacao-expandida {
+    background-color: #EADBC8;
+    border: 2px solid #3E2723;
+    border-radius: 10px;
+    padding: 0.5rem 0.9rem;
+    font-family: 'Courier Prime', monospace;
+    font-size: 1.08rem;
+    font-weight: bold;
+    color: #1F1F1F;
+    text-align: center;
+    width: 100%;
+}
+
+.checagem-lista {
+    display: flex;
+    flex-direction: column;
+    gap: 0.8rem;
+    width: 100%;
+}
+
+.checagem-item {
+    background-color: #F5F5DC;
+    border: 2px solid #3E2723;
+    border-radius: 12px;
+    padding: 0.9rem 1rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.55rem;
+}
+
+.checagem-pergunta {
+    color: #1F1F1F;
+    font-size: 0.98rem;
+    line-height: 1.45;
+}
+
+.checagem-opcoes {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 0.55rem;
+}
+
+.checagem-opcao {
+    background-color: #EADBC8;
+    color: #1F1F1F;
+    border: 2px solid #3E2723;
+    border-bottom-width: 4px;
+    border-radius: 10px;
+    padding: 0.6rem 0.8rem;
+    font-size: 0.9rem;
+    text-align: left;
+    line-height: 1.35;
+}
+
+.checagem-opcao.opcao-correta {
+    background-color: #588157 !important;
+    color: #F5F5DC !important;
+    border-color: #344E41 !important;
+}
+
+.checagem-opcao.opcao-errada {
+    background-color: #c1121f !important;
+    color: #F5F5DC !important;
+    border-color: #780000 !important;
+}
+
+.checagem-feedback {
+    display: none;
+    border-radius: 8px;
+    padding: 0.55rem 0.8rem;
+    font-size: 0.9rem;
+    line-height: 1.4;
+}
+
+.checagem-feedback.checagem-certo {
+    display: block;
+    background-color: #3A5A40;
+    color: #F5F5DC;
+    border-left: 5px solid #A3B18A;
+}
+
+.checagem-feedback.checagem-errado {
+    display: block;
+    background-color: #780000;
+    color: #F5F5DC;
+    border-left: 5px solid #EADBC8;
+}
+
+.quadro-potencia-visual {
+    font-family: 'Courier Prime', monospace;
+    font-size: clamp(1.3rem, 3.8vw, 1.9rem);
+    font-weight: bold;
+    color: #F5F5DC;
+    text-align: center;
+}
+
+body.modo-daltonico .potencia-anatomia-card,
+body.modo-daltonico .rede-social-card,
+body.modo-daltonico .caso-card,
+body.modo-daltonico .quadrado-interativo-box,
+body.modo-daltonico .exemplo-pot-card,
+body.modo-daltonico .raiz-anatomia-faixa,
+body.modo-daltonico .detetive-palco,
+body.modo-daltonico .tabela-potencias-wrap,
+body.modo-daltonico .checagem-item {
+    background-color: var(--dal-card-claro-bg) !important;
+    color: var(--dal-card-claro-texto) !important;
+    border-color: var(--dal-card-claro-borda) !important;
+}
+
+body.modo-daltonico .potencia-formula-destaque,
+body.modo-daltonico .controle-pot-mini,
+body.modo-daltonico .linha-pot-conta,
+body.modo-daltonico .detetive-alvo-box,
+body.modo-daltonico .visor-multiplicacao-expandida,
+body.modo-daltonico .checagem-opcao {
+    background-color: var(--dal-quadro-bg) !important;
+    color: var(--dal-card-claro-texto) !important;
+    border-color: var(--dal-card-claro-borda) !important;
+}
+
+body.modo-daltonico .pot-bloco:not(.pot-bloco-res),
+body.modo-daltonico .rede-rodadas-lista,
+body.modo-daltonico .passos-pot-lista,
+body.modo-daltonico .montador-potencia-wrap {
+    background-color: var(--dal-input-bg) !important;
+    border-color: var(--dal-input-borda) !important;
+}
+
+body.modo-daltonico .potencia-anatomia-card h3,
+body.modo-daltonico .potencia-anatomia-card p,
+body.modo-daltonico .rede-social-card h3,
+body.modo-daltonico .rede-subtitulo,
+body.modo-daltonico .pot-bloco:not(.pot-bloco-res) strong,
+body.modo-daltonico .pot-bloco:not(.pot-bloco-res) small,
+body.modo-daltonico .pot-igual,
+body.modo-daltonico .controle-pot-mini > span,
+body.modo-daltonico .controle-pot-botoes strong,
+body.modo-daltonico .rede-rodada-item,
+body.modo-daltonico .caso-card h3,
+body.modo-daltonico .caso-card p,
+body.modo-daltonico .quadrado-info-lado h3,
+body.modo-daltonico .quadrado-info-lado p,
+body.modo-daltonico .exemplo-pot-card h3,
+body.modo-daltonico .passos-pot-lista p,
+body.modo-daltonico .mono-inline,
+body.modo-daltonico .raiz-termos-grade,
+body.modo-daltonico .detetive-alvo-formula,
+body.modo-daltonico .tabela-potencias td,
+body.modo-daltonico .checagem-pergunta {
+    color: var(--dal-card-claro-texto) !important;
+}
+
+body.modo-daltonico .pot-bloco-res,
+body.modo-daltonico .rede-resumo,
+body.modo-daltonico .quadrado-conta-destaque,
+body.modo-daltonico .quad-celula,
+body.modo-daltonico .passo-pot-final,
+body.modo-daltonico .detetive-btn-raiz.ativo,
+body.modo-daltonico .detetive-comparacao.achou,
+body.modo-daltonico .checagem-opcao.opcao-correta,
+body.modo-daltonico .checagem-feedback.checagem-certo {
+    background: var(--dal-acerto-bg) !important;
+    color: var(--dal-badge-acao-texto) !important;
+    border-color: var(--dal-acerto-borda) !important;
+}
+
+body.modo-daltonico .pot-bloco-res strong,
+body.modo-daltonico .pot-bloco-res small {
+    color: var(--dal-badge-acao-texto) !important;
+}
+
+body.modo-daltonico .cuidado-classico-box,
+body.modo-daltonico .raiz-formula-grande,
+body.modo-daltonico .detetive-comparacao:not(.achou),
+body.modo-daltonico .tabela-potencias th,
+body.modo-daltonico .visor-potencia-gigante {
+    background-color: var(--dal-painel-escuro-bg) !important;
+    color: var(--dal-painel-escuro-texto) !important;
+    border-color: var(--dal-painel-escuro-borda) !important;
+}
+
+body.modo-daltonico .cuidado-classico-box strong,
+body.modo-daltonico .visor-potencia-gigante sup {
+    color: var(--dal-painel-escuro-destaque) !important;
+}
+
+body.modo-daltonico .rede-rodada-item.ativa {
+    background-color: var(--dal-no-hover-bg) !important;
+    color: #000000 !important;
+}
+
+body.modo-daltonico .checagem-opcao.opcao-errada,
+body.modo-daltonico .checagem-feedback.checagem-errado {
+    background-color: var(--dal-erro-bg) !important;
+    color: #FFFFFF !important;
+    border-color: var(--dal-erro-borda) !important;
+}
+
+@media (max-width: 768px) {
+    .potencia-intro-grade,
+    .casos-especiais-grade,
+    .quadrado-interativo-box,
+    .exemplos-pot-duplos,
+    .raiz-termos-grade,
+    .checagem-opcoes {
+        grid-template-columns: 1fr;
+    }
+
+    .quadrado-info-lado {
+        align-items: center;
+        text-align: center;
+    }
+
+    #btn-responder-potencia {
+        width: 100%;
+        padding: 0.75rem 1rem;
+        font-size: 1rem;
+        border-radius: 12px;
+        border-bottom-width: 4px;
+    }
+}
