@@ -693,6 +693,225 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     });
 
+    const elTabSeletor = document.getElementById('tabuada-seletor');
+    const elTabTitulo = document.getElementById('tabuada-lista-titulo');
+    const elTabLista = document.getElementById('tabuada-lista-linhas');
+    const elTabMatriz = document.getElementById('tabuada-matriz');
+    const elTabVisor = document.getElementById('tabuada-visor-celula');
+
+    if (elTabSeletor && elTabLista && elTabMatriz) {
+        let tabA = 3;
+        let tabB = 4;
+
+        function atualizarTabuadaUI() {
+            elTabSeletor.querySelectorAll('.tabuada-btn-num').forEach((btn, idx) => {
+                btn.classList.toggle('ativo', idx + 1 === tabA);
+            });
+
+            if (elTabTitulo) {
+                elTabTitulo.textContent = `Tabuada do ${tabA} (de ${tabA} em ${tabA})`;
+            }
+
+            elTabLista.innerHTML = '';
+            for (let m = 0; m <= 10; m++) {
+                const div = document.createElement('div');
+                div.className = 'tabuada-item-linha' + (m === tabB ? ' destaque-foco' : '');
+                const tag = m === 0 ? 'início no 0' : `+${tabA}`;
+                div.innerHTML = `
+                    <span>${tabA} × ${m} = <strong>${tabA * m}</strong></span>
+                    <span class="tabuada-passo-tag">${tag}</span>
+                `;
+                elTabLista.appendChild(div);
+            }
+
+            elTabMatriz.querySelectorAll('th[data-lin]').forEach(th => {
+                th.classList.toggle('cabecalho-ativo', Number(th.dataset.lin) === tabA);
+            });
+            elTabMatriz.querySelectorAll('th[data-col]').forEach(th => {
+                th.classList.toggle('cabecalho-ativo', Number(th.dataset.col) === tabB);
+            });
+            elTabMatriz.querySelectorAll('.tabuada-celula-btn').forEach(cel => {
+                const l = Number(cel.dataset.l);
+                const c = Number(cel.dataset.c);
+                const ehCruz = l === tabA && c === tabB;
+                const ehFaixa = !ehCruz && (l === tabA || c === tabB);
+                cel.classList.toggle('cruzamento-ativo', ehCruz);
+                cel.classList.toggle('faixa-ativa', ehFaixa);
+            });
+
+            if (elTabVisor) {
+                const prod = tabA * tabB;
+                elTabVisor.innerHTML = `Encontro destacado: <strong>${tabA} × ${tabB} = ${prod}</strong> (somar o ${tabA} por ${tabB} vezes; e ${tabB} × ${tabA} também dá ${prod}!)`;
+            }
+        }
+
+        for (let n = 1; n <= 10; n++) {
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = 'tabuada-btn-num' + (n === tabA ? ' ativo' : '');
+            btn.textContent = String(n);
+            btn.setAttribute('aria-label', `Ver tabuada do ${n}`);
+            btn.addEventListener('click', () => {
+                tabA = n;
+                tocarSom('clique');
+                atualizarTabuadaUI();
+            });
+            elTabSeletor.appendChild(btn);
+        }
+
+        let htmlMatriz = '<thead><tr><th>×</th>';
+        for (let c = 1; c <= 10; c++) {
+            htmlMatriz += `<th data-col="${c}">${c}</th>`;
+        }
+        htmlMatriz += '</tr></thead><tbody>';
+        for (let l = 1; l <= 10; l++) {
+            htmlMatriz += `<tr><th data-lin="${l}">${l}</th>`;
+            for (let c = 1; c <= 10; c++) {
+                htmlMatriz += `<td><button type="button" class="tabuada-celula-btn" data-l="${l}" data-c="${c}" aria-label="${l} vezes ${c} igual a ${l * c}">${l * c}</button></td>`;
+            }
+            htmlMatriz += '</tr>';
+        }
+        htmlMatriz += '</tbody>';
+        elTabMatriz.innerHTML = htmlMatriz;
+
+        elTabMatriz.querySelectorAll('.tabuada-celula-btn').forEach(cel => {
+            cel.addEventListener('click', () => {
+                tabA = Number(cel.dataset.l);
+                tabB = Number(cel.dataset.c);
+                tocarSom('clique');
+                atualizarTabuadaUI();
+            });
+        });
+
+        atualizarTabuadaUI();
+    }
+
+    const elValSinalTab = document.getElementById('valor-sinal-tab');
+    const btnSinalMenos = document.getElementById('btn-sinal-tab-menos');
+    const btnSinalMais = document.getElementById('btn-sinal-tab-mais');
+    const btnSinalDegrau = document.getElementById('btn-sinal-degrau');
+    const btnSinalTodos = document.getElementById('btn-sinal-todos');
+    const elTitPos = document.getElementById('titulo-prova-pos');
+    const elSubPos = document.getElementById('sub-prova-pos');
+    const elListaPos = document.getElementById('lista-prova-pos');
+    const elTitNeg = document.getElementById('titulo-prova-neg');
+    const elSubNeg = document.getElementById('sub-prova-neg');
+    const elListaNeg = document.getElementById('lista-prova-neg');
+
+    if (elListaPos && elListaNeg) {
+        let baseSinal = 3;
+        let degrausNegativosVisiveis = 1;
+
+        function formatarComSinal(v) {
+            if (v > 0) return `+${v}`;
+            return String(v);
+        }
+
+        function renderizarProvaSinaisTabuada() {
+            const n = baseSinal;
+            if (elValSinalTab) elValSinalTab.textContent = String(n);
+            if (elTitPos) elTitPos.textContent = `1. Tabuada do +${n}: por que (+${n}) × (−) dá negativo?`;
+            if (elSubPos) elSubPos.textContent = `Descendo na tabuada do +${n}, cada linha subtrai ${n} do resultado anterior:`;
+            if (elTitNeg) elTitNeg.textContent = `2. Tabuada do −${n}: por que (−${n}) × (−) dá positivo?`;
+            if (elSubNeg) elSubNeg.textContent = `Na tabuada do −${n}, repare que descer uma linha AUMENTA +${n} a cada passo:`;
+
+            const multBase = [3, 2, 1, 0];
+            const multNeg = [-1, -2, -3].slice(0, degrausNegativosVisiveis);
+            const todosMult = multBase.concat(multNeg);
+
+            elListaPos.innerHTML = '';
+            todosMult.forEach((m, idx) => {
+                const res = n * m;
+                const div = document.createElement('div');
+                let cls = 'degrau-sinal-linha';
+                if (m === 0) cls += ' degrau-zero';
+                if (m < 0) cls += ' degrau-descoberto-neg';
+                div.className = cls;
+                const mTxt = m < 0 ? `(${m})` : String(m);
+                const variacao = idx === 0 ? 'partida' : `−${n}`;
+                div.innerHTML = `
+                    <span>(+${n}) × ${mTxt} = <strong>${formatarComSinal(res)}</strong></span>
+                    <span class="degrau-variacao">${variacao}</span>
+                `;
+                elListaPos.appendChild(div);
+            });
+
+            const concl1 = document.createElement('p');
+            concl1.className = 'sinal-prova-conclusao';
+            concl1.innerHTML = `Abaixo de 0, continuar tirando ${n} leva aos negativos: <strong>(+) × (−) = (−)</strong> e, trocando a ordem, <strong>(−) × (+) = (−)</strong>!`;
+            elListaPos.appendChild(concl1);
+
+            elListaNeg.innerHTML = '';
+            todosMult.forEach((m, idx) => {
+                const res = (-n) * m;
+                const div = document.createElement('div');
+                let cls = 'degrau-sinal-linha';
+                if (m === 0) cls += ' degrau-zero';
+                if (m < 0) cls += ' degrau-descoberto-pos';
+                div.className = cls;
+                const mTxt = m < 0 ? `(${m})` : String(m);
+                const variacao = idx === 0 ? 'pela coluna 1' : `+${n}`;
+                div.innerHTML = `
+                    <span>(−${n}) × ${mTxt} = <strong>${formatarComSinal(res)}</strong></span>
+                    <span class="degrau-variacao">${variacao}</span>
+                `;
+                elListaNeg.appendChild(div);
+            });
+
+            const concl2 = document.createElement('p');
+            concl2.className = 'sinal-prova-conclusao';
+            concl2.innerHTML = `Abaixo de 0, continuar somando +${n} faz nascer números positivos: é por isso que <strong>(−) × (−) = (+)</strong>!`;
+            elListaNeg.appendChild(concl2);
+
+            if (btnSinalDegrau) {
+                btnSinalDegrau.textContent = degrausNegativosVisiveis >= 3
+                    ? 'Voltar para 1º degrau'
+                    : `Revelar próximo degrau (${degrausNegativosVisiveis}/3)`;
+            }
+        }
+
+        if (btnSinalMenos) {
+            btnSinalMenos.addEventListener('click', () => {
+                if (baseSinal <= 1) { tocarSom('erro'); return; }
+                baseSinal--;
+                tocarSom('clique');
+                renderizarProvaSinaisTabuada();
+            });
+        }
+
+        if (btnSinalMais) {
+            btnSinalMais.addEventListener('click', () => {
+                if (baseSinal >= 9) { tocarSom('erro'); return; }
+                baseSinal++;
+                tocarSom('clique');
+                renderizarProvaSinaisTabuada();
+            });
+        }
+
+        if (btnSinalDegrau) {
+            btnSinalDegrau.addEventListener('click', () => {
+                if (degrausNegativosVisiveis >= 3) {
+                    degrausNegativosVisiveis = 1;
+                    tocarSom('clique');
+                } else {
+                    degrausNegativosVisiveis++;
+                    tocarSom(degrausNegativosVisiveis === 3 ? 'acerto' : 'moeda');
+                }
+                renderizarProvaSinaisTabuada();
+            });
+        }
+
+        if (btnSinalTodos) {
+            btnSinalTodos.addEventListener('click', () => {
+                degrausNegativosVisiveis = 3;
+                tocarSom('acerto');
+                renderizarProvaSinaisTabuada();
+            });
+        }
+
+        renderizarProvaSinaisTabuada();
+    }
+
     const QUESTOES_MODULO3 = [
         {
             id: 1,

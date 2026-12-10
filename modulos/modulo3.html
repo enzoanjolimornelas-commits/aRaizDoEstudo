@@ -22,7 +22,7 @@
     </header>
 
     <main class="modulo-main">
-        <div class="modulo-quadro" data-paginas="7">
+        <div class="modulo-quadro" data-paginas="9">
             <nav class="modulo-abas" role="tablist" aria-label="Etapas do Módulo 3">
                 <button type="button" class="aba-btn ativa" id="aba-btn-teoria" role="tab" aria-selected="true" aria-controls="painel-teoria">
                     Teoria
@@ -81,6 +81,34 @@
                                     </div>
                                     <p class="lado-leitura" id="teoria-leitura">3 grupos de 4 estrelas: 3 vezes 4 é igual a 12.</p>
                                     <button type="button" id="btn-trocar-ordem" class="btn-secundario-modulo">Trocar a ordem</button>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="pagina">
+                        <div class="picnic-secao">
+                            <div class="pascalina-cabecalho">
+                                <h2>A Tabuada: O Mapa das Multiplicações</h2>
+                                <p>Na tabuada, cada linha para baixo simplesmente <strong>soma o mesmo número</strong> mais uma vez — e cada linha para cima <strong>subtrai</strong> esse número. Escolha uma tabuada ou clique em qualquer encontro do quadro:</p>
+                            </div>
+
+                            <div class="tabuada-palco">
+                                <div class="tabuada-seletor" id="tabuada-seletor" role="group" aria-label="Escolher número da tabuada de 1 a 10"></div>
+
+                                <div class="tabuada-grade-dupla">
+                                    <div class="tabuada-lista-card">
+                                        <h3 id="tabuada-lista-titulo">Tabuada do 3 (de 3 em 3)</h3>
+                                        <div class="tabuada-lista-linhas" id="tabuada-lista-linhas"></div>
+                                    </div>
+
+                                    <div class="tabuada-matriz-card">
+                                        <h3>Tábua Completa (1 a 10)</h3>
+                                        <div class="tabuada-matriz-scroll">
+                                            <table class="tabuada-matriz" id="tabuada-matriz" aria-label="Quadro completo da tabuada de 1 a 10"></table>
+                                        </div>
+                                        <p class="tabuada-visor-celula" id="tabuada-visor-celula">Clique em um resultado da tábua para destacar os dois fatores!</p>
+                                    </div>
                                 </div>
                             </div>
                         </div>
@@ -293,11 +321,51 @@
                             </div>
                         </div>
                     </section>
+
+                    <section class="pagina">
+                        <div class="picnic-secao">
+                            <div class="pascalina-cabecalho">
+                                <h2>Por que a Regra dos Sinais Funciona? Veja na Tabuada!</h2>
+                                <p>A regra dos sinais (inclusive <strong>menos vezes menos dar mais</strong>) não foi inventada por acaso: ela nasce ao continuar o padrão de degraus iguais da própria <strong>tabuada</strong> abaixo do zero!</p>
+                            </div>
+
+                            <div class="sinais-tabuada-palco">
+                                <div class="sinais-tabuada-topo">
+                                    <div class="controle-contador">
+                                        <span class="controle-rotulo">Número da tabuada</span>
+                                        <div class="controle-botoes">
+                                            <button type="button" class="btn-contador" id="btn-sinal-tab-menos" aria-label="Diminuir número da tabuada">-</button>
+                                            <strong class="controle-valor" id="valor-sinal-tab">3</strong>
+                                            <button type="button" class="btn-contador" id="btn-sinal-tab-mais" aria-label="Aumentar número da tabuada">+</button>
+                                        </div>
+                                    </div>
+                                    <div class="sinais-tabuada-acoes">
+                                        <button type="button" class="btn-destaque-modulo" id="btn-sinal-degrau">Revelar próximo degrau</button>
+                                        <button type="button" class="btn-secundario-modulo" id="btn-sinal-todos">Mostrar tabuada completa</button>
+                                    </div>
+                                </div>
+
+                                <div class="sinais-tabuada-colunas">
+                                    <div class="sinal-prova-card">
+                                        <h3 id="titulo-prova-pos">1. Tabuada do +3: por que (+3) × (−) dá negativo?</h3>
+                                        <p class="sinal-prova-sub" id="sub-prova-pos">Ao diminuir 1 no multiplicador, o resultado sempre diminui 3:</p>
+                                        <div class="sinal-prova-lista" id="lista-prova-pos"></div>
+                                    </div>
+
+                                    <div class="sinal-prova-card">
+                                        <h3 id="titulo-prova-neg">2. Tabuada do −3: por que (−3) × (−) dá positivo?</h3>
+                                        <p class="sinal-prova-sub" id="sub-prova-neg">Já sabemos quanto dá (−3) vezes positivo. Repare que agora cada linha abaixo AUMENTA +3:</p>
+                                        <div class="sinal-prova-lista" id="lista-prova-neg"></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
                 </div>
 
                 <div class="modulo-botoes">
                     <button type="button" id="btn-voltar">Voltar</button>
-                    <span id="indicador-pagina" class="indicador-pagina">Página 1 de 7</span>
+                    <span id="indicador-pagina" class="indicador-pagina">Página 1 de 9</span>
                     <button type="button" id="btn-avancar">Avançar</button>
                 </div>
             </div>

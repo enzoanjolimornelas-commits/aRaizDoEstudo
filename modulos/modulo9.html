@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Módulo 9: Equações do 2º Grau - A √Raiz do Estudo</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/modulos.css">
+    <link rel="stylesheet" href="../css/modulo2.css">
+    <link rel="stylesheet" href="../css/modulo9.css">
+    <script src="../js/script.js" defer></script>
+    <script src="../js/modulos.js" defer></script>
+    <script src="../js/modulo9Interacao.js" defer></script>
+</head>
+<body class="pagina-modulo">
+    <header>
+        <input type="search" placeholder="Pesquisar ramos, folhas ou raízes..." id="pesquisar">
+        <a href="../index.html" class="logo">
+            <h1>A √Raiz do Estudo</h1>
+        </a>
+        <div></div>
+    </header>
+
+    <main class="modulo-main">
+        <div class="modulo-quadro" data-paginas="6">
+            <nav class="modulo-abas" role="tablist" aria-label="Etapas do Módulo 9">
+                <button type="button" class="aba-btn ativa" id="aba-btn-teoria" role="tab" aria-selected="true" aria-controls="painel-teoria">
+                    Teoria
+                </button>
+                <button type="button" class="aba-btn" id="aba-btn-exercicios" role="tab" aria-selected="false" aria-controls="painel-exercicios">
+                    Exercícios
+                </button>
+            </nav>
+
+            <div id="painel-teoria" class="painel-aba ativo" role="tabpanel" aria-labelledby="aba-btn-teoria">
+                <div class="modulo-conteudo">
+                    <section class="pagina ativa">
+                        <div class="teoria teoria-vertical">
+                            <div class="pascalina-cabecalho" style="align-self: center;">
+                                <h2>O que é uma Equação Quadrática (2º Grau)?</h2>
+                                <p>Quando a incógnita aparece elevada ao quadrado (<strong>x<sup>2</sup></strong>), temos uma <strong>equação do 2º grau</strong>. Sua forma geral (ou reduzida) é <strong>ax<sup>2</sup> + bx + c = 0</strong>, sempre com <strong>a ≠ 0</strong>.</p>
+                            </div>
+
+                            <div class="quad-dupla">
+                                <div class="quad-card">
+                                    <h3>Coeficientes e Raízes</h3>
+                                    <div class="quad-box-interno">
+                                        <p><strong>a</strong> acompanha <strong>x<sup>2</sup></strong> (se a fosse 0, x<sup>2</sup> sumiria e deixaria de ser do 2º grau).</p>
+                                        <p><strong>b</strong> acompanha <strong>x</strong>.</p>
+                                        <p><strong>c</strong> é o <strong>termo independente</strong> (sozinho, sem x).</p>
+                                    </div>
+                                    <p><strong>Exemplo do terreno:</strong> Um terreno quadrado de lado x tem área 49 m<sup>2</sup> (<strong>x<sup>2</sup> = 49</strong> ou <strong>x<sup>2</sup> − 49 = 0</strong>). Dois números ao quadrado dão 49: <strong>x = 7</strong> e <strong>x = −7</strong> (na medida física, usamos x = 7 m).</p>
+                                </div>
+
+                                <div class="quad-card">
+                                    <h3>Completas vs Incompletas (teste!)</h3>
+                                    <p>Clique em uma equação para extrair <strong>a, b, c</strong> e ver seu tipo:</p>
+                                    <div class="seletor-quad-pills" id="seletor-id-coef"></div>
+                                    <div class="visor-id-coef" id="visor-id-coef"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="pagina">
+                        <div class="teoria teoria-vertical">
+                            <div class="pascalina-cabecalho" style="align-self: center;">
+                                <h2>Resolvendo Equações Incompletas (Mais Rápido!)</h2>
+                                <p>Antes de usar fórmulas longas, verifique se falta o termo <strong>bx</strong> ou o termo <strong>c</strong> — as incompletas têm atalhos diretos:</p>
+                            </div>
+
+                            <div class="quad-dupla">
+                                <div class="quad-card">
+                                    <h3>Caso A: Falta bx (b = 0)</h3>
+                                    <p>Basta isolar <strong>x<sup>2</sup></strong> e extrair a raiz quadrada com <strong>+ e −</strong>.</p>
+                                    <div class="quad-box-interno">
+                                        <p><strong>Exemplo 1:</strong> <strong>2x<sup>2</sup> − 18 = 0</strong></p>
+                                        <p><strong>Passo 1:</strong> Some 18 aos dois lados → <span class="mono-q">2x<sup>2</sup> = 18</span></p>
+                                        <p><strong>Passo 2:</strong> Divida por 2 → <span class="mono-q">x<sup>2</sup> = <span class="frac-q"><span>18</span><span>2</span></span> = 9</span></p>
+                                        <p><strong>Passo 3:</strong> Extraia ±√9 → <span class="mono-q">x = ±3</span></p>
+                                        <p class="quad-selo-final">Raízes: x₁ = 3 e x₂ = −3</p>
+                                    </div>
+                                </div>
+
+                                <div class="quad-card">
+                                    <h3>Caso B: Falta c (c = 0)</h3>
+                                    <p>Coloque <strong>x em evidência</strong>: se um produto dá zero, pelo menos um fator é zero!</p>
+                                    <div class="quad-box-interno">
+                                        <p><strong>Exemplo 2:</strong> <strong>x<sup>2</sup> − 7x = 0</strong></p>
+                                        <p><strong>Passo 1:</strong> Fator comum x → <span class="mono-q">x · (x − 7) = 0</span></p>
+                                        <p><strong>Passo 2:</strong> Iguale cada fator a zero:<br><span class="mono-q">x₁ = 0</span> &nbsp;ou&nbsp; <span class="mono-q">x − 7 = 0</span></p>
+                                        <p><strong>Passo 3:</strong> Some 7 na segunda → <span class="mono-q">x₂ = 7</span></p>
+                                        <p class="quad-selo-final">Raízes: x₁ = 0 e x₂ = 7</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="pagina">
+                        <div class="picnic-secao">
+                            <div class="pascalina-cabecalho">
+                                <h2>Demonstração Geométrica da Fórmula de Bhaskara</h2>
+                                <p>Séculos atrás, matemáticos como Al-Khwarizmi descobriram como resolver equações completas <strong>completando um quadrado de verdade</strong>! Alterne entre o exemplo numérico e o caso geral com letras e avance pelas 3 etapas:</p>
+                            </div>
+
+                            <div class="geo-prova-palco">
+                                <div class="geo-topo-bar">
+                                    <div class="seletor-quad-pills" id="geo-modo-seletor" role="group" aria-label="Modo da demonstração geométrica">
+                                        <button type="button" class="btn-quad-pill ativo" data-modo-geo="numerico">Exemplo: x² + 6x = 16</button>
+                                        <button type="button" class="btn-quad-pill" data-modo-geo="geral">Caso Geral: ax² + bx + c = 0</button>
+                                    </div>
+                                    <div class="seletor-quad-pills" id="geo-etapa-seletor" role="group" aria-label="Etapas de completar o quadrado">
+                                        <button type="button" class="btn-quad-pill ativo" data-etapa-geo="1">1. Figura inicial</button>
+                                        <button type="button" class="btn-quad-pill" data-etapa-geo="2">2. Dividir retângulo</button>
+                                        <button type="button" class="btn-quad-pill" data-etapa-geo="3">3. Fechar o quadrado!</button>
+                                    </div>
+                                </div>
+
+                                <div class="geo-conteudo-grade">
+                                    <div class="geo-svg-caixa">
+                                        <svg id="geo-bhaskara-svg" class="geo-bhaskara-svg" viewBox="0 0 300 245" aria-label="Demonstração geométrica completando o quadrado"></svg>
+                                    </div>
+                                    <div class="geo-explicacao-caixa" id="geo-explicacao-caixa"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="pagina">
+                        <div class="picnic-secao">
+                            <div class="pascalina-cabecalho">
+                                <h2>Demonstração Algébrica Completa da Fórmula de Bhaskara</h2>
+                                <p>Agora fazemos exatamente a mesma ideia de <strong>completar o quadrado</strong> usando álgebra pura, partindo de <strong>ax<sup>2</sup> + bx + c = 0 (a ≠ 0)</strong> até isolar <strong>x</strong>:</p>
+                            </div>
+
+                            <div class="prova-algebrica-palco">
+                                <div class="prova-alg-topo">
+                                    <span>Avance linha por linha para acompanhar cada transformação:</span>
+                                    <div class="prova-alg-botoes">
+                                        <button type="button" class="btn-mini-pascalina" id="btn-prova-passo">Próximo passo</button>
+                                        <button type="button" class="btn-secundario-modulo" id="btn-prova-tudo">Mostrar todos os 7 passos</button>
+                                    </div>
+                                </div>
+                                <div class="prova-alg-lista" id="prova-alg-lista"></div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="pagina">
+                        <div class="teoria teoria-vertical">
+                            <div class="pascalina-cabecalho" style="align-self: center;">
+                                <h2>Discriminante (Δ) e Exemplos Completos Linha a Linha</h2>
+                                <p>O número <strong>Δ = b<sup>2</sup> − 4ac</strong> (lê-se <em>"delta"</em>) avisa quantas raízes reais existem antes mesmo de terminar a fórmula <span class="mono-q">x = <span class="frac-q"><span>−b ± <span class="rad-q"><span>√</span><span>Δ</span></span></span><span>2a</span></span></span>:</p>
+                            </div>
+
+                            <div class="delta-tres-faixa">
+                                <div class="delta-sinal-card delta-pos">
+                                    <strong>Δ &gt; 0 (positivo)</strong>
+                                    <span>Duas raízes reais diferentes (x₁ ≠ x₂).</span>
+                                </div>
+                                <div class="delta-sinal-card delta-zero">
+                                    <strong>Δ = 0 (zero)</strong>
+                                    <span>Duas raízes reais iguais (uma única raiz dupla).</span>
+                                </div>
+                                <div class="delta-sinal-card delta-neg">
+                                    <strong>Δ &lt; 0 (negativo)</strong>
+                                    <span>Nenhuma raiz real (não há quadrado real negativo).</span>
+                                </div>
+                            </div>
+
+                            <div class="quad-dupla">
+                                <div class="quad-card">
+                                    <h3>Exemplo 3 (Δ &gt; 0): x<sup>2</sup> − 5x + 6 = 0</h3>
+                                    <div class="quad-box-interno">
+                                        <p><strong>1.</strong> a = 1, b = −5, c = 6</p>
+                                        <p><strong>2.</strong> Δ = (−5)<sup>2</sup> − 4 · 1 · 6 = 25 − 24 = <strong>1</strong></p>
+                                        <p><strong>3.</strong> x = <span class="frac-q"><span>−(−5) ± <span class="rad-q"><span>√</span><span>1</span></span></span><span>2 · 1</span></span> = <span class="frac-q"><span>5 ± 1</span><span>2</span></span></p>
+                                        <p class="quad-selo-final">x₁ = (5+1)/2 = 3 &nbsp;|&nbsp; x₂ = (5−1)/2 = 2</p>
+                                    </div>
+                                </div>
+
+                                <div class="quad-card">
+                                    <h3>Exemplo 4 (Δ = 0): x<sup>2</sup> − 6x + 9 = 0</h3>
+                                    <div class="quad-box-interno">
+                                        <p><strong>1.</strong> a = 1, b = −6, c = 9</p>
+                                        <p><strong>2.</strong> Δ = (−6)<sup>2</sup> − 4 · 1 · 9 = 36 − 36 = <strong>0</strong></p>
+                                        <p><strong>3.</strong> x = <span class="frac-q"><span>−(−6) ± <span class="rad-q"><span>√</span><span>0</span></span></span><span>2 · 1</span></span> = <span class="frac-q"><span>6 ± 0</span><span>2</span></span> = 3</p>
+                                        <p class="quad-selo-final">Raiz real dupla única: x = 3</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="pagina">
+                        <div class="picnic-secao">
+                            <div class="pascalina-cabecalho">
+                                <h2>Erros Comuns para Evitar + Verificação Rápida</h2>
+                                <p>Fique atento aos 4 tropeços mais frequentes ao resolver equações do 2º grau:</p>
+                            </div>
+
+                            <div class="erros-quad-grade">
+                                <div class="erro-quad-card">
+                                    <h3>1. Parênteses em b² negativo</h3>
+                                    <p><strong>(−5)<sup>2</sup> = +25</strong>, enquanto −5<sup>2</sup> = −25. Sempre coloque parênteses ao elevar b negativo!</p>
+                                </div>
+                                <div class="erro-quad-card">
+                                    <h3>2. Sinal de −b na fórmula</h3>
+                                    <p>Se <strong>b = −5</strong>, então <strong>−b = −(−5) = +5</strong>. Cuidado para não esquecer a inversão de sinal!</p>
+                                </div>
+                                <div class="erro-quad-card">
+                                    <h3>3. Lembrar que x² tem a = 1</h3>
+                                    <p>Em <strong>x<sup>2</sup> + 3x − 4 = 0</strong>, o coeficiente <strong>a vale 1</strong> (e nunca 0).</p>
+                                </div>
+                                <div class="erro-quad-card">
+                                    <h3>4. Não esquecer a raiz negativa</h3>
+                                    <p>Em <strong>x<sup>2</sup> = 25</strong>, tanto <strong>5</strong> quanto <strong>−5</strong> são raízes (só descartamos −5 em medidas físicas).</p>
+                                </div>
+                            </div>
+
+                            <div class="checagem-lista" id="checagem-modulo9">
+                                <div class="checagem-item" data-correta="c">
+                                    <p class="checagem-pergunta"><strong>1.</strong> Na equação <strong>3x<sup>2</sup> − 12 = 0</strong>, quais são os valores dos coeficientes <strong>a, b</strong> e <strong>c</strong>?</p>
+                                    <div class="checagem-opcoes">
+                                        <button type="button" class="checagem-opcao" data-opcao="a">a = 3, b = −12 e c = 0</button>
+                                        <button type="button" class="checagem-opcao" data-opcao="b">a = 3, b = 1 e c = −12</button>
+                                        <button type="button" class="checagem-opcao" data-opcao="c">a = 3, b = 0 e c = −12 (pois não há termo com x)</button>
+                                    </div>
+                                    <p class="checagem-feedback" data-certo="Exato! Como não aparece nenhum termo com x elevado a 1, b = 0, e −12 é o termo independente c." data-errado="Repare que −12 está sozinho, sem x: ele é o termo independente c! Como falta o termo bx, temos b = 0."></p>
+                                </div>
+
+                                <div class="checagem-item" data-correta="a">
+                                    <p class="checagem-pergunta"><strong>2.</strong> Se ao calcular Δ encontramos <strong>Δ = −16</strong>, o que podemos concluir imediatamente?</p>
+                                    <div class="checagem-opcoes">
+                                        <button type="button" class="checagem-opcao" data-opcao="a">A equação não possui nenhuma raiz real, pois não existe número real cujo quadrado seja −16</button>
+                                        <button type="button" class="checagem-opcao" data-opcao="b">As raízes reais usam √(−16) = −4</button>
+                                        <button type="button" class="checagem-opcao" data-opcao="c">A equação tem uma única raiz real dupla igual a −16</button>
+                                    </div>
+                                    <p class="checagem-feedback" data-certo="Perfeito! Como (−4)² = +16 e (+4)² = +16, nenhum número real ao quadrado dá −16. Logo, não há raízes reais!" data-errado="Cuidado: (−4) × (−4) dá +16, e não −16! Quando Δ < 0, a equação não tem raízes reais."></p>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+                </div>
+
+                <div class="modulo-botoes">
+                    <button type="button" id="btn-voltar">Voltar</button>
+                    <span id="indicador-pagina" class="indicador-pagina">Página 1 de 7</span>
+                    <button type="button" id="btn-avancar">Avançar</button>
+                </div>
+            </div>
+
+            <div id="painel-exercicios" class="painel-aba" role="tabpanel" aria-labelledby="aba-btn-exercicios">
+                <div class="exercicios-wrapper">
+                    <div class="exercicios-topo">
+                        <div class="exercicios-status">
+                            <span id="exercicio-progresso-texto" class="badge-progresso">Questão 1 de 20</span>
+                            <span id="exercicio-tipo-badge" class="badge-tipo-questao">Coeficientes a, b e c</span>
+                            <span id="exercicio-placar" class="badge-placar">Acertos: 0 / 20</span>
+                        </div>
+                        <div class="exercicios-trilha" id="exercicios-trilha" aria-label="Navegação pelas 20 questões"></div>
+                    </div>
+
+                    <div class="exercicio-card" id="exercicio-card">
+                        <h3 id="exercicio-titulo" class="exercicio-titulo">Questão 1</h3>
+                        <p id="exercicio-enunciado" class="exercicio-enunciado"></p>
+
+                        <div id="exercicio-quadro-visual" class="exercicio-quadro-visual" style="display: none;"></div>
+
+                        <div id="exercicio-coef-area" class="exercicio-pascalina-area exercicio-coef-area" style="display: none;">
+                            <div class="exercicio-pascalina-instrucao">
+                                <span id="exercicio-coef-dica">Ajuste os coeficientes a, b e c da equação na forma ax² + bx + c = 0!</span>
+                                <button type="button" id="btn-resetar-coef-ex" class="btn-mini-pascalina">Zerar painel</button>
+                            </div>
+                            <div id="painel-coef-exercicio" class="painel-coef-exercicio"></div>
+                            <div class="pascalina-ex-status">
+                                <span>Equação montada: <strong id="coef-ex-equacao">1x² + 0x + 0 = 0</strong></span>
+                                <button type="button" id="btn-responder-coef" class="btn-destaque-modulo">Confirmar Coeficientes</button>
+                            </div>
+                        </div>
+
+                        <div id="exercicio-input-box" class="exercicio-input-box" style="display: none;">
+                            <label for="exercicio-input-resposta">Digite sua resposta:</label>
+                            <div class="exercicio-input-linha">
+                                <input type="text" id="exercicio-input-resposta" placeholder="Digite o resultado..." autocomplete="off">
+                                <button type="button" id="btn-verificar-input" class="btn-destaque-modulo">Responder</button>
+                            </div>
+                        </div>
+
+                        <div id="exercicio-opcoes" class="exercicio-opcoes" style="display: none;"></div>
+
+                        <div id="exercicio-feedback-inline" class="exercicio-feedback-inline" style="display: none;"></div>
+
+                        <div id="exercicio-resumo-final" class="exercicio-resumo-final" style="display: none;"></div>
+                    </div>
+
+                    <div class="exercicios-rodape">
+                        <button type="button" id="btn-questao-anterior">← Questão Anterior</button>
+                        <button type="button" id="btn-proxima-questao">Próxima Questão →</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+</body>
+</html>

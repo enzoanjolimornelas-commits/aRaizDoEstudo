@@ -882,6 +882,283 @@
     object-fit: contain;
 }
 
+.tabuada-palco,
+.sinais-tabuada-palco {
+    width: 100%;
+    background-color: #F5F5DC;
+    border: 3px solid #3E2723;
+    border-radius: 14px;
+    padding: 0.95rem 1rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.85rem;
+}
+
+.tabuada-seletor {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.4rem;
+}
+
+.tabuada-btn-num,
+.tabuada-btn-num:hover,
+.tabuada-btn-num:active {
+    width: 40px;
+    min-width: 40px;
+    max-width: 40px;
+    height: 36px;
+    min-height: 36px;
+    max-height: 36px;
+    flex: 0 0 40px;
+    padding: 0;
+    margin: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Courier Prime', monospace;
+    font-size: 0.98rem;
+    font-weight: bold;
+    border-radius: 9px;
+    background-color: #DAD7CD;
+    color: #344E41;
+    border: 2px solid #588157;
+    border-bottom-width: 3px;
+    transform: none;
+}
+
+.tabuada-btn-num.ativo,
+.tabuada-btn-num.ativo:hover {
+    background-color: #3A5A40;
+    color: #F5F5DC;
+    border-color: #344E41;
+}
+
+.tabuada-grade-dupla {
+    display: grid;
+    grid-template-columns: 0.9fr 1.25fr;
+    gap: 0.9rem;
+    align-items: start;
+}
+
+.tabuada-lista-card,
+.tabuada-matriz-card,
+.sinal-prova-card {
+    background-color: #EADBC8;
+    border: 2px solid #3E2723;
+    border-radius: 12px;
+    padding: 0.75rem 0.85rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.tabuada-lista-card h3,
+.tabuada-matriz-card h3,
+.sinal-prova-card h3 {
+    color: #344E41;
+    font-size: 1rem;
+    text-align: center;
+}
+
+.tabuada-lista-linhas {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+}
+
+.tabuada-item-linha {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: #FFFDF7;
+    border: 1px solid rgba(62, 39, 35, 0.25);
+    border-radius: 7px;
+    padding: 0.24rem 0.6rem;
+    font-family: 'Courier Prime', monospace;
+    font-size: 0.92rem;
+    color: #1F1F1F;
+}
+
+.tabuada-item-linha.destaque-foco {
+    background-color: #3A5A40;
+    color: #F5F5DC;
+    border-color: #344E41;
+    font-weight: bold;
+}
+
+.tabuada-passo-tag {
+    font-size: 0.78rem;
+    color: #3A5A40;
+    font-weight: bold;
+}
+
+.tabuada-item-linha.destaque-foco .tabuada-passo-tag {
+    color: #DAD7CD;
+}
+
+.tabuada-matriz-scroll {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.tabuada-matriz {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 305px;
+    table-layout: fixed;
+}
+
+.tabuada-matriz th,
+.tabuada-matriz td {
+    border: 1px solid rgba(62, 39, 35, 0.3);
+    padding: 0;
+    text-align: center;
+    height: 27px;
+    font-family: 'Courier Prime', monospace;
+    font-size: 0.82rem;
+}
+
+.tabuada-matriz th {
+    background-color: #3E2723;
+    color: #F5F5DC;
+    font-weight: bold;
+}
+
+.tabuada-matriz th.cabecalho-ativo {
+    background-color: #3A5A40;
+}
+
+.tabuada-celula-btn,
+.tabuada-celula-btn:hover,
+.tabuada-celula-btn:active {
+    width: 100%;
+    height: 27px;
+    min-height: 27px;
+    max-height: 27px;
+    padding: 0;
+    margin: 0;
+    border: none;
+    border-radius: 0;
+    box-shadow: none;
+    transform: none;
+    background-color: #FFFDF7;
+    color: #1F1F1F;
+    font-family: 'Courier Prime', monospace;
+    font-size: 0.82rem;
+    font-weight: bold;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.tabuada-celula-btn.faixa-ativa {
+    background-color: #DAD7CD;
+    color: #1F1F1F;
+}
+
+.tabuada-celula-btn.cruzamento-ativo,
+.tabuada-celula-btn.cruzamento-ativo:hover {
+    background-color: #3A5A40;
+    color: #F5F5DC;
+}
+
+.tabuada-visor-celula {
+    background-color: #3E2723;
+    color: #F5F5DC;
+    border: 2px solid #A3B18A;
+    border-radius: 8px;
+    padding: 0.45rem 0.65rem;
+    font-size: 0.88rem;
+    text-align: center;
+    line-height: 1.35;
+}
+
+.sinais-tabuada-topo {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.7rem;
+}
+
+.sinais-tabuada-acoes {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+
+.sinais-tabuada-colunas {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.9rem;
+    align-items: stretch;
+}
+
+.sinal-prova-sub {
+    color: #1F1F1F;
+    font-size: 0.88rem;
+    line-height: 1.38;
+    text-align: center;
+}
+
+.sinal-prova-lista {
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+}
+
+.degrau-sinal-linha {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.4rem;
+    background-color: #FFFDF7;
+    border: 1.5px solid rgba(62, 39, 35, 0.25);
+    border-radius: 8px;
+    padding: 0.32rem 0.65rem;
+    font-family: 'Courier Prime', monospace;
+    font-size: 0.92rem;
+    color: #1F1F1F;
+}
+
+.degrau-sinal-linha.degrau-zero {
+    border-style: dashed;
+    border-color: #3E2723;
+    font-weight: bold;
+}
+
+.degrau-sinal-linha.degrau-descoberto-neg {
+    background-color: #780000;
+    color: #F5F5DC;
+    border-color: #3E2723;
+    font-weight: bold;
+}
+
+.degrau-sinal-linha.degrau-descoberto-pos {
+    background-color: #3A5A40;
+    color: #F5F5DC;
+    border-color: #344E41;
+    font-weight: bold;
+}
+
+.degrau-variacao {
+    font-size: 0.78rem;
+    font-weight: bold;
+    opacity: 0.92;
+}
+
+.sinal-prova-conclusao {
+    background-color: #3E2723;
+    color: #F5F5DC;
+    border: 2px solid #A3B18A;
+    border-radius: 8px;
+    padding: 0.48rem 0.68rem;
+    font-size: 0.86rem;
+    line-height: 1.36;
+    text-align: center;
+}
+
 body.modo-daltonico .cinema-palco {
     background: linear-gradient(180deg, var(--dal-painel-escuro-bg) 0%, var(--dal-painel-escuro-bg-2) 100%) !important;
     border-color: var(--dal-painel-escuro-borda) !important;
@@ -1000,6 +1277,71 @@ body.modo-daltonico .item-estrela {
     background: var(--dal-painel-escuro-destaque) !important;
 }
 
+body.modo-daltonico .tabuada-palco,
+body.modo-daltonico .sinais-tabuada-palco {
+    background-color: var(--dal-card-claro-bg) !important;
+    color: var(--dal-card-claro-texto) !important;
+    border-color: var(--dal-card-claro-borda) !important;
+}
+
+body.modo-daltonico .tabuada-lista-card,
+body.modo-daltonico .tabuada-matriz-card,
+body.modo-daltonico .sinal-prova-card,
+body.modo-daltonico .tabuada-btn-num:not(.ativo) {
+    background-color: var(--dal-quadro-bg) !important;
+    color: var(--dal-card-claro-texto) !important;
+    border-color: var(--dal-card-claro-borda) !important;
+}
+
+body.modo-daltonico .tabuada-lista-card h3,
+body.modo-daltonico .tabuada-matriz-card h3,
+body.modo-daltonico .sinal-prova-card h3,
+body.modo-daltonico .sinal-prova-sub,
+body.modo-daltonico .tabuada-passo-tag {
+    color: var(--dal-card-claro-texto) !important;
+}
+
+body.modo-daltonico .tabuada-item-linha:not(.destaque-foco),
+body.modo-daltonico .tabuada-celula-btn:not(.cruzamento-ativo):not(.faixa-ativa),
+body.modo-daltonico .degrau-sinal-linha:not(.degrau-descoberto-neg):not(.degrau-descoberto-pos) {
+    background-color: var(--dal-input-bg) !important;
+    color: var(--dal-input-texto) !important;
+    border-color: var(--dal-input-borda) !important;
+}
+
+body.modo-daltonico .tabuada-celula-btn.faixa-ativa {
+    background-color: var(--dal-no-hover-bg) !important;
+    color: #000000 !important;
+}
+
+body.modo-daltonico .tabuada-btn-num.ativo,
+body.modo-daltonico .tabuada-item-linha.destaque-foco,
+body.modo-daltonico .tabuada-matriz th.cabecalho-ativo,
+body.modo-daltonico .tabuada-celula-btn.cruzamento-ativo,
+body.modo-daltonico .degrau-sinal-linha.degrau-descoberto-pos {
+    background-color: var(--dal-acerto-bg) !important;
+    color: var(--dal-badge-acao-texto) !important;
+    border-color: var(--dal-acerto-borda) !important;
+}
+
+body.modo-daltonico .tabuada-item-linha.destaque-foco .tabuada-passo-tag {
+    color: var(--dal-badge-acao-texto) !important;
+}
+
+body.modo-daltonico .degrau-sinal-linha.degrau-descoberto-neg {
+    background-color: var(--dal-erro-bg) !important;
+    color: #FFFFFF !important;
+    border-color: var(--dal-erro-borda) !important;
+}
+
+body.modo-daltonico .tabuada-matriz th:not(.cabecalho-ativo),
+body.modo-daltonico .tabuada-visor-celula,
+body.modo-daltonico .sinal-prova-conclusao {
+    background-color: var(--dal-painel-escuro-bg) !important;
+    color: var(--dal-painel-escuro-texto) !important;
+    border-color: var(--dal-painel-escuro-borda) !important;
+}
+
 @media (max-width: 768px) {
     .cinema-palco {
         padding: 0.95rem 0.6rem;
@@ -1009,7 +1351,9 @@ body.modo-daltonico .item-estrela {
     .lado-a-lado,
     .divisao-perguntas,
     .cofrinho-area,
-    .vocab-exemplos {
+    .vocab-exemplos,
+    .tabuada-grade-dupla,
+    .sinais-tabuada-colunas {
         grid-template-columns: 1fr;
     }
 

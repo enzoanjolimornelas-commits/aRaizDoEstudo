@@ -1,0 +1,734 @@
+.frac-q {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    vertical-align: middle;
+    font-family: 'Courier Prime', monospace;
+    font-weight: bold;
+    line-height: 1.05;
+    margin: 0 0.16rem;
+}
+
+.frac-q > span:first-child {
+    border-bottom: 2px solid currentColor;
+    padding: 0 0.24rem 0.08rem;
+}
+
+.frac-q > span:last-child {
+    padding: 0.08rem 0.24rem 0;
+}
+
+.rad-q {
+    display: inline-flex;
+    align-items: baseline;
+    font-family: 'Courier Prime', monospace;
+    font-weight: bold;
+    white-space: nowrap;
+}
+
+.rad-q > span:last-child {
+    border-top: 2px solid currentColor;
+    padding: 0.04em 0.18em 0 0.1em;
+}
+
+.mono-q {
+    font-family: 'Courier Prime', monospace;
+    font-weight: bold;
+    color: #3E2723;
+}
+
+.quad-dupla {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+    width: 100%;
+    align-items: stretch;
+}
+
+.quad-card {
+    background-color: #F5F5DC;
+    border: 2px solid #3E2723;
+    border-radius: 12px;
+    padding: 0.95rem 1.05rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.65rem;
+}
+
+.quad-card h3 {
+    color: #344E41;
+    font-size: 1.06rem;
+}
+
+.quad-card p {
+    color: #1F1F1F;
+    font-size: 0.93rem;
+    line-height: 1.45;
+}
+
+.quad-box-interno {
+    background-color: #FFFDF7;
+    border: 1.5px dashed #8b572a;
+    border-radius: 10px;
+    padding: 0.7rem 0.85rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.45rem;
+}
+
+.quad-selo-final,
+.quad-card p.quad-selo-final {
+    background-color: #3A5A40;
+    color: #F5F5DC;
+    border-radius: 8px;
+    padding: 0.35rem 0.75rem;
+    font-family: 'Courier Prime', monospace;
+    font-weight: bold;
+    text-align: center;
+}
+
+.seletor-quad-pills {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.45rem;
+}
+
+.btn-quad-pill {
+    padding: 0.4rem 0.75rem;
+    font-family: 'Courier Prime', monospace;
+    font-size: 0.88rem;
+    font-weight: bold;
+    border-radius: 9px;
+    background-color: #DAD7CD;
+    color: #344E41;
+    border: 2px solid #588157;
+    border-bottom-width: 3px;
+}
+
+.btn-quad-pill.ativo {
+    background-color: #3A5A40;
+    color: #F5F5DC;
+    border-color: #344E41;
+}
+
+.visor-id-coef {
+    background-color: #3E2723;
+    color: #F5F5DC;
+    border: 2px solid #A3B18A;
+    border-radius: 10px;
+    padding: 0.75rem 0.9rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+    text-align: center;
+    font-size: 0.94rem;
+    line-height: 1.42;
+}
+
+.visor-id-coef strong {
+    color: #A3B18A;
+}
+
+.geo-prova-palco,
+.prova-algebrica-palco,
+.lab-bhaskara-palco {
+    width: 100%;
+    background-color: #F5F5DC;
+    border: 3px solid #3E2723;
+    border-radius: 14px;
+    padding: 0.95rem 1.05rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.85rem;
+}
+
+.geo-topo-bar {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    align-items: center;
+}
+
+.geo-conteudo-grade {
+    display: grid;
+    grid-template-columns: 0.95fr 1.15fr;
+    gap: 1rem;
+    align-items: center;
+}
+
+.geo-svg-caixa {
+    background-color: #FFFDF7;
+    border: 2px solid #3E2723;
+    border-radius: 12px;
+    padding: 0.5rem;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.geo-bhaskara-svg {
+    width: 100%;
+    max-width: 280px;
+    height: auto;
+}
+
+.geo-explicacao-caixa {
+    background-color: #EADBC8;
+    border: 2px solid #3E2723;
+    border-radius: 12px;
+    padding: 0.9rem 1rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.55rem;
+    color: #1F1F1F;
+    font-size: 0.94rem;
+    line-height: 1.48;
+}
+
+.geo-explicacao-caixa h3 {
+    color: #344E41;
+    font-size: 1.05rem;
+}
+
+.geo-explicacao-caixa p {
+    color: #1F1F1F;
+    font-size: 0.94rem;
+    line-height: 1.48;
+}
+
+.geo-explicacao-caixa p strong {
+    color: #3E2723;
+}
+
+.geo-formula-destaque {
+    background-color: #3E2723;
+    color: #F5F5DC;
+    border: 2px solid #A3B18A;
+    border-radius: 8px;
+    padding: 0.5rem 0.75rem;
+    font-family: 'Courier Prime', monospace;
+    font-weight: bold;
+    font-size: 0.98rem;
+    text-align: center;
+}
+
+.prova-alg-topo {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.6rem;
+    color: #3E2723;
+    font-weight: bold;
+    font-size: 0.94rem;
+}
+
+.prova-alg-botoes {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+
+.prova-alg-lista {
+    background-color: #FFFDF7;
+    border: 2px dashed #8b572a;
+    border-radius: 10px;
+    padding: 0.7rem 0.9rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.55rem;
+}
+
+.prova-passo-linha {
+    display: grid;
+    grid-template-columns: 1.05fr 1.15fr;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.45rem 0.6rem;
+    border-bottom: 1px solid rgba(62, 39, 35, 0.16);
+    border-radius: 8px;
+}
+
+.prova-passo-linha:last-child {
+    border-bottom: none;
+}
+
+.prova-passo-linha.passo-final-bhaskara {
+    background-color: #3A5A40;
+    color: #F5F5DC;
+}
+
+.prova-equacao-col {
+    font-family: 'Courier Prime', monospace;
+    font-size: 1.06rem;
+    font-weight: bold;
+    color: #1F1F1F;
+    text-align: center;
+}
+
+.prova-motivo-col {
+    font-size: 0.88rem;
+    color: #344E41;
+    line-height: 1.38;
+}
+
+.prova-passo-linha.passo-final-bhaskara .prova-equacao-col,
+.prova-passo-linha.passo-final-bhaskara .prova-motivo-col {
+    color: #F5F5DC;
+}
+
+.delta-tres-faixa {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0.75rem;
+    width: 100%;
+}
+
+.delta-sinal-card {
+    background-color: #F5F5DC;
+    border: 2px solid #3E2723;
+    border-radius: 10px;
+    padding: 0.65rem 0.8rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    font-size: 0.88rem;
+    color: #1F1F1F;
+}
+
+.delta-pos {
+    border-top: 5px solid #3A5A40;
+}
+
+.delta-zero {
+    border-top: 5px solid #c68b45;
+}
+
+.delta-neg {
+    border-top: 5px solid #c1121f;
+}
+
+.delta-sinal-card strong {
+    color: #344E41;
+    font-size: 0.96rem;
+}
+
+.lab-controles-abc,
+.painel-coef-exercicio {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.7rem;
+    width: 100%;
+}
+
+.controle-coef-item {
+    background-color: #EADBC8;
+    border: 2px solid #3E2723;
+    border-radius: 10px;
+    padding: 0.45rem 0.8rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.3rem;
+    min-width: 130px;
+}
+
+.controle-coef-item > span {
+    font-size: 0.8rem;
+    font-weight: bold;
+    color: #3E2723;
+}
+
+.controle-coef-btns {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.controle-coef-btns strong {
+    min-width: 2.2rem;
+    text-align: center;
+    font-family: 'Courier Prime', monospace;
+    font-size: 1.25rem;
+    color: #1F1F1F;
+}
+
+.btn-coef-fixo,
+.btn-coef-fixo:hover,
+.btn-coef-fixo:active {
+    width: 32px;
+    min-width: 32px;
+    max-width: 32px;
+    height: 32px;
+    min-height: 32px;
+    max-height: 32px;
+    flex: 0 0 32px;
+    padding: 0;
+    margin: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.15rem;
+    line-height: 1;
+    border-radius: 8px;
+    background-color: #3A5A40;
+    color: #F5F5DC;
+    border: 2px solid #344E41;
+    border-bottom-width: 3px;
+    transform: none;
+    touch-action: manipulation;
+}
+
+.btn-coef-fixo:hover {
+    background-color: #588157;
+}
+
+.lab-saida-grade {
+    display: grid;
+    grid-template-columns: 1.25fr 0.85fr;
+    gap: 0.9rem;
+    width: 100%;
+    align-items: center;
+}
+
+.lab-passos-saida {
+    background-color: #3E2723;
+    color: #F5F5DC;
+    border: 2px solid #A3B18A;
+    border-radius: 12px;
+    padding: 0.85rem 1rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.45rem;
+    font-size: 0.94rem;
+    line-height: 1.45;
+}
+
+.lab-passos-saida strong {
+    color: #A3B18A;
+}
+
+.lab-grafico-caixa {
+    background-color: #FFFDF7;
+    border: 2px solid #3E2723;
+    border-radius: 12px;
+    padding: 0.45rem;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.lab-parabola-svg {
+    width: 100%;
+    max-width: 235px;
+    height: auto;
+}
+
+.erros-quad-grade {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0.75rem;
+    width: 100%;
+}
+
+.erro-quad-card {
+    background-color: #F5F5DC;
+    border: 2px solid #3E2723;
+    border-left: 6px solid #c1121f;
+    border-radius: 10px;
+    padding: 0.75rem 0.9rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+}
+
+.erro-quad-card h3 {
+    color: #344E41;
+    font-size: 0.98rem;
+}
+
+.erro-quad-card p {
+    color: #1F1F1F;
+    font-size: 0.89rem;
+    line-height: 1.4;
+}
+
+.checagem-lista {
+    display: flex;
+    flex-direction: column;
+    gap: 0.8rem;
+    width: 100%;
+}
+
+.checagem-item {
+    background-color: #F5F5DC;
+    border: 2px solid #3E2723;
+    border-radius: 12px;
+    padding: 0.85rem 1rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.55rem;
+}
+
+.checagem-pergunta {
+    color: #1F1F1F;
+    font-size: 0.96rem;
+    line-height: 1.45;
+}
+
+.checagem-opcoes {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 0.55rem;
+}
+
+.checagem-opcao {
+    background-color: #EADBC8;
+    color: #1F1F1F;
+    border: 2px solid #3E2723;
+    border-bottom-width: 4px;
+    border-radius: 10px;
+    padding: 0.6rem 0.8rem;
+    font-size: 0.9rem;
+    text-align: left;
+    line-height: 1.35;
+}
+
+.checagem-opcao.opcao-correta {
+    background-color: #588157 !important;
+    color: #F5F5DC !important;
+    border-color: #344E41 !important;
+}
+
+.checagem-opcao.opcao-errada {
+    background-color: #c1121f !important;
+    color: #F5F5DC !important;
+    border-color: #780000 !important;
+}
+
+.checagem-feedback {
+    display: none;
+    border-radius: 8px;
+    padding: 0.55rem 0.8rem;
+    font-size: 0.9rem;
+    line-height: 1.4;
+}
+
+.checagem-feedback.checagem-certo {
+    display: block;
+    background-color: #3A5A40;
+    color: #F5F5DC;
+    border-left: 5px solid #A3B18A;
+}
+
+.checagem-feedback.checagem-errado {
+    display: block;
+    background-color: #780000;
+    color: #F5F5DC;
+    border-left: 5px solid #EADBC8;
+}
+
+.quadro-quad-visual {
+    font-family: 'Courier Prime', monospace;
+    font-size: clamp(1.25rem, 3.6vw, 1.8rem);
+    font-weight: bold;
+    color: #F5F5DC;
+    text-align: center;
+}
+
+body.modo-daltonico .quad-card,
+body.modo-daltonico .geo-prova-palco,
+body.modo-daltonico .prova-algebrica-palco,
+body.modo-daltonico .lab-bhaskara-palco,
+body.modo-daltonico .delta-sinal-card,
+body.modo-daltonico .erro-quad-card,
+body.modo-daltonico .checagem-item {
+    background-color: var(--dal-card-claro-bg) !important;
+    color: var(--dal-card-claro-texto) !important;
+    border-color: var(--dal-card-claro-borda) !important;
+}
+
+body.modo-daltonico .geo-explicacao-caixa,
+body.modo-daltonico .controle-coef-item,
+body.modo-daltonico .checagem-opcao {
+    background-color: var(--dal-quadro-bg) !important;
+    color: var(--dal-card-claro-texto) !important;
+    border-color: var(--dal-card-claro-borda) !important;
+}
+
+body.modo-daltonico .quad-box-interno,
+body.modo-daltonico .geo-svg-caixa,
+body.modo-daltonico .prova-alg-lista,
+body.modo-daltonico .lab-grafico-caixa {
+    background-color: var(--dal-input-bg) !important;
+    border-color: var(--dal-input-borda) !important;
+}
+
+body.modo-daltonico .quad-card h3,
+body.modo-daltonico .quad-card p:not(.quad-selo-final),
+body.modo-daltonico .mono-q,
+body.modo-daltonico .geo-explicacao-caixa h3,
+body.modo-daltonico .geo-explicacao-caixa p,
+body.modo-daltonico .geo-explicacao-caixa p strong,
+body.modo-daltonico .prova-alg-topo,
+body.modo-daltonico .prova-passo-linha:not(.passo-final-bhaskara) .prova-equacao-col,
+body.modo-daltonico .prova-passo-linha:not(.passo-final-bhaskara) .prova-motivo-col,
+body.modo-daltonico .delta-sinal-card strong,
+body.modo-daltonico .delta-sinal-card span,
+body.modo-daltonico .controle-coef-item > span,
+body.modo-daltonico .controle-coef-btns strong,
+body.modo-daltonico .erro-quad-card h3,
+body.modo-daltonico .erro-quad-card p,
+body.modo-daltonico .checagem-pergunta {
+    color: var(--dal-card-claro-texto) !important;
+}
+
+body.modo-daltonico .quad-selo-final,
+body.modo-daltonico .quad-card p.quad-selo-final,
+body.modo-daltonico .btn-quad-pill.ativo,
+body.modo-daltonico .prova-passo-linha.passo-final-bhaskara,
+body.modo-daltonico .checagem-opcao.opcao-correta,
+body.modo-daltonico .checagem-feedback.checagem-certo {
+    background-color: var(--dal-acerto-bg) !important;
+    color: var(--dal-badge-acao-texto) !important;
+    border-color: var(--dal-acerto-borda) !important;
+}
+
+body.modo-daltonico .prova-passo-linha.passo-final-bhaskara .prova-equacao-col,
+body.modo-daltonico .prova-passo-linha.passo-final-bhaskara .prova-motivo-col {
+    color: var(--dal-badge-acao-texto) !important;
+}
+
+body.modo-daltonico .visor-id-coef,
+body.modo-daltonico .geo-formula-destaque,
+body.modo-daltonico .lab-passos-saida {
+    background-color: var(--dal-painel-escuro-bg) !important;
+    color: var(--dal-painel-escuro-texto) !important;
+    border-color: var(--dal-painel-escuro-borda) !important;
+}
+
+body.modo-daltonico .visor-id-coef strong,
+body.modo-daltonico .lab-passos-saida strong {
+    color: var(--dal-painel-escuro-destaque) !important;
+}
+
+body.modo-daltonico .checagem-opcao.opcao-errada,
+body.modo-daltonico .checagem-feedback.checagem-errado {
+    background-color: var(--dal-erro-bg) !important;
+    color: #FFFFFF !important;
+    border-color: var(--dal-erro-borda) !important;
+}
+
+body.modo-daltonico .btn-quad-pill:not(.ativo) {
+    background-color: var(--dal-quadro-bg) !important;
+    color: var(--dal-card-claro-texto) !important;
+    border-color: var(--dal-card-claro-borda) !important;
+}
+
+body.modo-daltonico .btn-coef-fixo {
+    background-color: var(--dal-badge-acao-bg) !important;
+    color: var(--dal-badge-acao-texto) !important;
+    border-color: var(--dal-card-claro-borda) !important;
+}
+
+body.modo-daltonico .btn-coef-fixo:hover {
+    background-color: var(--dal-badge-acao-hover) !important;
+}
+
+body.modo-daltonico .delta-pos {
+    border-top-color: var(--dal-acerto-bg) !important;
+}
+
+body.modo-daltonico .delta-zero {
+    border-top-color: var(--dal-no-hover-bg) !important;
+}
+
+body.modo-daltonico .delta-neg {
+    border-top-color: var(--dal-erro-bg) !important;
+}
+
+body.modo-daltonico .erro-quad-card {
+    border-left-color: var(--dal-erro-bg) !important;
+}
+
+body.modo-daltonico .svg-rotulo-externo {
+    fill: var(--dal-input-texto) !important;
+}
+
+body.modo-daltonico .svg-eixo-x {
+    stroke: var(--dal-input-texto) !important;
+}
+
+body.modo-daltonico .svg-ponto-vertice {
+    fill: var(--dal-input-texto) !important;
+}
+
+body.modo-daltonico .svg-curva-parabola {
+    stroke: var(--dal-acerto-bg) !important;
+}
+
+body.modo-daltonico .svg-ponto-raiz {
+    fill: var(--dal-no-hover-bg) !important;
+    stroke: var(--dal-input-texto) !important;
+}
+
+body.modo-daltonico .svg-quad-x2 {
+    fill: var(--dal-acerto-bg) !important;
+    stroke: var(--dal-input-texto) !important;
+}
+
+body.modo-daltonico .svg-texto-quad {
+    fill: var(--dal-badge-acao-texto) !important;
+}
+
+body.modo-daltonico .svg-tira-bx {
+    fill: var(--dal-painel-escuro-bg-2) !important;
+    stroke: var(--dal-input-texto) !important;
+}
+
+body.modo-daltonico .svg-texto-tira {
+    fill: var(--dal-painel-escuro-destaque) !important;
+}
+
+body.modo-daltonico .svg-canto-vazio {
+    stroke: var(--dal-erro-bg) !important;
+}
+
+body.modo-daltonico .svg-canto-interrogacao {
+    fill: var(--dal-erro-bg) !important;
+}
+
+body.modo-daltonico .svg-canto-fechado {
+    fill: var(--dal-no-hover-bg) !important;
+    stroke: var(--dal-input-texto) !important;
+}
+
+body.modo-daltonico .svg-texto-escuro {
+    fill: #000000 !important;
+}
+
+body.modo-daltonico .svg-moldura-total {
+    stroke: var(--dal-input-borda) !important;
+}
+
+@media (max-width: 768px) {
+    .quad-dupla,
+    .geo-conteudo-grade,
+    .prova-passo-linha,
+    .delta-tres-faixa,
+    .lab-saida-grade,
+    .erros-quad-grade,
+    .checagem-opcoes {
+        grid-template-columns: 1fr;
+    }
+
+    #btn-responder-coef {
+        width: 100%;
+        padding: 0.75rem 1rem;
+        font-size: 1rem;
+        border-radius: 12px;
+        border-bottom-width: 4px;
+    }
+}

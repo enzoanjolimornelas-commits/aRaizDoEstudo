@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Módulo 10: Geometria Plana - A √Raiz do Estudo</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/modulos.css">
+    <link rel="stylesheet" href="../css/modulo2.css">
+    <link rel="stylesheet" href="../css/modulo10.css">
+    <script src="../js/script.js" defer></script>
+    <script src="../js/modulos.js" defer></script>
+    <script src="../js/modulo10Interacao.js" defer></script>
+</head>
+<body class="pagina-modulo">
+    <header>
+        <input type="search" placeholder="Pesquisar ramos, folhas ou raízes..." id="pesquisar">
+        <a href="../index.html" class="logo">
+            <h1>A √Raiz do Estudo</h1>
+        </a>
+        <div></div>
+    </header>
+
+    <main class="modulo-main">
+        <div class="modulo-quadro" data-paginas="7">
+            <nav class="modulo-abas" role="tablist" aria-label="Etapas do Módulo 10">
+                <button type="button" class="aba-btn ativa" id="aba-btn-teoria" role="tab" aria-selected="true" aria-controls="painel-teoria">
+                    Teoria
+                </button>
+                <button type="button" class="aba-btn" id="aba-btn-exercicios" role="tab" aria-selected="false" aria-controls="painel-exercicios">
+                    Exercícios
+                </button>
+            </nav>
+
+            <div id="painel-teoria" class="painel-aba ativo" role="tabpanel" aria-labelledby="aba-btn-teoria">
+                <div class="modulo-conteudo">
+                    <section class="pagina ativa">
+                        <div class="teoria teoria-vertical">
+                            <div class="pascalina-cabecalho" style="align-self: center;">
+                                <h2>O que é Geometria Plana e como medimos Ângulos?</h2>
+                                <p>A <strong>geometria plana</strong> estuda figuras com apenas <strong>duas dimensões</strong> (comprimento e largura), como desenhos em uma folha lisa, sem volume espacial.</p>
+                            </div>
+
+                            <div class="geo10-dupla">
+                                <div class="geo10-card">
+                                    <h3>1. Elementos Fundamentais</h3>
+                                    <p>Clique em cada elemento básico para observar sua representação:</p>
+                                    <div class="geo10-pills" id="seletor-elementos-geo"></div>
+                                    <div class="geo10-svg-palco" id="palco-elementos-svg"></div>
+                                    <div class="geo10-box-interno" id="texto-elementos-geo"></div>
+                                </div>
+
+                                <div class="geo10-card">
+                                    <h3>2. Ângulos: Abertura em Graus (°)</h3>
+                                    <p>Duas semirretas partindo do mesmo <strong>vértice</strong> formam um ângulo. Ajuste a abertura:</p>
+                                    <div class="geo10-pills" id="seletor-angulos-rapidos"></div>
+                                    <div class="geo10-controle-linha">
+                                        <button type="button" class="btn-geo10-fixo" id="btn-angulo-menos" aria-label="Diminuir 15 graus">-</button>
+                                        <strong id="visor-graus-teoria">90°</strong>
+                                        <button type="button" class="btn-geo10-fixo" id="btn-angulo-mais" aria-label="Aumentar 15 graus">+</button>
+                                    </div>
+                                    <div class="geo10-svg-palco" id="palco-angulo-svg"></div>
+                                    <div class="geo10-box-interno" id="texto-angulo-geo"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="pagina">
+                        <div class="teoria teoria-vertical">
+                            <div class="pascalina-cabecalho" style="align-self: center;">
+                                <h2>Polígonos: Triângulos e Quadriláteros</h2>
+                                <p><strong>Polígonos</strong> são figuras planas fechadas formadas apenas por <strong>segmentos de reta</strong> (os lados) que não se cruzam. Explore cada família abaixo:</p>
+                            </div>
+
+                            <div class="geo10-dupla">
+                                <div class="geo10-card">
+                                    <h3>Triângulos (3 lados)</h3>
+                                    <p>Classificados pelas medidas dos lados ou pela presença de um ângulo reto (90°):</p>
+                                    <div class="geo10-pills" id="seletor-triangulos-geo"></div>
+                                    <div class="geo10-svg-palco" id="palco-triangulos-svg"></div>
+                                    <div class="geo10-box-interno" id="texto-triangulos-geo"></div>
+                                </div>
+
+                                <div class="geo10-card">
+                                    <h3>Quadriláteros (4 lados)</h3>
+                                    <p>Compare lados paralelos, ângulos retos e diagonais de cada quadrilátero:</p>
+                                    <div class="geo10-pills" id="seletor-quadrilateros-geo"></div>
+                                    <div class="geo10-svg-palco" id="palco-quadrilateros-svg"></div>
+                                    <div class="geo10-box-interno" id="texto-quadrilateros-geo"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="pagina">
+                        <div class="teoria teoria-vertical">
+                            <div class="pascalina-cabecalho" style="align-self: center;">
+                                <h2>Triângulo Retângulo (Pitágoras) e Círculo vs Circunferência</h2>
+                                <p>Dominar os lados do triângulo retângulo e as medidas do círculo permite encontrar comprimentos e áreas em inúmeros problemas visuais:</p>
+                            </div>
+
+                            <div class="geo10-dupla">
+                                <div class="geo10-card">
+                                    <h3>Triângulo Retângulo: Catetos e Hipotenusa</h3>
+                                    <div class="geo10-svg-palco">
+                                        <svg viewBox="0 0 240 145" aria-label="Triângulo retângulo com catetos e hipotenusa">
+                                            <polygon points="55,20 55,110 185,110" class="svg-forma" />
+                                            <rect x="55" y="96" width="14" height="14" class="svg-canto-reto" />
+                                            <text x="30" y="65" class="svg-texto">b</text>
+                                            <text x="120" y="130" class="svg-texto">c</text>
+                                            <text x="135" y="55" class="svg-texto">a (hip.)</text>
+                                        </svg>
+                                    </div>
+                                    <div class="geo10-box-interno">
+                                        <p>Os lados <strong>b</strong> e <strong>c</strong> que formam o canto de <strong>90°</strong> são os <strong>catetos</strong>. O maior lado <strong>a</strong> (oposto aos 90°) é a <strong>hipotenusa</strong>.</p>
+                                        <p><strong>Teorema de Pitágoras:</strong> <span class="mono-g">a<sup>2</sup> = b<sup>2</sup> + c<sup>2</sup></span></p>
+                                        <p><strong>Achar a hipotenusa (catetos 3 e 4):</strong> <span class="mono-g">a<sup>2</sup> = 3<sup>2</sup> + 4<sup>2</sup> = 9 + 16 = 25 → a = √25 = 5</span>.</p>
+                                        <p><strong>Achar um cateto (cateto 5 e hip. 13):</strong> <span class="mono-g">5<sup>2</sup> + c<sup>2</sup> = 13<sup>2</sup> → c<sup>2</sup> = 169 − 25 = 144 → c = 12</span>.</p>
+                                    </div>
+                                </div>
+
+                                <div class="geo10-card">
+                                    <h3>Circunferência, Círculo, Raio e Diâmetro</h3>
+                                    <div class="geo10-svg-palco">
+                                        <svg viewBox="0 0 240 140" aria-label="Círculo com centro, raio e diâmetro">
+                                            <circle cx="120" cy="70" r="50" class="svg-forma" />
+                                            <line x1="70" y1="70" x2="120" y2="70" class="svg-linha-aux" />
+                                            <line x1="120" y1="70" x2="170" y2="70" class="svg-linha-raio-solida" />
+                                            <circle cx="120" cy="70" r="3.5" class="svg-ponto-centro" />
+                                            <text x="147" y="56" class="svg-texto">r</text>
+                                            <text x="120" y="132" class="svg-texto">d = 2r</text>
+                                        </svg>
+                                    </div>
+                                    <div class="geo10-box-interno">
+                                        <p><strong>Circunferência:</strong> apenas a linha do contorno fechado (<span class="mono-g">C = 2 × π × r</span>).</p>
+                                        <p><strong>Círculo:</strong> o contorno junto com toda a região interna preenchida (<span class="mono-g">A = π × r<sup>2</sup></span>).</p>
+                                        <p><strong>Raio (r):</strong> do centro à borda. <strong>Diâmetro (d):</strong> atravessa o centro de borda a borda (<span class="mono-g">d = 2r</span>).</p>
+                                        <p>Usamos <span class="mono-g">π ≈ 3,14</span> (ou <span class="mono-g">π ≈ 3</span> quando o enunciado indicar para cálculo rápido).</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="pagina">
+                        <div class="teoria teoria-vertical">
+                            <div class="pascalina-cabecalho" style="align-self: center;">
+                                <h2>Perímetro (P) e Área (A): Não Confunda!</h2>
+                                <p>Para <strong>cercar um jardim</strong> ou colocar <strong>rodapé</strong>, medimos o contorno (<strong>Perímetro</strong> em cm, m, km). Para comprar <strong>piso, tapete ou grama</strong>, medimos a superfície interna (<strong>Área</strong> em cm<sup>2</sup>, m<sup>2</sup>, km<sup>2</sup>).</p>
+                            </div>
+
+                            <div class="geo10-tabela-wrap">
+                                <table class="geo10-tabela">
+                                    <thead>
+                                        <tr>
+                                            <th>Figura Plana</th>
+                                            <th>Fórmula da Área (A)</th>
+                                            <th>Contorno e Significado das Letras</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td><strong>Retângulo</strong></td>
+                                            <td><span class="mono-g">A = b × h</span></td>
+                                            <td><span class="mono-g">P = 2 × (b + h)</span> — <strong>b</strong>: base; <strong>h</strong>: altura</td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong>Quadrado</strong></td>
+                                            <td><span class="mono-g">A = L<sup>2</sup></span></td>
+                                            <td><span class="mono-g">P = 4 × L</span> — <strong>L</strong>: medida do lado</td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong>Triângulo</strong></td>
+                                            <td><span class="mono-g">A = <span class="frac-g"><span>b × h</span><span>2</span></span></span></td>
+                                            <td><span class="mono-g">P = l₁ + l₂ + l₃</span> — <strong>b</strong>: base; <strong>h</strong>: altura</td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong>Trapézio</strong></td>
+                                            <td><span class="mono-g">A = <span class="frac-g"><span>(B + b) × h</span><span>2</span></span></span></td>
+                                            <td>Soma dos 4 lados — <strong>B</strong>: base maior; <strong>b</strong>: base menor; <strong>h</strong>: altura</td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong>Losango</strong></td>
+                                            <td><span class="mono-g">A = <span class="frac-g"><span>D × d</span><span>2</span></span></span></td>
+                                            <td><span class="mono-g">P = 4 × L</span> — <strong>D</strong>: diagonal maior; <strong>d</strong>: diagonal menor</td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong>Círculo</strong></td>
+                                            <td><span class="mono-g">A = π × r<sup>2</sup></span></td>
+                                            <td><span class="mono-g">C = 2 × π × r</span> — <strong>r</strong>: raio; <strong>π ≈ 3,14</strong> (ou 3 se indicado)</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="pagina">
+                        <div class="picnic-secao">
+                            <div class="pascalina-cabecalho">
+                                <h2>Exemplos Resolvidos Linha a Linha</h2>
+                                <p>Selecione qualquer um dos 5 exemplos práticos para visualizar a figura com suas medidas e acompanhar o raciocínio passo a passo:</p>
+                            </div>
+
+                            <div class="geo10-palco-largo">
+                                <div class="geo10-pills" id="seletor-exemplos-geo"></div>
+                                <div class="geo10-exemplo-grade">
+                                    <div class="geo10-svg-palco geo10-svg-palco-grande" id="palco-exemplo-svg"></div>
+                                    <div class="geo10-explicacao" id="texto-exemplo-geo"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="pagina">
+                        <div class="picnic-secao">
+                            <div class="pascalina-cabecalho">
+                                <h2>Laboratório Visual de Figuras Planas</h2>
+                                <p>Escolha uma figura e altere suas medidas para ver o desenho se transformar e conferir os cálculos de área, perímetro ou hipotenusa em tempo real:</p>
+                            </div>
+
+                            <div class="geo10-palco-largo">
+                                <div class="geo10-pills" id="lab-geo-seletor"></div>
+                                <div class="geo10-controles-lista" id="lab-geo-controles"></div>
+                                <div class="geo10-exemplo-grade">
+                                    <div class="geo10-svg-palco geo10-svg-palco-grande" id="lab-geo-svg"></div>
+                                    <div class="geo10-saida-escura" id="lab-geo-saida"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="pagina">
+                        <div class="picnic-secao">
+                            <div class="pascalina-cabecalho">
+                                <h2>Cuidados Essenciais + Verificação Rápida</h2>
+                                <p>Evite as 4 distrações mais comuns na geometria plana e teste seu entendimento antes dos exercícios:</p>
+                            </div>
+
+                            <div class="erros-geo10-grade">
+                                <div class="erro-geo10-card">
+                                    <h3>1. Divisão por 2 nas metades</h3>
+                                    <p>Triângulo, trapézio e losango têm divisão por <strong>2</strong> na fórmula da área; retângulo e quadrado <strong>não</strong> dividem por 2.</p>
+                                </div>
+                                <div class="erro-geo10-card">
+                                    <h3>2. Potência r² e Diâmetro no círculo</h3>
+                                    <p>Em <strong>A = π × r<sup>2</sup></strong>, calcule <strong>r × r</strong> primeiro (não é 2 × r!). Se receber o diâmetro, divida por 2 para achar o raio.</p>
+                                </div>
+                                <div class="erro-geo10-card">
+                                    <h3>3. Contorno (m) vs Superfície (m²)</h3>
+                                    <p><strong>Perímetro</strong> soma os lados da borda (cm, m). <strong>Área</strong> mede o preenchimento interno (cm<sup>2</sup>, m<sup>2</sup>).</p>
+                                </div>
+                                <div class="erro-geo10-card">
+                                    <h3>4. Hipotenusa soma; Cateto subtrai</h3>
+                                    <p>No triângulo retângulo: <span class="mono-g">hip<sup>2</sup> = cat₁<sup>2</sup> + cat₂<sup>2</sup></span>, mas para achar um cateto fazemos <span class="mono-g">cat<sup>2</sup> = hip<sup>2</sup> − outro<sup>2</sup></span>.</p>
+                                </div>
+                            </div>
+
+                            <div class="checagem10-lista" id="checagem-modulo10">
+                                <div class="checagem10-item" data-correta="b">
+                                    <p class="checagem10-pergunta"><strong>1.</strong> Por que dividimos por <strong>2</strong> na fórmula da área do triângulo (<strong>A = (b × h) / 2</strong>), mas não dividimos na área do retângulo (<strong>A = b × h</strong>)?</p>
+                                    <div class="checagem10-opcoes">
+                                        <button type="button" class="checagem10-opcao" data-opcao="a">Porque o triângulo tem apenas 2 dimensões e o retângulo tem 4</button>
+                                        <button type="button" class="checagem10-opcao" data-opcao="b">Porque todo triângulo ocupa exatamente a metade da área de um retângulo (ou paralelogramo) de mesma base b e altura h</button>
+                                        <button type="button" class="checagem10-opcao" data-opcao="c">Porque a altura do triângulo vale sempre a metade da base</button>
+                                    </div>
+                                    <p class="checagem10-feedback" data-certo="Perfeito! Se cortarmos um retângulo de base b e altura h pela diagonal, formamos dois triângulos iguais: cada um tem metade da área (b × h) / 2!" data-errado="Imagine traçar a diagonal de um retângulo de base b e altura h: ele se divide em dois triângulos iguais, cada um ocupando metade da área!"></p>
+                                </div>
+
+                                <div class="checagem10-item" data-correta="c">
+                                    <p class="checagem10-pergunta"><strong>2.</strong> Se um quadrado tem <strong>perímetro igual a 20 cm</strong>, quanto mede cada lado e qual é a sua <strong>área</strong>?</p>
+                                    <div class="checagem10-opcoes">
+                                        <button type="button" class="checagem10-opcao" data-opcao="a">Cada lado mede 10 cm e a área é 100 cm²</button>
+                                        <button type="button" class="checagem10-opcao" data-opcao="b">Cada lado mede 5 cm e a área é 20 cm²</button>
+                                        <button type="button" class="checagem10-opcao" data-opcao="c">Cada lado mede 5 cm (20 ÷ 4) e a área é 25 cm² (5 × 5)</button>
+                                    </div>
+                                    <p class="checagem10-feedback" data-certo="Exato! Como os 4 lados do quadrado têm a mesma medida, L = 20 ÷ 4 = 5 cm, e sua área é A = 5² = 25 cm²!" data-errado="Divida o perímetro pelos 4 lados iguais: L = 20 ÷ 4 = 5 cm. Em seguida, aplique A = L² = 5 × 5 = 25 cm²!"></p>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+                </div>
+
+                <div class="modulo-botoes">
+                    <button type="button" id="btn-voltar">Voltar</button>
+                    <span id="indicador-pagina" class="indicador-pagina">Página 1 de 7</span>
+                    <button type="button" id="btn-avancar">Avançar</button>
+                </div>
+            </div>
+
+            <div id="painel-exercicios" class="painel-aba" role="tabpanel" aria-labelledby="aba-btn-exercicios">
+                <div class="exercicios-wrapper">
+                    <div class="exercicios-topo">
+                        <div class="exercicios-status">
+                            <span id="exercicio-progresso-texto" class="badge-progresso">Questão 1 de 20</span>
+                            <span id="exercicio-tipo-badge" class="badge-tipo-questao">Geometria Plana</span>
+                            <span id="exercicio-placar" class="badge-placar">Acertos: 0 / 20</span>
+                        </div>
+                        <div class="exercicios-trilha" id="exercicios-trilha" aria-label="Navegação pelas 20 questões"></div>
+                    </div>
+
+                    <div class="exercicio-card" id="exercicio-card">
+                        <h3 id="exercicio-titulo" class="exercicio-titulo">Questão 1</h3>
+                        <p id="exercicio-enunciado" class="exercicio-enunciado"></p>
+
+                        <div id="exercicio-quadro-visual" class="exercicio-quadro-visual" style="display: none;"></div>
+
+                        <div id="exercicio-construtor-area" class="exercicio-pascalina-area exercicio-construtor-area" style="display: none;">
+                            <div class="exercicio-pascalina-instrucao">
+                                <span id="exercicio-construtor-dica">Ajuste as medidas da figura usando os botões abaixo!</span>
+                                <button type="button" id="btn-resetar-construtor" class="btn-mini-pascalina">Reiniciar figura</button>
+                            </div>
+                            <div id="painel-construtor-controles" class="geo10-controles-lista"></div>
+                            <div class="pascalina-ex-status">
+                                <span id="construtor-status-texto">Medida atual</span>
+                                <button type="button" id="btn-responder-construtor" class="btn-destaque-modulo">Confirmar Figura</button>
+                            </div>
+                        </div>
+
+                        <div id="exercicio-input-box" class="exercicio-input-box" style="display: none;">
+                            <label for="exercicio-input-resposta">Digite sua resposta:</label>
+                            <div class="exercicio-input-linha">
+                                <input type="text" id="exercicio-input-resposta" placeholder="Digite o resultado..." autocomplete="off">
+                                <button type="button" id="btn-verificar-input" class="btn-destaque-modulo">Responder</button>
+                            </div>
+                        </div>
+
+                        <div id="exercicio-opcoes" class="exercicio-opcoes" style="display: none;"></div>
+
+                        <div id="exercicio-feedback-inline" class="exercicio-feedback-inline" style="display: none;"></div>
+
+                        <div id="exercicio-resumo-final" class="exercicio-resumo-final" style="display: none;"></div>
+                    </div>
+
+                    <div class="exercicios-rodape">
+                        <button type="button" id="btn-questao-anterior">← Questão Anterior</button>
+                        <button type="button" id="btn-proxima-questao">Próxima Questão →</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+</body>
+</html>

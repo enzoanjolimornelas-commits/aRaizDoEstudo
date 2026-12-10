@@ -1305,16 +1305,24 @@ body.modo-daltonico .svg-linha-aux {
     transition: opacity 0.25s ease, transform 0.25s ease;
 }
 
-.no-raiz-1 { top: 54%; left: 24%; }
-.no-raiz-2 { top: 57%; left: 50%; }
-.no-raiz-3 { top: 54%; left: 76%; }
-.no-raiz-4 { top: 71%; left: 16%; }
-.no-raiz-5 { top: 74%; left: 38%; }
-.no-raiz-6 { top: 74%; left: 62%; }
-.no-raiz-7 { top: 71%; left: 84%; }
-.no-raiz-8 { top: 89%; left: 25%; }
-.no-raiz-9 { top: 92%; left: 50%; }
-.no-raiz-10 { top: 89%; left: 75%; }
+.no-raiz-1 { top: 47%; left: 24%; }
+.no-raiz-2 { top: 50%; left: 50%; }
+.no-raiz-3 { top: 47%; left: 76%; }
+.no-raiz-4 { top: 62%; left: 16%; }
+.no-raiz-5 { top: 65%; left: 38%; }
+.no-raiz-6 { top: 65%; left: 62%; }
+.no-raiz-7 { top: 62%; left: 84%; }
+.no-raiz-8 { top: 78%; left: 24%; }
+.no-raiz-9 { top: 80%; left: 50%; }
+.no-raiz-10 { top: 78%; left: 76%; }
+.no-raiz-11 { top: 92.5%; left: 34%; }
+.no-raiz-12 { top: 92.5%; left: 66%; }
+
+.no-raiz-11 .rotulo-no-raiz,
+.no-raiz-12 .rotulo-no-raiz {
+    top: auto;
+    bottom: calc(100% + 10px);
+}
 
 .no-raiz:hover,
 .no-raiz:focus-within {
@@ -1519,22 +1527,29 @@ body.modo-daltonico footer {
     border-color: var(--dal-painel-escuro-borda) !important;
 }
 
+footer > p > a {
+    color: #E8F1E1;
+    text-decoration: underline;
+}
+
 @media (max-width: 1024px) {
     .arvore-modulos {
         max-width: 680px;
         width: 94%;
     }
 
-    .no-raiz-1 { top: 51%; left: 26%; }
-    .no-raiz-2 { top: 54%; left: 72%; }
-    .no-raiz-3 { top: 62%; left: 48%; }
-    .no-raiz-4 { top: 66%; left: 20%; }
-    .no-raiz-5 { top: 72%; left: 78%; }
-    .no-raiz-6 { top: 76%; left: 42%; }
-    .no-raiz-7 { top: 83%; left: 24%; }
-    .no-raiz-8 { top: 85%; left: 72%; }
-    .no-raiz-9 { top: 92%; left: 34%; }
-    .no-raiz-10 { top: 94%; left: 66%; }
+    .no-raiz-1 { top: 45%; left: 26%; }
+    .no-raiz-2 { top: 48%; left: 72%; }
+    .no-raiz-3 { top: 55%; left: 48%; }
+    .no-raiz-4 { top: 59%; left: 20%; }
+    .no-raiz-5 { top: 64%; left: 78%; }
+    .no-raiz-6 { top: 68%; left: 42%; }
+    .no-raiz-7 { top: 74%; left: 24%; }
+    .no-raiz-8 { top: 76%; left: 72%; }
+    .no-raiz-9 { top: 83%; left: 34%; }
+    .no-raiz-10 { top: 85%; left: 68%; }
+    .no-raiz-11 { top: 93%; left: 32%; }
+    .no-raiz-12 { top: 95%; left: 66%; }
 }
 
 @media (max-width: 768px) {
@@ -1550,16 +1565,18 @@ body.modo-daltonico footer {
         padding: 0;
     }
 
-    .no-raiz-1 { top: 49%; left: 50%; }
-    .no-raiz-2 { top: 54.5%; left: 28%; }
-    .no-raiz-3 { top: 60%; left: 72%; }
-    .no-raiz-4 { top: 65.5%; left: 30%; }
-    .no-raiz-5 { top: 71%; left: 70%; }
-    .no-raiz-6 { top: 76.5%; left: 28%; }
-    .no-raiz-7 { top: 82%; left: 72%; }
-    .no-raiz-8 { top: 87.5%; left: 30%; }
-    .no-raiz-9 { top: 92.5%; left: 70%; }
-    .no-raiz-10 { top: 96.5%; left: 50%; }
+    .no-raiz-1 { top: 43.5%; left: 50%; }
+    .no-raiz-2 { top: 48.3%; left: 28%; }
+    .no-raiz-3 { top: 53.1%; left: 72%; }
+    .no-raiz-4 { top: 57.9%; left: 30%; }
+    .no-raiz-5 { top: 62.7%; left: 70%; }
+    .no-raiz-6 { top: 67.5%; left: 28%; }
+    .no-raiz-7 { top: 72.3%; left: 72%; }
+    .no-raiz-8 { top: 77.1%; left: 30%; }
+    .no-raiz-9 { top: 81.9%; left: 70%; }
+    .no-raiz-10 { top: 86.7%; left: 28%; }
+    .no-raiz-11 { top: 91.5%; left: 72%; }
+    .no-raiz-12 { top: 96.3%; left: 50%; }
 
     .circulo-modulo {
         width: clamp(56px, 14vw, 70px);
@@ -1601,7 +1618,8 @@ body.modo-daltonico footer {
     .no-raiz-2 .rotulo-no-raiz,
     .no-raiz-4 .rotulo-no-raiz,
     .no-raiz-6 .rotulo-no-raiz,
-    .no-raiz-8 .rotulo-no-raiz {
+    .no-raiz-8 .rotulo-no-raiz,
+    .no-raiz-10 .rotulo-no-raiz {
         left: -12px;
         right: auto;
     }
@@ -1609,14 +1627,16 @@ body.modo-daltonico footer {
     .no-raiz-3 .rotulo-no-raiz,
     .no-raiz-5 .rotulo-no-raiz,
     .no-raiz-7 .rotulo-no-raiz,
-    .no-raiz-9 .rotulo-no-raiz {
+    .no-raiz-9 .rotulo-no-raiz,
+    .no-raiz-11 .rotulo-no-raiz {
         right: -12px;
         left: auto;
     }
 
-    .no-raiz-8 .rotulo-no-raiz,
     .no-raiz-9 .rotulo-no-raiz,
-    .no-raiz-10 .rotulo-no-raiz {
+    .no-raiz-10 .rotulo-no-raiz,
+    .no-raiz-11 .rotulo-no-raiz,
+    .no-raiz-12 .rotulo-no-raiz {
         top: auto;
         bottom: calc(100% + 10px);
     }
