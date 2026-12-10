@@ -3,41 +3,72 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Seja Rápido!</title>
+    <title>Seja Rápido! - A √Raiz do Estudo</title>
     <link rel="stylesheet" href="css/style.css">
     <script src="js/velocidade.js" defer></script>
 </head>
-<body>
+<body class="pagina-velocidade">
     <header>
-        <input type="search" placeholder="Pesquisar ramos, folhas ou raízes..." id="pesquisar">
+        <div class="header-esquerda">
+            <a href="index.html" class="btn-voltar-arvore" aria-label="Voltar para a árvore de módulos">← Árvore</a>
+        </div>
         <a href="index.html" class="logo">
             <h1>A √Raiz do Estudo</h1>
         </a>
-        <div></div>
+        <div class="header-direita"></div>
     </header>
-    
+
     <div id="barra-container">
         <div id="barra-tempo"></div>
     </div>
 
-    <div id="vidas">
-        <img src="img/folhas-verdes-contornadas-e-planas - Copia.png" alt="Ícone de folha representando a vida" width="50em" class="folha">
-        <img src="img/folhas-verdes-contornadas-e-planas - Copia.png" alt="Ícone de folha representando a vida" width="50em" class="folha">
-        <img src="img/folhas-verdes-contornadas-e-planas - Copia.png" alt="Ícone de folha representando a vida" width="50em" class="folha">
+    <div id="vidas" aria-label="Vidas restantes">
+        <img src="img/folhas-verdes-contornadas-e-planas - Copia.png" alt="Folha de vida 1" width="42" height="42" class="folha">
+        <img src="img/folhas-verdes-contornadas-e-planas - Copia.png" alt="Folha de vida 2" width="42" height="42" class="folha">
+        <img src="img/folhas-verdes-contornadas-e-planas - Copia.png" alt="Folha de vida 3" width="42" height="42" class="folha">
     </div>
 
-    <div id="velocidade">
-        <div class="cardCurso">
-            <div>
-                <h2 id="nivel"></h2>
+    <main id="velocidade">
+        <div class="cardCurso" id="card-jogo">
+            <div class="topo-card-jogo">
+                <h2 id="nivel">Nível 1</h2>
                 <h3 id="recorde" style="display: none;"></h3>
             </div>
             <p id="questao"></p>
-            <form id="formulario">
-                <input type="text" id="resposta" autocomplete="off" required>
+            <form id="formulario" novalidate>
+                <input type="text" id="resposta" placeholder="Sua resposta..." autocomplete="off" required>
                 <button type="submit" id="btn-responder">Responder</button>
             </form>
         </div>
+    </main>
+
+    <div id="barra-poderes" class="barra-poderes" style="display: none;" role="region" aria-label="Poderes disponíveis">
+        <button type="button" class="btn-poder sem-carga" id="btn-poder-pular" data-poder="pular" disabled aria-label="Poder Pular questão">
+            <span class="poder-atalho">Q</span>
+            <span class="poder-icone" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="M5 5l8 7-8 7V5zm9 0h3v14h-3V5z"/></svg>
+            </span>
+            <span class="poder-nome">Pular</span>
+            <span class="poder-cargas" id="cargas-pular">0</span>
+        </button>
+
+        <button type="button" class="btn-poder sem-carga" id="btn-poder-tempo" data-poder="tempo" disabled aria-label="Poder Mais 10 segundos">
+            <span class="poder-atalho">W</span>
+            <span class="poder-icone" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="M15 1H9v2h6V1zm-4 13h2V8h-2v6zm8.03-6.61l1.42-1.42c-.43-.51-.9-.99-1.41-1.41l-1.42 1.42A8.962 8.962 0 0 0 12 4c-4.97 0-9 4.03-9 9s4.02 9 9 9a8.994 8.994 0 0 0 7.03-14.61zM12 20c-3.87 0-7-3.13-7-7s3.13-7 7-7 7 3.13 7 7-3.13 7-7 7z"/></svg>
+            </span>
+            <span class="poder-nome">+10s</span>
+            <span class="poder-cargas" id="cargas-tempo">0</span>
+        </button>
+
+        <button type="button" class="btn-poder sem-carga" id="btn-poder-trocar" data-poder="trocar" disabled aria-label="Poder Trocar questão">
+            <span class="poder-atalho">E</span>
+            <span class="poder-icone" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="M12 6v3l4-4-4-4v3c-4.42 0-8 3.58-8 8 0 1.57.46 3.03 1.24 4.26L6.7 14.8A5.87 5.87 0 0 1 6 12c0-3.31 2.69-6 6-6zm6.76 1.74L17.3 9.2c.44.84.7 1.79.7 2.8 0 3.31-2.69 6-6 6v-3l-4 4 4 4v-3c4.42 0 8-3.58 8-8 0-1.57-.46-3.03-1.24-4.26z"/></svg>
+            </span>
+            <span class="poder-nome">Trocar</span>
+            <span class="poder-cargas" id="cargas-trocar">0</span>
+        </button>
     </div>
 </body>
 </html>

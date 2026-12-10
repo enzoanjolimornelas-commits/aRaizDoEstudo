@@ -7,7 +7,19 @@ document.addEventListener("DOMContentLoaded", () => {
     const barraTempo = document.getElementById('barra-tempo');
     const barraVidas = document.getElementById('vidas');
     const folhas = document.querySelectorAll('.folha');
-    const cardJogo = document.querySelector('#velocidade .cardGrandeCurso') || document.querySelector('.velocidade') || document.body;
+    const cardJogo = document.getElementById('card-jogo') || document.querySelector('#velocidade .cardCurso') || document.body;
+
+    const barraPoderes = document.getElementById('barra-poderes');
+    const botoesPoder = {
+        pular: document.getElementById('btn-poder-pular'),
+        tempo: document.getElementById('btn-poder-tempo'),
+        trocar: document.getElementById('btn-poder-trocar')
+    };
+    const contadoresPoder = {
+        pular: document.getElementById('cargas-pular'),
+        tempo: document.getElementById('cargas-tempo'),
+        trocar: document.getElementById('cargas-trocar')
+    };
 
     const containerGeometria = document.createElement('div');
     containerGeometria.id = 'container-geometria';
@@ -15,20 +27,98 @@ document.addEventListener("DOMContentLoaded", () => {
         questao.parentNode.insertBefore(containerGeometria, questao);
     }
 
-    let resultado, nivel = 1;
+    const MAX_VIDAS_NORMAL = 3;
+    const LIMITE_CARGAS_PODER = 5;
+    const MARCOS_NIVEL = [1, 21, 36, 61, 81, 101, 122, 151];
+    const CHAVE_CHECKPOINT_NORMAL = 'velocidade_nivel_max_normal';
+
+    const CHECKPOINTS_NORMAL = [
+        { nivel: 1, assunto: 'Soma e Subtração Básica' },
+        { nivel: 21, assunto: 'Multiplicação e Números Negativos' },
+        { nivel: 36, assunto: 'Divisão e Multiplicação' },
+        { nivel: 61, assunto: 'Expressões Numéricas' },
+        { nivel: 81, assunto: 'Álgebra, Potências e Raízes' },
+        { nivel: 101, assunto: 'Geometria Plana' },
+        { nivel: 122, assunto: 'Todos os Assuntos Misturados' }
+    ];
+
+    const AULAS_POR_ASSUNTO = {
+        somaSubtracao: {
+            modulo: 'Módulo 2: Soma e Subtração',
+            teoria: 'modulos/modulo2.html',
+            exercicios: 'modulos/modulo2.html?etapa=exercicios'
+        },
+        multiplicacao: {
+            modulo: 'Módulo 3: Multiplicação e Divisão',
+            teoria: 'modulos/modulo3.html',
+            exercicios: 'modulos/modulo3.html?etapa=exercicios'
+        },
+        divisao: {
+            modulo: 'Módulo 3: Multiplicação e Divisão',
+            teoria: 'modulos/modulo3.html',
+            exercicios: 'modulos/modulo3.html?etapa=exercicios'
+        },
+        expressoes: {
+            modulo: 'Módulo 4: Expressões Numéricas',
+            teoria: 'modulos/modulo4.html',
+            exercicios: 'modulos/modulo4.html?etapa=exercicios'
+        },
+        potenciaRaiz: {
+            modulo: 'Módulo 6: Potências e Raízes',
+            teoria: 'modulos/modulo6.html',
+            exercicios: 'modulos/modulo6.html?etapa=exercicios'
+        },
+        algebraEquacao: {
+            modulo: 'Módulo 8: Álgebra e Equações',
+            teoria: 'modulos/modulo8.html',
+            exercicios: 'modulos/modulo8.html?etapa=exercicios'
+        },
+        geometria: {
+            modulo: 'Módulo 10: Geometria Plana',
+            teoria: 'modulos/modulo10.html',
+            exercicios: 'modulos/modulo10.html?etapa=exercicios'
+        }
+    };
+
+    let resultado = 0;
+    let nivel = 1;
+    let nivelInicialNormal = 1;
     let save = 0;
-    let tempoTotal;
-    let timerJogo; 
+    let tempoTotal = 10;
+    let timerJogo = null;
+    let inicioContagemMs = 0;
+    let duracaoContagemMs = 0;
+    let escalaBarraSeg = 10;
     let normalMode = false;
-    let vidas;
-    let cont = 2;
+    let vidas = 1;
     let ultimoNivelNotificado = 0;
-    let timerAviso;
+    let timerAviso = null;
     let jogoAtivo = false;
+    let acertosDesdeUltimoPoder = 0;
+    let modalErroAbertoEm = 0;
+    let subtipoAulaAtual = 'somaSubtracao';
 
-    if (resposta) resposta.disabled = true;
+    const cargasPoderes = {
+        pular: 0,
+        tempo: 0,
+        trocar: 0
+    };
 
-    let estatisticasErros = {
+    if (resposta) {
+        resposta.disabled = true;
+        resposta.addEventListener('input', () => {
+            let limpo = resposta.value.replace(/[^\d-]/g, '');
+            if (limpo.includes('-')) {
+                const negativo = limpo.startsWith('-');
+                limpo = (negativo ? '-' : '') + limpo.replace(/-/g, '');
+            }
+            if (resposta.value !== limpo) {
+                resposta.value = limpo;
+            }
+        });
+    }
+
+    const estatisticasErros = {
         somaSubtracao: 0,
         multiplicacao: 0,
         divisao: 0,
@@ -41,48 +131,131 @@ document.addEventListener("DOMContentLoaded", () => {
 
     const avisoElemento = document.createElement('div');
     avisoElemento.classList.add('aviso-dificuldade');
+    avisoElemento.setAttribute('role', 'status');
+    avisoElemento.setAttribute('aria-live', 'polite');
     document.body.appendChild(avisoElemento);
 
     const modalErro = document.createElement('div');
     modalErro.classList.add('modal-erro-overlay');
     modalErro.innerHTML = `
-        <div class="modal-erro-conteudo">
-            <h3>Ops! Fim da linha ou Vida perdida!</h3>
+        <div class="modal-erro-conteudo" role="dialog" aria-modal="true" aria-labelledby="modal-titulo-erro">
+            <h3 id="modal-titulo-erro">Ops! Fim da linha ou Vida perdida!</h3>
             <p id="modal-texto-erro"></p>
             <div id="modal-dica-conteudo" class="modal-dica"></div>
+            <div id="modal-aula-vinculada" class="modal-aula-vinculada"></div>
             <div id="modal-estatisticas" class="modal-stats"></div>
-            <button type="button" id="modal-btn-continuar">Continuar Jogando</button>
+            <div class="modal-acoes-rodape">
+                <button type="button" id="modal-btn-continuar">Continuar Jogando</button>
+                <button type="button" id="modal-btn-etapas" class="modal-btn-secundario" style="display: none;">Escolher Outro Assunto Inicial</button>
+            </div>
         </div>
     `;
     document.body.appendChild(modalErro);
 
+    const modalTituloErro = document.getElementById('modal-titulo-erro');
+    const modalAulaVinculada = document.getElementById('modal-aula-vinculada');
     const modalBtnContinuar = document.getElementById('modal-btn-continuar');
+    const modalBtnEtapas = document.getElementById('modal-btn-etapas');
     let callbackModalFechado = null;
 
-    if (modalBtnContinuar) {
-        modalBtnContinuar.addEventListener('click', () => {
-            modalErro.classList.remove('mostrar');
-            jogoAtivo = true;
-            if (resposta) resposta.disabled = false;
-            if (typeof callbackModalFechado === 'function') {
-                callbackModalFechado();
-                callbackModalFechado = null;
+    function atualizarUIPoderes() {
+        if (!barraPoderes) return;
+        if (!normalMode) {
+            barraPoderes.style.display = 'none';
+            return;
+        }
+        barraPoderes.style.display = 'flex';
+        ['pular', 'tempo', 'trocar'].forEach(chave => {
+            const qtd = cargasPoderes[chave];
+            const btn = botoesPoder[chave];
+            const spanCarga = contadoresPoder[chave];
+            if (spanCarga) {
+                spanCarga.textContent = `${qtd}/${LIMITE_CARGAS_PODER}`;
             }
-            if (resposta && !window.matchMedia("(max-width: 768px)").matches) {
-                resposta.focus();
+            if (btn) {
+                const habilitado = jogoAtivo && qtd > 0;
+                btn.disabled = !habilitado;
+                btn.classList.toggle('com-carga', qtd > 0);
+                btn.classList.toggle('sem-carga', qtd <= 0);
+                btn.classList.toggle('carga-maxima', qtd >= LIMITE_CARGAS_PODER);
             }
         });
     }
 
-    function mostrarModalErro(mensagem, dica, estatisticasTexto, aoFechar) {
+    function animarBotaoPoder(chave) {
+        const btn = botoesPoder[chave];
+        if (!btn) return;
+        btn.classList.remove('poder-recebido');
+        void btn.offsetWidth;
+        btn.classList.add('poder-recebido');
+        setTimeout(() => {
+            btn.classList.remove('poder-recebido');
+        }, 550);
+    }
+
+    function renderizarFolhasVidas(indiceRecuperado = -1) {
+        folhas.forEach((folha, idx) => {
+            folha.classList.toggle('folha-perdida', idx >= vidas);
+            if (idx === indiceRecuperado) {
+                folha.classList.remove('folha-recuperada');
+                void folha.offsetWidth;
+                folha.classList.add('folha-recuperada');
+                setTimeout(() => folha.classList.remove('folha-recuperada'), 600);
+            }
+        });
+    }
+
+    function fecharModalErroEContinuar() {
+        if (!modalErro.classList.contains('mostrar')) return;
+        modalErro.classList.remove('mostrar');
+        jogoAtivo = true;
+        if (resposta) resposta.disabled = false;
+        atualizarUIPoderes();
+        if (typeof callbackModalFechado === 'function') {
+            const fn = callbackModalFechado;
+            callbackModalFechado = null;
+            fn();
+        }
+        if (resposta && !window.matchMedia("(max-width: 768px)").matches) {
+            resposta.focus();
+        }
+    }
+
+    if (modalBtnContinuar) {
+        modalBtnContinuar.addEventListener('click', () => {
+            fecharModalErroEContinuar();
+        });
+    }
+
+    function obterAulaVinculadaHTML() {
+        const aula = AULAS_POR_ASSUNTO[subtipoAulaAtual] || AULAS_POR_ASSUNTO[tipoQuestaoAtual] || AULAS_POR_ASSUNTO.somaSubtracao;
+        return `
+            <span class="modal-aula-rotulo">Revisar este assunto na Árvore:</span>
+            <strong class="modal-aula-titulo">${aula.modulo}</strong>
+            <div class="modal-aula-links">
+                <a href="${aula.teoria}" class="btn-link-aula">Ver Teoria da Aula</a>
+                <a href="${aula.exercicios}" class="btn-link-aula btn-link-aula-ex">Praticar Exercícios</a>
+            </div>
+        `;
+    }
+
+    function mostrarModalErro(titulo, mensagem, dica, estatisticasTexto, textoBotao, exibirBotaoEtapas, aoFechar) {
         jogoAtivo = false;
+        modalErroAbertoEm = performance.now();
         if (resposta) resposta.disabled = true;
+        atualizarUIPoderes();
         const textoErro = document.getElementById('modal-texto-erro');
         const dicaConteudo = document.getElementById('modal-dica-conteudo');
         const stats = document.getElementById('modal-estatisticas');
+        if (modalTituloErro) modalTituloErro.textContent = titulo;
         if (textoErro) textoErro.textContent = mensagem;
         if (dicaConteudo) dicaConteudo.innerHTML = `<strong>Dica de Estudo:</strong> ${dica}`;
+        if (modalAulaVinculada) modalAulaVinculada.innerHTML = obterAulaVinculadaHTML();
         if (stats) stats.innerHTML = `<strong>Áreas para melhorar:</strong><br>${estatisticasTexto}`;
+        if (modalBtnContinuar) modalBtnContinuar.textContent = textoBotao;
+        if (modalBtnEtapas) {
+            modalBtnEtapas.style.display = exibirBotaoEtapas ? 'block' : 'none';
+        }
         callbackModalFechado = aoFechar;
         modalErro.classList.add('mostrar');
     }
@@ -127,13 +300,17 @@ document.addEventListener("DOMContentLoaded", () => {
 
     seletorDaltonismo.addEventListener('change', (e) => {
         aplicarModoDaltonismo(e.target.value);
+        if (jogoAtivo && resposta && !window.matchMedia("(max-width: 768px)").matches) {
+            resposta.focus();
+        }
     });
 
     const headerElement = document.querySelector('header');
     if (headerElement) {
-        let headerDiv = headerElement.querySelector('div');
+        let headerDiv = headerElement.querySelector('.header-direita') || headerElement.querySelector('div');
         if (!headerDiv) {
             headerDiv = document.createElement('div');
+            headerDiv.className = 'header-direita';
             headerElement.appendChild(headerDiv);
         }
         headerDiv.innerHTML = '';
@@ -159,6 +336,9 @@ document.addEventListener("DOMContentLoaded", () => {
             btn.classList.add('tecla-virtual');
             if (t === '-' || t === '⌫') {
                 btn.classList.add('tecla-acao');
+            }
+            if (t === '⌫') {
+                btn.setAttribute('aria-label', 'Apagar');
             }
 
             btn.addEventListener('click', () => {
@@ -200,18 +380,95 @@ document.addEventListener("DOMContentLoaded", () => {
         }
     });
 
-    function mostrarAviso(titulo, mensagem) {
+    function mostrarAviso(titulo, mensagem, duracaoMs = 5500) {
         clearTimeout(timerAviso);
         avisoElemento.innerHTML = `<h4>${titulo}</h4><p>${mensagem}</p>`;
         avisoElemento.classList.add('mostrar');
 
         timerAviso = setTimeout(() => {
             avisoElemento.classList.remove('mostrar');
-        }, 8000);
+        }, duracaoMs);
+    }
+
+    let audioCtx = null;
+
+    function tocarSom(tipo) {
+        try {
+            if (!audioCtx) {
+                const AudioClass = window.AudioContext || window.webkitAudioContext;
+                if (!AudioClass) return;
+                audioCtx = new AudioClass();
+            }
+            if (audioCtx.state === 'suspended') {
+                audioCtx.resume();
+            }
+
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+
+            const agora = audioCtx.currentTime;
+
+            if (tipo === 'acerto') {
+                osc.type = 'sine';
+                osc.frequency.setValueAtTime(523.25, agora);
+                osc.frequency.exponentialRampToValueAtTime(880, agora + 0.12);
+                gain.gain.setValueAtTime(0.2, agora);
+                gain.gain.exponentialRampToValueAtTime(0.01, agora + 0.2);
+                osc.start(agora);
+                osc.stop(agora + 0.2);
+            } else if (tipo === 'levelup') {
+                osc.type = 'triangle';
+                osc.frequency.setValueAtTime(440, agora);
+                osc.frequency.setValueAtTime(554.37, agora + 0.1);
+                osc.frequency.setValueAtTime(659.25, agora + 0.2);
+                osc.frequency.setValueAtTime(880, agora + 0.3);
+                gain.gain.setValueAtTime(0.25, agora);
+                gain.gain.exponentialRampToValueAtTime(0.01, agora + 0.45);
+                osc.start(agora);
+                osc.stop(agora + 0.45);
+            } else if (tipo === 'poder') {
+                osc.type = 'triangle';
+                osc.frequency.setValueAtTime(523.25, agora);
+                osc.frequency.setValueAtTime(659.25, agora + 0.08);
+                osc.frequency.setValueAtTime(783.99, agora + 0.16);
+                osc.frequency.setValueAtTime(1046.5, agora + 0.24);
+                gain.gain.setValueAtTime(0.22, agora);
+                gain.gain.exponentialRampToValueAtTime(0.01, agora + 0.4);
+                osc.start(agora);
+                osc.stop(agora + 0.4);
+            } else if (tipo === 'usarPoder') {
+                osc.type = 'sine';
+                osc.frequency.setValueAtTime(587.33, agora);
+                osc.frequency.exponentialRampToValueAtTime(987.77, agora + 0.16);
+                gain.gain.setValueAtTime(0.2, agora);
+                gain.gain.exponentialRampToValueAtTime(0.01, agora + 0.22);
+                osc.start(agora);
+                osc.stop(agora + 0.22);
+            } else if (tipo === 'erro') {
+                osc.type = 'sawtooth';
+                osc.frequency.setValueAtTime(160, agora);
+                osc.frequency.linearRampToValueAtTime(110, agora + 0.25);
+                gain.gain.setValueAtTime(0.2, agora);
+                gain.gain.exponentialRampToValueAtTime(0.01, agora + 0.25);
+                osc.start(agora);
+                osc.stop(agora + 0.25);
+            } else if (tipo === 'gameover') {
+                osc.type = 'triangle';
+                osc.frequency.setValueAtTime(300, agora);
+                osc.frequency.linearRampToValueAtTime(100, agora + 0.5);
+                gain.gain.setValueAtTime(0.3, agora);
+                gain.gain.exponentialRampToValueAtTime(0.01, agora + 0.5);
+                osc.start(agora);
+                osc.stop(agora + 0.5);
+            }
+        } catch (_) {
+        }
     }
 
     function verificarSaltoDificuldade() {
-        if (nivel === ultimoNivelNotificado) return;
+        if (nivel === ultimoNivelNotificado) return false;
 
         const marcos = {
             1: { titulo: "Aquecimento!", texto: "Soma e Subtração básica!" },
@@ -220,67 +477,19 @@ document.addEventListener("DOMContentLoaded", () => {
             61: { titulo: "Desafio Maior!", texto: "Expressões com 3 números!" },
             81: { titulo: "Álgebra e Potências!", texto: "Descubra o valor de X e faça potenciações!" },
             101: { titulo: "Geometria Visual!", texto: "Áreas, perímetros e Pitágoras!" },
-            122: { titulo: "Modo Infinito!", texto: "Todos os tipos de questões misturados! Menos tempo!" }
+            122: { titulo: "Modo Infinito!", texto: "Todos os tipos de questões misturados! Menos tempo!" },
+            151: { titulo: "Velocidade Extrema!", texto: "Desafio máximo: apenas 3 segundos por questão!" }
         };
 
         if (marcos[nivel]) {
             ultimoNivelNotificado = nivel;
-            mostrarAviso(marcos[nivel].titulo, marcos[nivel].texto);
+            mostrarAviso(marcos[nivel].titulo, marcos[nivel].texto, 6500);
             if (nivel > 1) {
                 tocarSom('levelup');
             }
+            return true;
         }
-    }
-
-    const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-
-    function tocarSom(tipo) {
-        if (audioCtx.state === 'suspended') {
-            audioCtx.resume();
-        }
-
-        const osc = audioCtx.createOscillator();
-        const gain = audioCtx.createGain();
-        osc.connect(gain);
-        gain.connect(audioCtx.destination);
-
-        const agora = audioCtx.currentTime;
-
-        if (tipo === 'acerto') {
-            osc.type = 'sine';
-            osc.frequency.setValueAtTime(523.25, agora);
-            osc.frequency.exponentialRampToValueAtTime(880, agora + 0.12);
-            gain.gain.setValueAtTime(0.2, agora);
-            gain.gain.exponentialRampToValueAtTime(0.01, agora + 0.2);
-            osc.start(agora);
-            osc.stop(agora + 0.2);
-        } else if (tipo === 'levelup') {
-            osc.type = 'triangle';
-            osc.frequency.setValueAtTime(440, agora);
-            osc.frequency.setValueAtTime(554.37, agora + 0.1);
-            osc.frequency.setValueAtTime(659.25, agora + 0.2);
-            osc.frequency.setValueAtTime(880, agora + 0.3);
-            gain.gain.setValueAtTime(0.25, agora);
-            gain.gain.exponentialRampToValueAtTime(0.01, agora + 0.45);
-            osc.start(agora);
-            osc.stop(agora + 0.45);
-        } else if (tipo === 'erro') {
-            osc.type = 'sawtooth';
-            osc.frequency.setValueAtTime(160, agora);
-            osc.frequency.linearRampToValueAtTime(110, agora + 0.25);
-            gain.gain.setValueAtTime(0.2, agora);
-            gain.gain.exponentialRampToValueAtTime(0.01, agora + 0.25);
-            osc.start(agora);
-            osc.stop(agora + 0.25);
-        } else if (tipo === 'gameover') {
-            osc.type = 'triangle';
-            osc.frequency.setValueAtTime(300, agora);
-            osc.frequency.linearRampToValueAtTime(100, agora + 0.5);
-            gain.gain.setValueAtTime(0.3, agora);
-            gain.gain.exponentialRampToValueAtTime(0.01, agora + 0.5);
-            osc.start(agora);
-            osc.stop(agora + 0.5);
-        }
+        return false;
     }
 
     function aplicarEfeitoVisual(classe) {
@@ -296,7 +505,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const random = (range = 1) => Math.ceil(Math.random() * range);
     const randomIntervalo = (min, max) => Math.floor(Math.random() * (max - min + 1)) + min;
 
-    if (level) level.textContent = "Nível " + nivel; 
+    if (level) level.textContent = "Nível " + nivel;
 
     function carregarRecorde() {
         const chave = normalMode ? "saveNormal" : "saveDificil";
@@ -309,9 +518,26 @@ document.addEventListener("DOMContentLoaded", () => {
         }
     }
 
+    function obterNivelMaximoNormal() {
+        const salvoCheckpoint = Number(localStorage.getItem(CHAVE_CHECKPOINT_NORMAL)) || 1;
+        const salvoRecordeNormal = Number(localStorage.getItem("saveNormal")) || 1;
+        return Math.max(1, salvoCheckpoint, salvoRecordeNormal);
+    }
+
+    function registrarProgressoNormal() {
+        if (!normalMode) return;
+        const atualMax = obterNivelMaximoNormal();
+        if (nivel > atualMax) {
+            localStorage.setItem(CHAVE_CHECKPOINT_NORMAL, String(nivel));
+        }
+    }
+
     function checarRecorde() {
+        if (normalMode) {
+            registrarProgressoNormal();
+        }
         const chave = normalMode ? "saveNormal" : "saveDificil";
-        if(nivel > save) {
+        if (nivel > save) {
             localStorage.setItem(chave, nivel);
             save = nivel;
             if (recorde) {
@@ -321,14 +547,77 @@ document.addEventListener("DOMContentLoaded", () => {
         }
     }
 
+    function resetarPoderes() {
+        cargasPoderes.pular = 0;
+        cargasPoderes.tempo = 0;
+        cargasPoderes.trocar = 0;
+        acertosDesdeUltimoPoder = 0;
+        atualizarUIPoderes();
+    }
+
+    function tentarSortearPoderAleatorio(houveMarcoDeNivel) {
+        if (!normalMode) return;
+        acertosDesdeUltimoPoder += 1;
+        if (houveMarcoDeNivel || acertosDesdeUltimoPoder < 7) return;
+
+        const chance = acertosDesdeUltimoPoder >= 14 ? 1 : 0.16;
+        if (Math.random() > chance) return;
+
+        const opcoesElegiveis = [];
+        if (vidas < MAX_VIDAS_NORMAL) {
+            opcoesElegiveis.push('vida');
+        }
+        if (cargasPoderes.pular < LIMITE_CARGAS_PODER) {
+            opcoesElegiveis.push('pular');
+        }
+        if (cargasPoderes.tempo < LIMITE_CARGAS_PODER) {
+            opcoesElegiveis.push('tempo');
+        }
+        if (cargasPoderes.trocar < LIMITE_CARGAS_PODER) {
+            opcoesElegiveis.push('trocar');
+        }
+
+        if (opcoesElegiveis.length === 0) return;
+
+        acertosDesdeUltimoPoder = 0;
+        const sorteado = opcoesElegiveis[randomIntervalo(0, opcoesElegiveis.length - 1)];
+
+        if (sorteado === 'vida') {
+            vidas = Math.min(MAX_VIDAS_NORMAL, vidas + 1);
+            renderizarFolhasVidas(vidas - 1);
+            mostrarAviso('Poder Recebido!', 'Você recuperou uma folha (+1 vida)!', 5500);
+        } else if (sorteado === 'pular') {
+            const antes = cargasPoderes.pular;
+            cargasPoderes.pular = Math.min(LIMITE_CARGAS_PODER, cargasPoderes.pular + 1);
+            const ganho = cargasPoderes.pular - antes;
+            animarBotaoPoder('pular');
+            mostrarAviso('Poder Recebido!', `Pular Questão (+${ganho} carga)! Aperte Q ou toque no botão.`, 5500);
+        } else if (sorteado === 'tempo') {
+            const antes = cargasPoderes.tempo;
+            cargasPoderes.tempo = Math.min(LIMITE_CARGAS_PODER, cargasPoderes.tempo + 2);
+            const ganho = cargasPoderes.tempo - antes;
+            animarBotaoPoder('tempo');
+            mostrarAviso('Poder Recebido!', `+10 Segundos (+${ganho} cargas)! Aperte W ou toque no botão.`, 5500);
+        } else if (sorteado === 'trocar') {
+            const antes = cargasPoderes.trocar;
+            cargasPoderes.trocar = Math.min(LIMITE_CARGAS_PODER, cargasPoderes.trocar + 3);
+            const ganho = cargasPoderes.trocar - antes;
+            animarBotaoPoder('trocar');
+            mostrarAviso('Poder Recebido!', `Trocar Questão (+${ganho} cargas)! Aperte E ou toque no botão.`, 5500);
+        }
+
+        tocarSom('poder');
+        atualizarUIPoderes();
+    }
+
     function obterDicaEducativa(tipo) {
-        switch(tipo) {
+        switch (tipo) {
             case 'somaSubtracao': return "Lembre-se de alinhar as unidades e revisar se somou ou subtraiu o sinal corretamente.";
             case 'multiplicacao': return "Na multiplicação, repasse a tabuada com calma. Sinais iguais dão positivo, diferentes dão negativo.";
             case 'divisao': return "Na divisão, pense no inverso da multiplicação: qual número multiplicado pelo divisor resulta no dividendo?";
             case 'expressoes': return "Em expressões, siga a ordem das operações: primeiro multiplicações e divisões, depois somas e subtrações.";
             case 'algebraPotencia': return "Em Álgebra e potências, isole o X passando os termos com sinal trocado ou calcule a base multiplicada por ela mesma.";
-            case 'geometria': return "Revise as fórmulas: Área do retângulo = base × altura; Triângulo = (base × altura) ÷ 2; Perímetro = soma de todos os lados; Pitágoras: a² + b² = c²; Área do círculo = π x raio x raio; Circunferência = 2 x π x raio.";
+            case 'geometria': return "Revise as fórmulas: Área do retângulo = base × altura; Triângulo = (base × altura) ÷ 2; Perímetro = soma de todos os lados; Pitágoras: a² + b² = c²; Área do círculo = π × raio × raio; Circunferência = 2 × π × raio.";
             default: return "Revise os cálculos básicos e preste atenção aos sinais e regras matemáticas.";
         }
     }
@@ -336,7 +625,7 @@ document.addEventListener("DOMContentLoaded", () => {
     function obterTextoEstatisticas() {
         let maiorErro = 'somaSubtracao';
         let maxVal = -1;
-        for (let chave in estatisticasErros) {
+        for (const chave in estatisticasErros) {
             if (estatisticasErros[chave] > maxVal) {
                 maxVal = estatisticasErros[chave];
                 maiorErro = chave;
@@ -357,33 +646,37 @@ document.addEventListener("DOMContentLoaded", () => {
     function perderVida() {
         clearTimeout(timerJogo);
         if (barraTempo) barraTempo.style.transition = 'none';
-        vidas -= 1;
+        if (formulario) formulario.reset();
+
+        vidas = Math.max(0, vidas - 1);
         estatisticasErros[tipoQuestaoAtual]++;
         aplicarEfeitoVisual('efeito-erro');
 
-        if(normalMode && cont >= 0 && folhas[cont]) {
-            folhas[cont].style.display = 'none';
-            cont--;
+        if (normalMode) {
+            renderizarFolhasVidas();
         }
 
         const dica = obterDicaEducativa(tipoQuestaoAtual);
         const stats = obterTextoEstatisticas();
 
-        if(vidas <= 0) {
+        if (vidas <= 0) {
+            checarRecorde();
             tocarSom('gameover');
             mostrarModalErro(
+                'Fim de Jogo!',
                 `As folhas acabaram! Nível atingido: ${nivel}. O resultado correto era: ${resultado}`,
                 dica,
                 stats,
+                'Jogar Novamente (Enter)',
+                normalMode,
                 () => {
-                    checarRecorde();
-                    nivel = 1;
+                    nivel = normalMode ? nivelInicialNormal : 1;
                     ultimoNivelNotificado = 0;
-                    cont = 2;
-                    vidas = normalMode ? 3 : 1;
-                    for(let i = 0; i < 3; i++) {
-                        if (folhas[i]) folhas[i].style.display = 'inline';
+                    vidas = normalMode ? MAX_VIDAS_NORMAL : 1;
+                    if (normalMode) {
+                        renderizarFolhasVidas();
                     }
+                    resetarPoderes();
                     if (level) level.textContent = "Nível " + nivel;
                     gerarNovaQuestao();
                 }
@@ -391,9 +684,12 @@ document.addEventListener("DOMContentLoaded", () => {
         } else {
             tocarSom('erro');
             mostrarModalErro(
-                `Você errou! Resposta correta era: ${resultado}. Vidas restantes: ${vidas}`,
+                'Ops! Uma folha caiu!',
+                `Resposta correta: ${resultado}. Folhas restantes: ${vidas}`,
                 dica,
                 stats,
+                'Continuar Jogando (Enter)',
+                false,
                 () => {
                     gerarNovaQuestao();
                 }
@@ -403,17 +699,47 @@ document.addEventListener("DOMContentLoaded", () => {
 
     function iniciarCronometro() {
         clearTimeout(timerJogo);
-        if (!barraTempo) return;
-        
-        barraTempo.style.transition = 'none';
-        barraTempo.style.width = '100%';
-        void barraTempo.offsetWidth;
-        barraTempo.style.transition = `width ${tempoTotal}s linear`;
-        barraTempo.style.width = '0%';
+        escalaBarraSeg = tempoTotal;
+        duracaoContagemMs = tempoTotal * 1000;
+        inicioContagemMs = performance.now();
+
+        if (barraTempo) {
+            barraTempo.style.transition = 'none';
+            barraTempo.style.width = '100%';
+            void barraTempo.offsetWidth;
+            barraTempo.style.transition = `width ${tempoTotal}s linear`;
+            barraTempo.style.width = '0%';
+        }
 
         timerJogo = setTimeout(() => {
             perderVida();
-        }, tempoTotal * 1000);
+        }, duracaoContagemMs);
+    }
+
+    function adicionarTempoExtra(segundosExtras) {
+        clearTimeout(timerJogo);
+        const decorridoMs = Math.max(0, performance.now() - inicioContagemMs);
+        const restanteAtualMs = Math.max(0, duracaoContagemMs - decorridoMs);
+        const novoRestanteMs = restanteAtualMs + segundosExtras * 1000;
+        const novoRestanteSeg = novoRestanteMs / 1000;
+
+        escalaBarraSeg = Math.max(escalaBarraSeg, novoRestanteSeg);
+        const percentualBarra = Math.min(100, Math.max(5, (novoRestanteSeg / escalaBarraSeg) * 100));
+
+        duracaoContagemMs = novoRestanteMs;
+        inicioContagemMs = performance.now();
+
+        if (barraTempo) {
+            barraTempo.style.transition = 'none';
+            barraTempo.style.width = `${percentualBarra.toFixed(2)}%`;
+            void barraTempo.offsetWidth;
+            barraTempo.style.transition = `width ${novoRestanteSeg.toFixed(2)}s linear`;
+            barraTempo.style.width = '0%';
+        }
+
+        timerJogo = setTimeout(() => {
+            perderVida();
+        }, duracaoContagemMs);
     }
 
     function limparSVGGeometria() {
@@ -423,11 +749,12 @@ document.addEventListener("DOMContentLoaded", () => {
 
     function gerarFase1(tempoPersonalizado = null) {
         tipoQuestaoAtual = 'somaSubtracao';
+        subtipoAulaAtual = 'somaSubtracao';
         tempoTotal = tempoPersonalizado !== null ? tempoPersonalizado : (normalMode ? 10 : 5);
         let numero1 = random(10);
         let numero2 = random(10);
         let operacao;
-        switch(random(2)) {
+        switch (random(2)) {
             case 1:
                 operacao = '+';
                 resultado = numero1 + numero2;
@@ -446,9 +773,10 @@ document.addEventListener("DOMContentLoaded", () => {
     function gerarFase2(tempoPersonalizado = null) {
         tempoTotal = tempoPersonalizado !== null ? tempoPersonalizado : (normalMode ? 10 : 7);
         let numero1, numero2, operacao;
-        switch(random(3)) {
+        switch (random(3)) {
             case 1:
                 tipoQuestaoAtual = 'somaSubtracao';
+                subtipoAulaAtual = 'somaSubtracao';
                 operacao = '-';
                 numero1 = randomIntervalo(2, 12);
                 numero2 = randomIntervalo(numero1 + 1, 20);
@@ -457,6 +785,7 @@ document.addEventListener("DOMContentLoaded", () => {
             case 2:
             case 3:
                 tipoQuestaoAtual = 'multiplicacao';
+                subtipoAulaAtual = 'multiplicacao';
                 operacao = 'x';
                 numero1 = randomIntervalo(3, 10);
                 numero2 = randomIntervalo(3, 10);
@@ -469,9 +798,10 @@ document.addEventListener("DOMContentLoaded", () => {
     function gerarFase3(tempoPersonalizado = null) {
         tempoTotal = tempoPersonalizado !== null ? tempoPersonalizado : (normalMode ? 15 : 10);
         let numero1, numero2, operacao;
-        switch(random(2)) {
+        switch (random(2)) {
             case 1:
                 tipoQuestaoAtual = 'multiplicacao';
+                subtipoAulaAtual = 'multiplicacao';
                 operacao = 'x';
                 numero1 = randomIntervalo(4, 12);
                 numero2 = randomIntervalo(4, 12);
@@ -479,6 +809,7 @@ document.addEventListener("DOMContentLoaded", () => {
                 break;
             case 2:
                 tipoQuestaoAtual = 'divisao';
+                subtipoAulaAtual = 'divisao';
                 operacao = '÷';
                 numero2 = randomIntervalo(3, 12);
                 resultado = randomIntervalo(3, 12);
@@ -493,9 +824,10 @@ document.addEventListener("DOMContentLoaded", () => {
         let numero1, numero2, numero3, operacao, operacao2;
         switch (random(4)) {
             case 1:
-                switch(random(2)) {
+                switch (random(2)) {
                     case 1:
                         tipoQuestaoAtual = 'multiplicacao';
+                        subtipoAulaAtual = 'multiplicacao';
                         numero1 = randomIntervalo(6, 16);
                         numero2 = randomIntervalo(6, 16);
                         operacao = 'x';
@@ -503,6 +835,7 @@ document.addEventListener("DOMContentLoaded", () => {
                         break;
                     case 2:
                         tipoQuestaoAtual = 'divisao';
+                        subtipoAulaAtual = 'divisao';
                         numero2 = randomIntervalo(4, 20);
                         resultado = randomIntervalo(6, 35);
                         numero1 = numero2 * resultado;
@@ -515,7 +848,8 @@ document.addEventListener("DOMContentLoaded", () => {
             case 3:
             case 4:
                 tipoQuestaoAtual = 'expressoes';
-                switch(random(4)) {
+                subtipoAulaAtual = 'expressoes';
+                switch (random(4)) {
                     case 1:
                         numero1 = randomIntervalo(15, 50);
                         numero2 = randomIntervalo(15, 50);
@@ -558,7 +892,9 @@ document.addEventListener("DOMContentLoaded", () => {
         tipoQuestaoAtual = 'algebraPotencia';
         tempoTotal = tempoPersonalizado !== null ? tempoPersonalizado : (normalMode ? 35 : 30);
         let numero1, numero2, numero3;
-        switch(random(16)) {
+        const casoSorteado = random(16);
+        subtipoAulaAtual = (casoSorteado >= 7 && casoSorteado <= 13) ? 'potenciaRaiz' : 'algebraEquacao';
+        switch (casoSorteado) {
             case 1:
                 numero1 = randomIntervalo(5, 25);
                 numero2 = randomIntervalo(5, 25);
@@ -654,7 +990,7 @@ document.addEventListener("DOMContentLoaded", () => {
                 numero1 = randomIntervalo(2, 5);
                 numero2 = randomIntervalo(2, 5);
                 resultado = numero2 - 1;
-                let termos = Array(numero1).fill(`${numero1}^X`).join(' + ');
+                const termos = Array(numero1).fill(`${numero1}^X`).join(' + ');
                 if (questao) questao.textContent = `${termos} = ${numero1}^${numero2}`;
                 break;
         }
@@ -662,6 +998,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
     function gerarQuestaoGeometria(tempoPersonalizado = null) {
         tipoQuestaoAtual = 'geometria';
+        subtipoAulaAtual = 'geometria';
         tempoTotal = tempoPersonalizado !== null ? tempoPersonalizado : (normalMode ? 35 : 30);
         containerGeometria.style.display = 'flex';
         const tipoGeo = random(7);
@@ -682,25 +1019,25 @@ document.addEventListener("DOMContentLoaded", () => {
             const b = randomIntervalo(2, 10) * 2;
             const h = randomIntervalo(3, 15);
             resultado = (b * h) / 2;
-            containerGeometria.innerHTML = `<svg viewBox="0 0 240 145"><polygon points="120,15 45,110 195,110" class="svg-forma" /><line x1="120" y1="15" x2="120" y2="110" class="svg-linha-aux" /><rect x="110" y="55" width="28" height="20" rx="4" fill="#3E2723" /><text x="124" y="66" class="svg-texto">h=${h}</text><rect x="95" y="116" width="50" height="20" rx="4" fill="#3E2723" /><text x="120" y="127" class="svg-texto">b=${b}</text></svg>`;
+            containerGeometria.innerHTML = `<svg viewBox="0 0 240 145"><polygon points="120,15 45,110 195,110" class="svg-forma" /><line x1="120" y1="15" x2="120" y2="110" class="svg-linha-aux" /><rect x="92" y="54" width="56" height="22" rx="4" class="svg-rotulo-velocidade" /><text x="120" y="65" class="svg-texto">h=${h}</text><rect x="88" y="116" width="64" height="22" rx="4" class="svg-rotulo-velocidade" /><text x="120" y="127" class="svg-texto">b=${b}</text></svg>`;
             if (questao) questao.textContent = "Área do triângulo?";
         } else if (tipoGeo === 4) {
             const triplas = [[3, 4, 5], [6, 8, 10], [5, 12, 13], [9, 12, 15], [8, 15, 17], [12, 16, 20]];
             const [c1, c2, hip] = triplas[randomIntervalo(0, triplas.length - 1)];
             resultado = hip;
-            containerGeometria.innerHTML = `<svg viewBox="0 0 240 145"><polygon points="55,20 55,110 185,110" class="svg-forma" /><rect x="55" y="96" width="14" height="14" fill="none" stroke="#F5F5DC" stroke-width="2" /><text x="35" y="65" class="svg-texto">${c1}</text><text x="120" y="130" class="svg-texto">${c2}</text><text x="135" y="55" class="svg-texto">X</text></svg>`;
+            containerGeometria.innerHTML = `<svg viewBox="0 0 240 145"><polygon points="55,20 55,110 185,110" class="svg-forma" /><rect x="55" y="96" width="14" height="14" class="svg-canto-velocidade" /><text x="35" y="65" class="svg-texto">${c1}</text><text x="120" y="130" class="svg-texto">${c2}</text><text x="135" y="55" class="svg-texto">X</text></svg>`;
             if (questao) questao.textContent = "Hipotenusa X?";
         } else if (tipoGeo === 5) {
             const triplas = [[3, 4, 5], [6, 8, 10], [5, 12, 13], [9, 12, 15], [8, 15, 17]];
             const [c1, c2, hip] = triplas[randomIntervalo(0, triplas.length - 1)];
             resultado = c2;
-            containerGeometria.innerHTML = `<svg viewBox="0 0 240 145"><polygon points="55,20 55,110 185,110" class="svg-forma" /><rect x="55" y="96" width="14" height="14" fill="none" stroke="#F5F5DC" stroke-width="2" /><text x="35" y="65" class="svg-texto">${c1}</text><text x="120" y="130" class="svg-texto">X</text><text x="135" y="55" class="svg-texto">${hip}</text></svg>`;
+            containerGeometria.innerHTML = `<svg viewBox="0 0 240 145"><polygon points="55,20 55,110 185,110" class="svg-forma" /><rect x="55" y="96" width="14" height="14" class="svg-canto-velocidade" /><text x="35" y="65" class="svg-texto">${c1}</text><text x="120" y="130" class="svg-texto">X</text><text x="135" y="55" class="svg-texto">${hip}</text></svg>`;
             if (questao) questao.textContent = "Cateto X?";
         } else if (tipoGeo === 6) {
             const r = randomIntervalo(2, 10);
             const pedirArea = random(2) === 1;
             resultado = pedirArea ? 3 * r * r : 2 * 3 * r;
-            containerGeometria.innerHTML = `<svg viewBox="0 0 240 140"><circle cx="120" cy="70" r="50" class="svg-forma" /><line x1="120" y1="70" x2="170" y2="70" class="svg-linha-aux" /><circle cx="120" cy="70" r="3" fill="#F5F5DC" /><text x="145" y="55" class="svg-texto">r = ${r}</text></svg>`;
+            containerGeometria.innerHTML = `<svg viewBox="0 0 240 140"><circle cx="120" cy="70" r="50" class="svg-forma" /><line x1="120" y1="70" x2="170" y2="70" class="svg-linha-aux" /><circle cx="120" cy="70" r="3" class="svg-ponto-velocidade" /><text x="145" y="55" class="svg-texto">r = ${r}</text></svg>`;
             if (questao) questao.textContent = pedirArea ? "Área? (use π = 3)" : "Circunferência? (π = 3)";
         } else {
             const l1 = randomIntervalo(4, 15);
@@ -712,11 +1049,8 @@ document.addEventListener("DOMContentLoaded", () => {
         }
     }
 
-    function gerarNovaQuestao() {
-        clearTimeout(timerJogo);
-        verificarSaltoDificuldade();
+    function sortearConteudoQuestaoPorNivel() {
         limparSVGGeometria();
-
         if (nivel <= 20) {
             gerarFase1();
         } else if (nivel <= 35) {
@@ -729,7 +1063,7 @@ document.addEventListener("DOMContentLoaded", () => {
             gerarFase5();
         } else if (nivel <= 121) {
             gerarQuestaoGeometria();
-        } else {
+        } else if (nivel <= 150) {
             const tempoInfinito = 15;
             switch (random(6)) {
                 case 1: gerarFase1(tempoInfinito); break;
@@ -739,46 +1073,147 @@ document.addEventListener("DOMContentLoaded", () => {
                 case 5: gerarFase5(tempoInfinito); break;
                 case 6: gerarQuestaoGeometria(tempoInfinito + 2); break;
             }
+        } else {
+            const tempoExtremo = 3;
+            switch (random(5)) {
+                case 1: gerarFase2(tempoExtremo); break;
+                case 2: gerarFase3(tempoExtremo); break;
+                case 3: gerarFase4(tempoExtremo); break;
+                case 4: gerarFase5(tempoExtremo); break;
+                case 5: gerarQuestaoGeometria(tempoExtremo); break;
+            }
         }
-        iniciarCronometro();
     }
 
+    function gerarNovaQuestao() {
+        clearTimeout(timerJogo);
+        const houveMarco = verificarSaltoDificuldade();
+        sortearConteudoQuestaoPorNivel();
+        iniciarCronometro();
+        atualizarUIPoderes();
+        return houveMarco;
+    }
+
+    function usarPoder(tipo) {
+        if (!normalMode || !jogoAtivo) return;
+        if (!cargasPoderes[tipo] || cargasPoderes[tipo] <= 0) return;
+
+        if (tipo === 'pular') {
+            cargasPoderes.pular -= 1;
+            tocarSom('usarPoder');
+            aplicarEfeitoVisual('efeito-acerto');
+            if (formulario) formulario.reset();
+            nivel += 1;
+            checarRecorde();
+            if (level) level.textContent = "Nível " + nivel;
+            const houveMarco = gerarNovaQuestao();
+            if (!houveMarco) {
+                mostrarAviso('Questão Pulada!', `Você avançou para o Nível ${nivel}!`, 3500);
+            }
+        } else if (tipo === 'tempo') {
+            cargasPoderes.tempo -= 1;
+            tocarSom('usarPoder');
+            adicionarTempoExtra(10);
+            atualizarUIPoderes();
+            mostrarAviso('+10 Segundos!', 'Tempo extra adicionado ao cronômetro!', 3500);
+        } else if (tipo === 'trocar') {
+            cargasPoderes.trocar -= 1;
+            tocarSom('usarPoder');
+            if (formulario) formulario.reset();
+            const textoAnterior = questao ? questao.textContent : '';
+            const resultadoAnterior = resultado;
+            for (let tentativa = 0; tentativa < 6; tentativa++) {
+                sortearConteudoQuestaoPorNivel();
+                const novoTexto = questao ? questao.textContent : '';
+                if (novoTexto !== textoAnterior || resultado !== resultadoAnterior) {
+                    break;
+                }
+            }
+            iniciarCronometro();
+            atualizarUIPoderes();
+            mostrarAviso('Questão Trocada!', 'Outra questão foi sorteada neste nível!', 3500);
+        }
+
+        if (resposta && !window.matchMedia("(max-width: 768px)").matches) {
+            resposta.focus();
+        }
+    }
+
+    ['pular', 'tempo', 'trocar'].forEach(chave => {
+        const btn = botoesPoder[chave];
+        if (btn) {
+            btn.addEventListener('click', () => {
+                usarPoder(chave);
+            });
+        }
+    });
+
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' && modalErro.classList.contains('mostrar')) {
+            if (e.repeat) return;
+            if (performance.now() - modalErroAbertoEm < 140) return;
+            e.preventDefault();
+            e.stopPropagation();
+            fecharModalErroEContinuar();
+            return;
+        }
+
+        if (e.repeat || e.ctrlKey || e.altKey || e.metaKey) return;
+        if (document.activeElement === seletorDaltonismo) return;
+
+        const tecla = (e.key || '').toLowerCase();
+        if (tecla === 'q' || tecla === 'w' || tecla === 'e') {
+            if (normalMode && jogoAtivo) {
+                e.preventDefault();
+                if (tecla === 'q') usarPoder('pular');
+                else if (tecla === 'w') usarPoder('tempo');
+                else if (tecla === 'e') usarPoder('trocar');
+            } else if (document.activeElement === resposta) {
+                e.preventDefault();
+            }
+        }
+    });
+
     if (formulario) {
-        formulario.addEventListener('submit', function(event) {
+        formulario.addEventListener('submit', (event) => {
             event.preventDefault();
             if (!jogoAtivo || !resposta) return;
             const valorLimpo = resposta.value.trim();
             if (valorLimpo === '' || valorLimpo === '-') return;
             const respostaDoJogador = Number(valorLimpo);
-            if(respostaDoJogador === resultado) {
+            if (isNaN(respostaDoJogador)) return;
+
+            if (respostaDoJogador === resultado) {
                 tocarSom('acerto');
                 aplicarEfeitoVisual('efeito-acerto');
                 nivel += 1;
                 checarRecorde();
                 if (level) level.textContent = "Nível " + nivel;
-                gerarNovaQuestao(); 
+                formulario.reset();
+                const houveMarco = gerarNovaQuestao();
+                tentarSortearPoderAleatorio(houveMarco || MARCOS_NIVEL.includes(nivel));
             } else {
                 perderVida();
             }
-            formulario.reset();
-            if (!window.matchMedia("(max-width: 768px)").matches) {
+
+            if (jogoAtivo && !window.matchMedia("(max-width: 768px)").matches) {
                 resposta.focus();
             }
         });
     }
 
     const overlayDificuldade = document.createElement("div");
-    const popUp = document.createElement("div");
+    const caixaDificuldade = document.createElement("div");
     const tituloModal = document.createElement("h3");
     const containerOpcoes = document.createElement("div");
     const normal = document.createElement("div");
     const dificil = document.createElement("div");
 
     overlayDificuldade.classList.add("modal-dificuldade-overlay");
-    popUp.classList.add("popup-dificuldade");
+    caixaDificuldade.classList.add("popup-dificuldade");
     tituloModal.classList.add("popup-dificuldade-titulo");
     containerOpcoes.classList.add("popup-dificuldade-opcoes");
-    
+
     normal.classList.add("cardCurso", "card-dificuldade-normal");
     dificil.classList.add("cardCurso", "card-dificuldade-dificil");
 
@@ -788,11 +1223,11 @@ document.addEventListener("DOMContentLoaded", () => {
     h2F.textContent = 'Modo Normal';
     const h2D = document.createElement("h2");
     h2D.textContent = 'Modo Difícil';
-    
+
     const pF = document.createElement("p");
-    pF.textContent = 'Mais tempo e 3 vidas';
+    pF.textContent = 'Mais tempo, 3 vidas e poderes aleatórios';
     const pD = document.createElement("p");
-    pD.textContent = 'Apenas uma vida';
+    pD.textContent = 'Menos tempo e apenas uma vida';
 
     normal.appendChild(h2F);
     normal.appendChild(pF);
@@ -802,33 +1237,134 @@ document.addEventListener("DOMContentLoaded", () => {
     containerOpcoes.appendChild(normal);
     containerOpcoes.appendChild(dificil);
 
-    popUp.appendChild(tituloModal);
-    popUp.appendChild(containerOpcoes);
-    overlayDificuldade.appendChild(popUp);
+    caixaDificuldade.appendChild(tituloModal);
+    caixaDificuldade.appendChild(containerOpcoes);
+    overlayDificuldade.appendChild(caixaDificuldade);
 
     document.body.appendChild(overlayDificuldade);
 
-    normal.addEventListener('click', () => {
+    const overlayCheckpoints = document.createElement("div");
+    overlayCheckpoints.classList.add("modal-dificuldade-overlay", "modal-checkpoints-overlay");
+    overlayCheckpoints.style.display = 'none';
+
+    const caixaCheckpoints = document.createElement("div");
+    caixaCheckpoints.classList.add("popup-dificuldade", "caixa-checkpoints");
+
+    const tituloCheckpoints = document.createElement("h3");
+    tituloCheckpoints.classList.add("popup-dificuldade-titulo");
+    tituloCheckpoints.textContent = 'Escolha o Ponto de Partida';
+
+    const subtituloCheckpoints = document.createElement("p");
+    subtituloCheckpoints.classList.add("checkpoints-subtitulo");
+
+    const listaCheckpointsEl = document.createElement("div");
+    listaCheckpointsEl.classList.add("checkpoints-lista");
+
+    const btnVoltarDificuldade = document.createElement("button");
+    btnVoltarDificuldade.type = "button";
+    btnVoltarDificuldade.classList.add("btn-voltar-dificuldade");
+    btnVoltarDificuldade.textContent = '← Voltar para Escolha de Modo';
+
+    caixaCheckpoints.appendChild(tituloCheckpoints);
+    caixaCheckpoints.appendChild(subtituloCheckpoints);
+    caixaCheckpoints.appendChild(listaCheckpointsEl);
+    caixaCheckpoints.appendChild(btnVoltarDificuldade);
+    overlayCheckpoints.appendChild(caixaCheckpoints);
+    document.body.appendChild(overlayCheckpoints);
+
+    function iniciarModoNormalNoNivel(nivelEscolhido) {
         overlayDificuldade.style.display = 'none';
+        overlayCheckpoints.style.display = 'none';
         if (barraVidas) barraVidas.style.display = 'flex';
         normalMode = true;
-        vidas = 3;
+        nivelInicialNormal = nivelEscolhido;
+        nivel = nivelEscolhido;
+        ultimoNivelNotificado = 0;
+        vidas = MAX_VIDAS_NORMAL;
+        renderizarFolhasVidas();
+        resetarPoderes();
         jogoAtivo = true;
         if (resposta) resposta.disabled = false;
+        if (level) level.textContent = "Nível " + nivel;
         carregarRecorde();
+        registrarProgressoNormal();
         gerarNovaQuestao();
         if (resposta && !window.matchMedia("(max-width: 768px)").matches) {
             resposta.focus();
         }
+    }
+
+    function abrirSelecaoCheckpointsNormal() {
+        const maxLiberado = obterNivelMaximoNormal();
+        subtituloCheckpoints.textContent = `Maior nível alcançado no Modo Normal: Nível ${maxLiberado}. Inicie em qualquer troca de assunto já desbloqueada:`;
+        listaCheckpointsEl.innerHTML = '';
+
+        CHECKPOINTS_NORMAL.forEach(cp => {
+            const desbloqueado = maxLiberado >= cp.nivel;
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = 'btn-checkpoint-item ' + (desbloqueado ? 'liberado' : 'bloqueado');
+            btn.disabled = !desbloqueado;
+
+            const iconeSVG = desbloqueado
+                ? '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>'
+                : '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 8h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2zm-6 9c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2zM9 8V6c0-1.66 1.34-3 3-3s3 1.34 3 3v2H9z"/></svg>';
+
+            const statusTexto = desbloqueado
+                ? 'Liberado'
+                : `Alcance o Nível ${cp.nivel}`;
+
+            btn.innerHTML = `
+                <span class="checkpoint-nivel-badge">Nível ${cp.nivel}</span>
+                <span class="checkpoint-assunto-nome">${cp.assunto}</span>
+                <span class="checkpoint-status">${iconeSVG}<span>${statusTexto}</span></span>
+            `;
+
+            if (desbloqueado) {
+                btn.addEventListener('click', () => {
+                    tocarSom('acerto');
+                    iniciarModoNormalNoNivel(cp.nivel);
+                });
+            }
+
+            listaCheckpointsEl.appendChild(btn);
+        });
+
+        overlayDificuldade.style.display = 'none';
+        overlayCheckpoints.style.display = 'flex';
+    }
+
+    btnVoltarDificuldade.addEventListener('click', () => {
+        overlayCheckpoints.style.display = 'none';
+        overlayDificuldade.style.display = 'flex';
+    });
+
+    if (modalBtnEtapas) {
+        modalBtnEtapas.addEventListener('click', () => {
+            modalErro.classList.remove('mostrar');
+            callbackModalFechado = null;
+            jogoAtivo = false;
+            if (resposta) resposta.disabled = true;
+            abrirSelecaoCheckpointsNormal();
+        });
+    }
+
+    normal.addEventListener('click', () => {
+        abrirSelecaoCheckpointsNormal();
     });
 
     dificil.addEventListener('click', () => {
         overlayDificuldade.style.display = 'none';
+        overlayCheckpoints.style.display = 'none';
         if (barraVidas) barraVidas.style.display = 'none';
         normalMode = false;
+        nivel = 1;
+        ultimoNivelNotificado = 0;
         vidas = 1;
+        resetarPoderes();
         jogoAtivo = true;
         if (resposta) resposta.disabled = false;
+        if (level) level.textContent = "Nível " + nivel;
         carregarRecorde();
         gerarNovaQuestao();
         if (resposta && !window.matchMedia("(max-width: 768px)").matches) {
