@@ -412,7 +412,7 @@ document.addEventListener('DOMContentLoaded', () => {
             valorInicial: 9,
             respostaCorreta: 10,
             dicaPascalina: 'A Pascalina está em 9. Clique 1 vez na seta para cima da 1ª Ordem (Unidades) e veja o que acontece!',
-            enunciado: 'A Pascalina começa marcando <strong>9</strong> na 1ª Ordem (Unidades). Gire apenas <strong>+1 na roda das Unidades</strong> (<strong>9 + 1</strong>) para ver 10 unidades virarem 1 dezena!',
+            enunciado: 'A Pascalina começa marcando <strong>9</strong> na 1ª Ordem (Unidades). Gire apenas <strong>+1 na roda das Unidades</strong> para ver 10 unidades virarem 1 dezena!',
             explicacaoAcerto: 'Isso mesmo! No Sistema Decimal, ao juntar 10 unidades, a 1ª Ordem volta para 0 e soma +1 na 2ª Ordem (Dezenas), formando 10.',
             dicaErro: 'Clique na seta para cima da 1ª Ordem (U — Unidades) apenas uma vez. Como 9 + 1 = 10, a máquina gira automaticamente para 1 na 2ª Ordem (Dezenas) e 0 na 1ª Ordem.'
         },
@@ -423,7 +423,7 @@ document.addEventListener('DOMContentLoaded', () => {
             valorInicial: 99,
             respostaCorreta: 100,
             dicaPascalina: 'A Pascalina está em 99. Clique 1 vez na seta para cima da 1ª Ordem (Unidades) para chegar à 3ª Ordem!',
-            enunciado: 'Com a Pascalina marcando <strong>99</strong> (9 dezenas e 9 unidades), adicione <strong>+1 na roda das Unidades</strong> (<strong>99 + 1</strong>) e observe a passagem para a <strong>3ª Ordem (Centenas)</strong>!',
+            enunciado: 'Com a Pascalina marcando <strong>99</strong> (9 dezenas e 9 unidades), adicione <strong>+1 na roda das Unidades</strong> e observe a passagem para a <strong>3ª Ordem (Centenas)</strong>!',
             explicacaoAcerto: 'Perfeito! 99 + 1 = 100. Dez dezenas formam 1 Centena (3ª Ordem)!',
             dicaErro: 'Partindo de 99, basta aumentar 1 na 1ª Ordem (U). O 9 das unidades vira 0 e passa +1 para as dezenas; o 9 das dezenas também vira 0 e passa +1 para a 3ª Ordem (Centenas), formando 100.'
         },

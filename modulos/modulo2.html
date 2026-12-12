@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Módulo 2: Adição e Subtração - A √Raiz do Estudo</title>
+    <title>Módulo 2: Adição, Subtração e Reta Numérica - A √Raiz do Estudo</title>
     <link rel="stylesheet" href="../css/style.css">
     <link rel="stylesheet" href="../css/modulos.css">
     <link rel="stylesheet" href="../css/modulo2.css">
@@ -21,7 +21,7 @@
     </header>
 
     <main class="modulo-main">
-        <div class="modulo-quadro" data-paginas="4">
+        <div class="modulo-quadro" data-paginas="8">
             <nav class="modulo-abas" role="tablist" aria-label="Etapas do Módulo 2">
                 <button type="button" class="aba-btn ativa" id="aba-btn-teoria" role="tab" aria-selected="true" aria-controls="painel-teoria">
                     Teoria
@@ -184,11 +184,227 @@
                             </div>
                         </div>
                     </section>
+
+                    <section class="pagina">
+                        <div class="teoria teoria-vertical">
+                            <div class="pascalina-cabecalho" style="align-self: center;">
+                                <h2>A Reta Numérica e os Números Inteiros</h2>
+                                <p>E quando a temperatura cai <strong>abaixo de zero</strong>, descemos ao <strong>subsolo</strong> de um prédio ou gastamos mais do que temos? Para isso existem os <strong>números negativos</strong>! Junto com o <strong>zero</strong> e os <strong>positivos</strong>, eles formam os <strong>Números Inteiros (ℤ)</strong>.</p>
+                            </div>
+
+                            <div class="reta-explorador-card">
+                                <div class="reta-zonas-legenda" aria-hidden="true">
+                                    <span class="reta-zona-pill zona-negativa">← Negativos (menores que 0)</span>
+                                    <span class="reta-zona-pill zona-zero">0 • Origem</span>
+                                    <span class="reta-zona-pill zona-positiva">Positivos (maiores que 0) →</span>
+                                </div>
+
+                                <p class="reta-instrucao-clique">Clique em qualquer número da reta abaixo para explorar sua posição e seu <strong>oposto (simétrico)</strong>:</p>
+
+                                <div class="reta-estatica-scroll">
+                                    <div class="reta-estatica-trilha" id="reta-explorador-trilha" role="group" aria-label="Reta numérica interativa de -6 a +6"></div>
+                                </div>
+
+                                <div class="reta-explorador-info" id="reta-explorador-info" aria-live="polite"></div>
+                            </div>
+
+                            <div class="inteiros-regras-dupla">
+                                <div class="inteiro-dica-card">
+                                    <h3>Quem é maior na reta?</h3>
+                                    <p>Na reta numérica, os valores <strong>sempre aumentam para a direita (→)</strong> e <strong>diminuem para a esquerda (←)</strong>.</p>
+                                    <p class="inteiro-exemplo-linha">Por isso, <strong>−2 é maior que −5</strong> (pense no termômetro: −2 °C é menos frio que −5 °C!).</p>
+                                </div>
+                                <div class="inteiro-dica-card">
+                                    <h3>Sinal de + e Números Opostos</h3>
+                                    <p>Os positivos podem ser escritos com ou sem o sinal (<strong>+4 = 4</strong>). Já os negativos <strong>sempre usam o −</strong> (<strong>−4</strong>). O <strong>0</strong> não é positivo nem negativo!</p>
+                                    <p class="inteiro-exemplo-linha"><strong>Opostos</strong> ficam à mesma distância do zero em lados contrários (como <strong>−3</strong> e <strong>+3</strong>) e juntos dão zero!</p>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="pagina">
+                        <div class="teoria teoria-vertical">
+                            <div class="pascalina-cabecalho" style="align-self: center;">
+                                <h2>Somando e Subtraindo Inteiros: Reta e Cofrinho</h2>
+                                <p>Existem dois jeitos super fáceis de nunca errar contas com positivos e negativos: <strong>caminhar na reta numérica</strong> ou pensar em <strong>"Eu Tenho (+)" e "Eu Devo (−)"</strong>!</p>
+                            </div>
+
+                            <div class="bussola-reta-faixa">
+                                <div class="bussola-item bussola-esq">
+                                    <span class="bussola-seta">←</span>
+                                    <div>
+                                        <strong>Subtrair / Dever (−)</strong>
+                                        <span>Ande para a <strong>ESQUERDA</strong> (diminui)</span>
+                                    </div>
+                                </div>
+                                <div class="bussola-item bussola-dir">
+                                    <div>
+                                        <strong>Somar / Ganhar (+)</strong>
+                                        <span>Ande para a <strong>DIREITA</strong> (aumenta)</span>
+                                    </div>
+                                    <span class="bussola-seta">→</span>
+                                </div>
+                            </div>
+
+                            <div class="casos-inteiros-grade">
+                                <div class="caso-inteiro-card caso-mesmo-sinal">
+                                    <span class="caso-badge">1. Mesma Direção (Juntamos!)</span>
+                                    <h3>Ganhos juntos ou dívidas juntas</h3>
+                                    <p>Quando os movimentos vão para o mesmo lado, <strong>somamos as quantidades</strong> e mantemos o sinal:</p>
+                                    <div class="conta-didatica-item">
+                                        <strong>+2 + 3 = +5</strong>
+                                        <span>Tenho 2 e ganho 3 → fico com <strong>+5</strong>.</span>
+                                    </div>
+                                    <div class="conta-didatica-item">
+                                        <strong>−2 − 3 = −5</strong>
+                                        <span>Devo 2 e faço outra dívida de 3 → devo <strong>5</strong>! (Saio do −2 e ando 3 para a esquerda).</span>
+                                    </div>
+                                </div>
+
+                                <div class="caso-inteiro-card caso-sinais-diferentes">
+                                    <span class="caso-badge">2. Cabo de Guerra (Tenho × Devo)</span>
+                                    <h3>Passando pelo zero</h3>
+                                    <p>Em lados contrários, <strong>descontamos o menor do maior</strong> e vence o sinal de quem tem mais:</p>
+                                    <div class="conta-didatica-item">
+                                        <strong>3 − 7 = −4</strong>
+                                        <span>Tenho 3 e gasto 7 → pago os 3 e ainda fico devendo <strong>4</strong>! (Do +3, volto 7 para a esquerda).</span>
+                                    </div>
+                                    <div class="conta-didatica-item">
+                                        <strong>−4 + 6 = +2</strong>
+                                        <span>Devo 4 e ganho 6 → pago a dívida de 4 e sobram <strong>+2</strong>! (Do −4, avanço 6 para a direita).</span>
+                                    </div>
+                                </div>
+
+                                <div class="caso-inteiro-card caso-opostos">
+                                    <span class="caso-badge">3. Empate Perfeito</span>
+                                    <h3>Opostos se anulam</h3>
+                                    <p>Se o que eu tenho é igual ao que eu devo, a conta para exatamente na origem (<strong>zero</strong>):</p>
+                                    <div class="conta-didatica-item">
+                                        <strong>+5 − 5 = 0</strong>
+                                        <span>Tenho 5 e gasto 5 → saldo <strong>0</strong>.</span>
+                                    </div>
+                                    <div class="conta-didatica-item">
+                                        <strong>−4 + 4 = 0</strong>
+                                        <span>Devo 4 e ganho 4 → quito tudo e fico no <strong>0</strong>!</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="pagina">
+                        <div class="teoria teoria-vertical">
+                            <div class="pascalina-cabecalho" style="align-self: center;">
+                                <h2>Dois Sinais Juntos e Parênteses: Sem Mistério!</h2>
+                                <p>Usamos parênteses, como em <strong>5 + (−3)</strong> ou <strong>2 − (−4)</strong>, apenas para separar dois sinais vizinhos. Pense em <strong>adicionar (+)</strong> ou <strong>cancelar (−)</strong> um bônus ou uma dívida:</p>
+                            </div>
+
+                            <div class="sinais-parenteses-grade">
+                                <div class="sinal-par-card par-vira-mais">
+                                    <div class="sinal-par-topo">
+                                        <span class="sinal-par-formula">+ ( + ) &nbsp;→&nbsp; +</span>
+                                        <span class="sinal-par-direcao">Direita →</span>
+                                    </div>
+                                    <p><strong>Ganhar um bônus</strong> aumenta seu valor:</p>
+                                    <div class="sinal-par-exemplo">2 + (+3) = 2 + 3 = <strong>+5</strong></div>
+                                </div>
+
+                                <div class="sinal-par-card par-vira-menos">
+                                    <div class="sinal-par-topo">
+                                        <span class="sinal-par-formula">+ ( − ) &nbsp;→&nbsp; −</span>
+                                        <span class="sinal-par-direcao">← Esquerda</span>
+                                    </div>
+                                    <p><strong>Receber uma dívida</strong> diminui seu saldo:</p>
+                                    <div class="sinal-par-exemplo">5 + (−3) = 5 − 3 = <strong>+2</strong></div>
+                                </div>
+
+                                <div class="sinal-par-card par-vira-menos">
+                                    <div class="sinal-par-topo">
+                                        <span class="sinal-par-formula">− ( + ) &nbsp;→&nbsp; −</span>
+                                        <span class="sinal-par-direcao">← Esquerda</span>
+                                    </div>
+                                    <p><strong>Perder um ganho</strong> faz você recuar:</p>
+                                    <div class="sinal-par-exemplo">3 − (+5) = 3 − 5 = <strong>−2</strong></div>
+                                </div>
+
+                                <div class="sinal-par-card par-vira-mais">
+                                    <div class="sinal-par-topo">
+                                        <span class="sinal-par-formula">− ( − ) &nbsp;→&nbsp; +</span>
+                                        <span class="sinal-par-direcao">Direita →</span>
+                                    </div>
+                                    <p><strong>Cancelar uma dívida</strong> (ou pegar o <em>oposto</em> de um negativo) faz seu saldo subir!</p>
+                                    <div class="sinal-par-exemplo">2 − (−4) = 2 + 4 = <strong>+6</strong></div>
+                                </div>
+                            </div>
+
+                            <div class="alerta-pegadinha-inteiros">
+                                <strong>Dica de Ouro (Não confunda!):</strong>
+                                <span>Quando dois sinais estão colados no parêntese, <strong>sinais iguais viram +</strong> e <strong>sinais diferentes viram −</strong>. Mas cuidado: em <strong>−2 − 3 = −5</strong> não há parêntese invertendo sinal — você começa no −2 e anda 3 para a esquerda! Já em <strong>2 − (−3) = 2 + 3 = +5</strong>, tiramos uma dívida de 3!</span>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="pagina">
+                        <div class="picnic-secao">
+                            <div class="pascalina-cabecalho">
+                                <h2>Laboratório de Saltos na Reta Numérica!</h2>
+                                <p>Monte qualquer soma ou subtração com positivos e negativos (ou escolha um desafio pronto) e clique em <strong>Animar Passo a Passo</strong> para ver os pulos na reta!</p>
+                            </div>
+
+                            <div class="reta-lab-palco">
+                                <div class="reta-lab-atalhos" role="group" aria-label="Exemplos rápidos para testar na reta">
+                                    <span class="reta-atalhos-rotulo">Exemplos rápidos:</span>
+                                    <button type="button" class="btn-atalho-reta ativo" data-a="3" data-op="-" data-b="5">3 − 5</button>
+                                    <button type="button" class="btn-atalho-reta" data-a="-4" data-op="+" data-b="6">−4 + 6</button>
+                                    <button type="button" class="btn-atalho-reta" data-a="-2" data-op="-" data-b="3">−2 − 3</button>
+                                    <button type="button" class="btn-atalho-reta" data-a="4" data-op="+" data-b="-6">4 + (−6)</button>
+                                    <button type="button" class="btn-atalho-reta" data-a="1" data-op="-" data-b="-4">1 − (−4)</button>
+                                </div>
+
+                                <div class="reta-lab-controles">
+                                    <div class="reta-controle-bloco">
+                                        <span class="reta-controle-titulo">1º Número (Partida)</span>
+                                        <div class="reta-spinner">
+                                            <button type="button" class="btn-reta-ajuste" id="reta-a-menos" aria-label="Diminuir primeiro número">−</button>
+                                            <strong id="reta-a-valor" class="reta-valor-visor">+3</strong>
+                                            <button type="button" class="btn-reta-ajuste" id="reta-a-mais" aria-label="Aumentar primeiro número">+</button>
+                                        </div>
+                                    </div>
+
+                                    <div class="reta-controle-bloco">
+                                        <span class="reta-controle-titulo">Operação</span>
+                                        <div class="reta-op-toggle" role="group" aria-label="Escolher operação">
+                                            <button type="button" class="btn-reta-op" id="reta-op-mais" data-op="+">+ Somar</button>
+                                            <button type="button" class="btn-reta-op ativo" id="reta-op-menos" data-op="-">− Subtrair</button>
+                                        </div>
+                                    </div>
+
+                                    <div class="reta-controle-bloco">
+                                        <span class="reta-controle-titulo">2º Número</span>
+                                        <div class="reta-spinner">
+                                            <button type="button" class="btn-reta-ajuste" id="reta-b-menos" aria-label="Diminuir segundo número">−</button>
+                                            <strong id="reta-b-valor" class="reta-valor-visor">+5</strong>
+                                            <button type="button" class="btn-reta-ajuste" id="reta-b-mais" aria-label="Aumentar segundo número">+</button>
+                                        </div>
+                                    </div>
+
+                                    <button type="button" id="btn-reta-animar" class="btn-destaque-modulo btn-reta-animar">▶ Animar Passo a Passo</button>
+                                </div>
+
+                                <div class="reta-svg-palco">
+                                    <svg id="reta-lab-svg" class="reta-lab-svg" viewBox="0 0 820 190" role="img" aria-label="Visualização animada do salto na reta numérica"></svg>
+                                </div>
+
+                                <div class="reta-lab-explicacao" id="reta-lab-explicacao" aria-live="polite"></div>
+                            </div>
+                        </div>
+                    </section>
                 </div>
 
                 <div class="modulo-botoes">
                     <button type="button" id="btn-voltar">Voltar</button>
-                    <span id="indicador-pagina" class="indicador-pagina">Página 1 de 4</span>
+                    <span id="indicador-pagina" class="indicador-pagina">Página 1 de 8</span>
                     <button type="button" id="btn-avancar">Avançar</button>
                 </div>
             </div>
@@ -265,7 +481,7 @@
                         <div id="exercicio-input-box" class="exercicio-input-box" style="display: none;">
                             <label for="exercicio-input-resposta">Digite sua resposta:</label>
                             <div class="exercicio-input-linha">
-                                <input type="text" id="exercicio-input-resposta" placeholder="Digite o resultado..." autocomplete="off">
+                                <input type="text" id="exercicio-input-resposta" placeholder="Digite o resultado (ex.: 12 ou -4)..." autocomplete="off">
                                 <button type="button" id="btn-verificar-input" class="btn-destaque-modulo">Responder</button>
                             </div>
                         </div>

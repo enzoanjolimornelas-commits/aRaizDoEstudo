@@ -377,6 +377,452 @@ document.addEventListener('DOMContentLoaded', () => {
     atualizarPlacarAdicao();
     atualizarPlacarSubtracao();
 
+    function fmtComSinal(n) {
+        if (n > 0) return `+${n}`;
+        if (n < 0) return `−${Math.abs(n)}`;
+        return '0';
+    }
+
+    function fmtPrimeiroTermo(n) {
+        if (n < 0) return `−${Math.abs(n)}`;
+        return String(n);
+    }
+
+    function obterPaletaReta() {
+        const daltonico = document.body.classList.contains('modo-daltonico');
+        return daltonico
+            ? {
+                eixo: '#1F1F1F',
+                zero: '#1F1F1F',
+                positivo: '#0072B2',
+                positivoBg: '#E1F0FA',
+                negativo: '#D55E00',
+                negativoBg: '#FCE8DC',
+                partida: '#5C4004',
+                partidaBg: '#F6E2B3'
+            }
+            : {
+                eixo: '#3E2723',
+                zero: '#3E2723',
+                positivo: '#2D6A4F',
+                positivoBg: '#E3F1E1',
+                negativo: '#C1121F',
+                negativoBg: '#FDE8E8',
+                partida: '#6D4C41',
+                partidaBg: '#EADBC8'
+            };
+    }
+
+    // Página 5: Explorador clicável da reta numérica (-6 a +6)
+    const trilhaExplorador = document.getElementById('reta-explorador-trilha');
+    const infoExplorador = document.getElementById('reta-explorador-info');
+    let valorExploradorAtual = -3;
+
+    function renderizarExploradorReta() {
+        if (!trilhaExplorador || !infoExplorador) return;
+        trilhaExplorador.innerHTML = '';
+
+        const setaEsq = document.createElement('span');
+        setaEsq.className = 'reta-seta-ponta esq';
+        setaEsq.setAttribute('aria-hidden', 'true');
+        setaEsq.textContent = '←';
+        trilhaExplorador.appendChild(setaEsq);
+
+        for (let n = -6; n <= 6; n++) {
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            const classeTipo = n < 0 ? 'no-negativo' : (n > 0 ? 'no-positivo' : 'no-zero');
+            btn.className = `reta-no-btn ${classeTipo}`;
+            if (n === valorExploradorAtual) {
+                btn.classList.add('selecionado');
+            } else if (valorExploradorAtual !== 0 && n === -valorExploradorAtual) {
+                btn.classList.add('oposto-ativo');
+            }
+            btn.textContent = fmtComSinal(n);
+            btn.setAttribute('aria-label', `Número inteiro ${fmtComSinal(n)}`);
+            btn.addEventListener('click', () => {
+                valorExploradorAtual = n;
+                tocarSom('engrenagem');
+                renderizarExploradorReta();
+            });
+            trilhaExplorador.appendChild(btn);
+        }
+
+        const setaDir = document.createElement('span');
+        setaDir.className = 'reta-seta-ponta dir';
+        setaDir.setAttribute('aria-hidden', 'true');
+        setaDir.textContent = '→';
+        trilhaExplorador.appendChild(setaDir);
+
+        const dist = Math.abs(valorExploradorAtual);
+        if (valorExploradorAtual === 0) {
+            infoExplorador.innerHTML = `
+                <p><strong>Selecionado: 0 (Origem da Reta)</strong> — Ponto central que separa os negativos dos positivos. O zero <strong>não é positivo nem negativo</strong>!</p>
+                <p><strong>No dia a dia:</strong> andar térreo do prédio, 0 °C no termômetro ou cofrinho sem saldo nem dívida. Seu oposto é o próprio <strong>0</strong>.</p>
+            `;
+        } else if (valorExploradorAtual < 0) {
+            infoExplorador.innerHTML = `
+                <p><strong>Selecionado: −${dist} (Inteiro Negativo)</strong> — Está a <strong>${dist} ${dist === 1 ? 'unidade' : 'unidades'} à esquerda do zero</strong>.</p>
+                <p><strong>No dia a dia:</strong> ${dist}º subsolo no elevador, frio de −${dist} °C ou dever R$ ${dist}. Seu <strong>oposto (simétrico)</strong> destacado do outro lado é <strong>+${dist}</strong> (juntos se anulam: −${dist} + ${dist} = 0)!</p>
+            `;
+        } else {
+            infoExplorador.innerHTML = `
+                <p><strong>Selecionado: +${dist} ou ${dist} (Inteiro Positivo)</strong> — Está a <strong>${dist} ${dist === 1 ? 'unidade' : 'unidades'} à direita do zero</strong>.</p>
+                <p><strong>No dia a dia:</strong> ${dist}º andar acima do térreo, +${dist} °C no termômetro ou ter R$ ${dist} no cofrinho. Seu <strong>oposto (simétrico)</strong> destacado do outro lado é <strong>−${dist}</strong> (+${dist} − ${dist} = 0)!</p>
+            `;
+        }
+    }
+
+    renderizarExploradorReta();
+
+    // Página 8: Laboratório interativo de saltos na reta numérica
+    const svgLabReta = document.getElementById('reta-lab-svg');
+    const expLabReta = document.getElementById('reta-lab-explicacao');
+    const visorLabA = document.getElementById('reta-a-valor');
+    const visorLabB = document.getElementById('reta-b-valor');
+    const btnAMenos = document.getElementById('reta-a-menos');
+    const btnAMais = document.getElementById('reta-a-mais');
+    const btnBMenos = document.getElementById('reta-b-menos');
+    const btnBMais = document.getElementById('reta-b-mais');
+    const btnOpMais = document.getElementById('reta-op-mais');
+    const btnOpMenos = document.getElementById('reta-op-menos');
+    const btnAnimarReta = document.getElementById('btn-reta-animar');
+    const botoesAtalhoReta = Array.from(document.querySelectorAll('.btn-atalho-reta'));
+
+    let labA = 3;
+    let labOp = '-';
+    let labB = 5;
+    let timerAnimacaoReta = null;
+
+    function pararAnimacaoReta() {
+        if (timerAnimacaoReta) {
+            clearInterval(timerAnimacaoReta);
+            timerAnimacaoReta = null;
+        }
+    }
+
+    function desenharRetaSVG(svgEl, config) {
+        if (!svgEl) return;
+        const {
+            min = -12,
+            max = 12,
+            partida = 0,
+            deslocamento = 0,
+            passosVisiveis = Math.abs(deslocamento),
+            destaquesExtras = null,
+            altura = 190
+        } = config;
+
+        const cores = obterPaletaReta();
+        const largura = 820;
+        const xIni = 46;
+        const xFim = largura - 46;
+        const yEixo = altura === 190 ? 122 : 96;
+        const totalPassosEixo = max - min;
+        const xDe = (val) => xIni + ((val - min) / totalPassosEixo) * (xFim - xIni);
+
+        let partes = [];
+
+        // Definições de setas
+        partes.push(`
+            <defs>
+                <marker id="seta-dir-${svgEl.id}" markerWidth="8" markerHeight="8" refX="6.5" refY="4" orient="auto">
+                    <path d="M0,0.5 L7.5,4 L0,7.5 Z" fill="${cores.positivo}" />
+                </marker>
+                <marker id="seta-esq-${svgEl.id}" markerWidth="8" markerHeight="8" refX="6.5" refY="4" orient="auto">
+                    <path d="M0,0.5 L7.5,4 L0,7.5 Z" fill="${cores.negativo}" />
+                </marker>
+            </defs>
+        `);
+
+        // Faixas sutis de fundo para negativos e positivos
+        const xZero = xDe(0);
+        partes.push(`<rect x="${xIni - 16}" y="${yEixo - 16}" width="${xZero - (xIni - 16)}" height="32" rx="6" fill="${cores.negativoBg}" opacity="0.55" />`);
+        partes.push(`<rect x="${xZero}" y="${yEixo - 16}" width="${(xFim + 16) - xZero}" height="32" rx="6" fill="${cores.positivoBg}" opacity="0.55" />`);
+
+        // Linha principal do eixo com pontas de seta
+        partes.push(`<line x1="${xIni - 22}" y1="${yEixo}" x2="${xFim + 22}" y2="${yEixo}" stroke="${cores.eixo}" stroke-width="3.5" stroke-linecap="round" />`);
+        partes.push(`<polygon points="${xIni - 28},${yEixo} ${xIni - 17},${yEixo - 6} ${xIni - 17},${yEixo + 6}" fill="${cores.eixo}" />`);
+        partes.push(`<polygon points="${xFim + 28},${yEixo} ${xFim + 17},${yEixo - 6} ${xFim + 17},${yEixo + 6}" fill="${cores.eixo}" />`);
+
+        // Marcas e rótulos dos inteiros
+        for (let v = min; v <= max; v++) {
+            const x = xDe(v);
+            const ehZero = v === 0;
+            const tamTick = ehZero ? 13 : 7;
+            const corTexto = ehZero ? cores.zero : (v < 0 ? cores.negativo : cores.positivo);
+            const fonteTam = totalPassosEixo > 16 ? 11.5 : 13.5;
+
+            partes.push(`<line x1="${x}" y1="${yEixo - tamTick}" x2="${x}" y2="${yEixo + tamTick}" stroke="${cores.eixo}" stroke-width="${ehZero ? 3 : 2}" />`);
+            partes.push(`<text x="${x}" y="${yEixo + 27}" text-anchor="middle" font-family="'Courier Prime', monospace" font-size="${fonteTam}" font-weight="bold" fill="${corTexto}">${fmtComSinal(v)}</text>`);
+        }
+
+        // Modo estático de comparação/destaque para exercícios (sem salto)
+        if (Array.isArray(destaquesExtras) && destaquesExtras.length > 0) {
+            destaquesExtras.forEach(item => {
+                const x = xDe(item.valor);
+                const cor = item.valor < 0 ? cores.negativo : (item.valor > 0 ? cores.positivo : cores.zero);
+                partes.push(`<circle cx="${x}" cy="${yEixo}" r="9" fill="${cor}" stroke="#FFFDF7" stroke-width="2.5" />`);
+                if (item.rotulo) {
+                    const larguraTag = Math.max(44, item.rotulo.length * 8.5 + 14);
+                    partes.push(`<rect x="${x - larguraTag / 2}" y="${yEixo - 48}" width="${larguraTag}" height="24" rx="7" fill="${cor}" />`);
+                    partes.push(`<text x="${x}" y="${yEixo - 32}" text-anchor="middle" font-family="'Courier Prime', monospace" font-size="12.5" font-weight="bold" fill="#FFFFFF">${item.rotulo}</text>`);
+                }
+            });
+            svgEl.innerHTML = partes.join('');
+            return;
+        }
+
+        // Saltos animados passo a passo
+        const dir = Math.sign(deslocamento);
+        const corSalto = dir >= 0 ? cores.positivo : cores.negativo;
+        const markerId = dir >= 0 ? `seta-dir-${svgEl.id}` : `seta-esq-${svgEl.id}`;
+        const posAtual = partida + dir * passosVisiveis;
+        const xPartida = xDe(partida);
+        const xAtual = xDe(posAtual);
+
+        // Pequenos pulos unitários
+        for (let p = 1; p <= passosVisiveis; p++) {
+            const x1 = xDe(partida + dir * (p - 1));
+            const x2 = xDe(partida + dir * p);
+            const xm = (x1 + x2) / 2;
+            const yTopoPulo = yEixo - 24;
+            partes.push(`<path d="M ${x1} ${yEixo - 6} Q ${xm} ${yTopoPulo} ${x2} ${yEixo - 6}" fill="none" stroke="${corSalto}" stroke-width="2.2" stroke-dasharray="3,2" opacity="0.85" />`);
+        }
+
+        // Arco principal com seta e etiqueta do movimento
+        if (deslocamento === 0) {
+            partes.push(`<rect x="${xPartida - 54}" y="${yEixo - 62}" width="108" height="24" rx="12" fill="${cores.zero}" />`);
+            partes.push(`<text x="${xPartida}" y="${yEixo - 46}" text-anchor="middle" font-family="'Courier Prime', monospace" font-size="12" font-weight="bold" fill="#F5F5DC">0 passos</text>`);
+        } else if (passosVisiveis > 0) {
+            const xMeio = (xPartida + xAtual) / 2;
+            const alturaArco = Math.min(82, 46 + passosVisiveis * 3);
+            const yControle = yEixo - alturaArco;
+            partes.push(`<path d="M ${xPartida} ${yEixo - 9} Q ${xMeio} ${yControle} ${xAtual} ${yEixo - 11}" fill="none" stroke="${corSalto}" stroke-width="3.4" marker-end="url(#${markerId})" />`);
+
+            const textoArco = dir > 0
+                ? `+${passosVisiveis} ${passosVisiveis === 1 ? 'passo' : 'passos'} →`
+                : `← −${passosVisiveis} ${passosVisiveis === 1 ? 'passo' : 'passos'}`;
+            const largBadge = textoArco.length * 8 + 18;
+            const xBadge = Math.max(largBadge / 2 + 6, Math.min(largura - largBadge / 2 - 6, xMeio));
+            const yBadge = Math.max(22, yEixo - alturaArco * 0.62 - 14);
+            partes.push(`<rect x="${xBadge - largBadge / 2}" y="${yBadge - 15}" width="${largBadge}" height="23" rx="11" fill="${corSalto}" />`);
+            partes.push(`<text x="${xBadge}" y="${yBadge + 1}" text-anchor="middle" font-family="'Courier Prime', monospace" font-size="12" font-weight="bold" fill="#FFFFFF">${textoArco}</text>`);
+        }
+
+        // Marcador de partida (abaixo do eixo para nunca cruzar os arcos)
+        partes.push(`<circle cx="${xPartida}" cy="${yEixo}" r="7.5" fill="${cores.partidaBg}" stroke="${cores.eixo}" stroke-width="3" />`);
+        const rotPartida = `Partida: ${fmtComSinal(partida)}`;
+        const largPartida = rotPartida.length * 7.6 + 14;
+        const xTagPartida = Math.max(largPartida / 2 + 4, Math.min(largura - largPartida / 2 - 4, xPartida));
+        if (altura === 190) {
+            partes.push(`<rect x="${xTagPartida - largPartida / 2}" y="${yEixo + 38}" width="${largPartida}" height="21" rx="7" fill="${cores.partidaBg}" stroke="${cores.eixo}" stroke-width="1.5" />`);
+            partes.push(`<text x="${xTagPartida}" y="${yEixo + 53}" text-anchor="middle" font-family="'Courier Prime', monospace" font-size="11.5" font-weight="bold" fill="${cores.eixo}">${rotPartida}</text>`);
+        }
+
+        // Marcador atual / chegada
+        const corChegada = posAtual < 0 ? cores.negativo : (posAtual > 0 ? cores.positivo : cores.zero);
+        partes.push(`<circle cx="${xAtual}" cy="${yEixo}" r="10" fill="${corChegada}" stroke="#FFFDF7" stroke-width="3" />`);
+
+        svgEl.innerHTML = partes.join('');
+    }
+
+    function atualizarExplicacaoLab(passosVisiveis) {
+        if (!expLabReta) return;
+        const deslocamento = labOp === '+' ? labB : -labB;
+        const totalPassos = Math.abs(deslocamento);
+        const resultado = labA + deslocamento;
+        const emAnimacao = passosVisiveis < totalPassos;
+
+        let textoEquacao = '';
+        if (labB < 0) {
+            const sinalSimplificado = deslocamento >= 0 ? '+' : '−';
+            textoEquacao = `${fmtPrimeiroTermo(labA)} ${labOp === '+' ? '+' : '−'} (${fmtComSinal(labB)})  =  ${fmtPrimeiroTermo(labA)} ${sinalSimplificado} ${Math.abs(labB)}  =  ${fmtComSinal(resultado)}`;
+        } else {
+            textoEquacao = `${fmtPrimeiroTermo(labA)} ${labOp === '+' ? '+' : '−'} ${labB}  =  ${fmtComSinal(resultado)}`;
+        }
+
+        let fraseReta = '';
+        if (deslocamento === 0) {
+            fraseReta = `Partimos de <strong>${fmtComSinal(labA)}</strong> e damos <strong>0 passos</strong>, permanecendo em <strong>${fmtComSinal(resultado)}</strong>.`;
+        } else {
+            const direcao = deslocamento > 0 ? 'para a DIREITA (→)' : 'para a ESQUERDA (←)';
+            const motivoParenteses = labB < 0
+                ? (labOp === '-'
+                    ? ` (subtrair <strong>${fmtComSinal(labB)}</strong> vira <strong>+${Math.abs(labB)}</strong>, o oposto!)`
+                    : ` (somar <strong>${fmtComSinal(labB)}</strong> equivale a tirar <strong>${Math.abs(labB)}</strong>)`)
+                : '';
+            const statusPasso = emAnimacao
+                ? `Saltando passo ${passosVisiveis} de ${totalPassos} (posição atual: <strong>${fmtComSinal(labA + Math.sign(deslocamento) * passosVisiveis)}</strong>)...`
+                : `chegando ao resultado <strong>${fmtComSinal(resultado)}</strong>!`;
+            fraseReta = `Começamos em <strong>${fmtComSinal(labA)}</strong> e caminhamos <strong>${totalPassos} ${totalPassos === 1 ? 'casa' : 'casas'} ${direcao}</strong>${motivoParenteses}, ${statusPasso}`;
+        }
+
+        let inicioCofre = labA > 0
+            ? `Você tinha <strong>${labA}</strong>`
+            : (labA < 0 ? `Você devia <strong>${Math.abs(labA)}</strong>` : 'Você começou com saldo <strong>0</strong>');
+
+        let acaoCofre = '';
+        if (labB === 0) {
+            acaoCofre = 'e não ganhou nem gastou nada';
+        } else if (labOp === '+' && labB > 0) {
+            acaoCofre = `e ganhou mais <strong>${labB}</strong>`;
+        } else if (labOp === '+' && labB < 0) {
+            acaoCofre = `e assumiu uma dívida de <strong>${Math.abs(labB)}</strong>`;
+        } else if (labOp === '-' && labB > 0) {
+            acaoCofre = `e gastou/retirou <strong>${labB}</strong>`;
+        } else {
+            acaoCofre = `e teve uma dívida de <strong>${Math.abs(labB)}</strong> cancelada (ganhou <strong>+${Math.abs(labB)}</strong>!)`;
+        }
+
+        let fimCofre = resultado > 0
+            ? `ficando com <strong>+${resultado}</strong> (positivo).`
+            : (resultado < 0 ? `ficando com dívida de <strong>−${Math.abs(resultado)}</strong> (negativo).` : 'terminando exatamente no <strong>0</strong>!');
+
+        expLabReta.innerHTML = `
+            <div class="reta-exp-equacao">${textoEquacao}</div>
+            <div class="reta-exp-linhas">
+                <p><strong>Na Reta:</strong> ${fraseReta}</p>
+                <p><strong>No Cofrinho:</strong> ${inicioCofre} ${acaoCofre}, ${fimCofre}</p>
+            </div>
+        `;
+    }
+
+    function sincronizarBotoesAtalho() {
+        botoesAtalhoReta.forEach(btn => {
+            const corresponde = Number(btn.dataset.a) === labA &&
+                                btn.dataset.op === labOp &&
+                                Number(btn.dataset.b) === labB;
+            btn.classList.toggle('ativo', corresponde);
+        });
+    }
+
+    function atualizarLaboratorioReta(animar = false) {
+        if (!svgLabReta) return;
+        pararAnimacaoReta();
+
+        if (visorLabA) visorLabA.textContent = fmtComSinal(labA);
+        if (visorLabB) visorLabB.textContent = fmtComSinal(labB);
+        if (btnAMenos) btnAMenos.disabled = labA <= -6;
+        if (btnAMais) btnAMais.disabled = labA >= 6;
+        if (btnBMenos) btnBMenos.disabled = labB <= -6;
+        if (btnBMais) btnBMais.disabled = labB >= 6;
+        if (btnOpMais) btnOpMais.classList.toggle('ativo', labOp === '+');
+        if (btnOpMenos) btnOpMenos.classList.toggle('ativo', labOp === '-');
+        sincronizarBotoesAtalho();
+
+        const deslocamento = labOp === '+' ? labB : -labB;
+        const totalPassos = Math.abs(deslocamento);
+
+        if (!animar || totalPassos === 0) {
+            desenharRetaSVG(svgLabReta, {
+                min: -12,
+                max: 12,
+                partida: labA,
+                deslocamento,
+                passosVisiveis: totalPassos
+            });
+            atualizarExplicacaoLab(totalPassos);
+            return;
+        }
+
+        let passo = 0;
+        desenharRetaSVG(svgLabReta, {
+            min: -12,
+            max: 12,
+            partida: labA,
+            deslocamento,
+            passosVisiveis: 0
+        });
+        atualizarExplicacaoLab(0);
+
+        timerAnimacaoReta = setInterval(() => {
+            passo++;
+            desenharRetaSVG(svgLabReta, {
+                min: -12,
+                max: 12,
+                partida: labA,
+                deslocamento,
+                passosVisiveis: passo
+            });
+            atualizarExplicacaoLab(passo);
+
+            if (passo >= totalPassos) {
+                pararAnimacaoReta();
+                tocarSom('acerto');
+            } else {
+                tocarSom('engrenagem');
+            }
+        }, 340);
+    }
+
+    if (btnAMenos) {
+        btnAMenos.addEventListener('click', () => {
+            if (labA > -6) {
+                labA--;
+                tocarSom('engrenagem');
+                atualizarLaboratorioReta(false);
+            }
+        });
+    }
+    if (btnAMais) {
+        btnAMais.addEventListener('click', () => {
+            if (labA < 6) {
+                labA++;
+                tocarSom('engrenagem');
+                atualizarLaboratorioReta(false);
+            }
+        });
+    }
+    if (btnBMenos) {
+        btnBMenos.addEventListener('click', () => {
+            if (labB > -6) {
+                labB--;
+                tocarSom('engrenagem');
+                atualizarLaboratorioReta(false);
+            }
+        });
+    }
+    if (btnBMais) {
+        btnBMais.addEventListener('click', () => {
+            if (labB < 6) {
+                labB++;
+                tocarSom('engrenagem');
+                atualizarLaboratorioReta(false);
+            }
+        });
+    }
+    if (btnOpMais) {
+        btnOpMais.addEventListener('click', () => {
+            labOp = '+';
+            tocarSom('engrenagem');
+            atualizarLaboratorioReta(false);
+        });
+    }
+    if (btnOpMenos) {
+        btnOpMenos.addEventListener('click', () => {
+            labOp = '-';
+            tocarSom('engrenagem');
+            atualizarLaboratorioReta(false);
+        });
+    }
+    if (btnAnimarReta) {
+        btnAnimarReta.addEventListener('click', () => {
+            atualizarLaboratorioReta(true);
+        });
+    }
+
+    botoesAtalhoReta.forEach(btn => {
+        btn.addEventListener('click', () => {
+            labA = Number(btn.dataset.a) || 0;
+            labOp = btn.dataset.op === '+' ? '+' : '-';
+            labB = Number(btn.dataset.b) || 0;
+            atualizarLaboratorioReta(true);
+        });
+    });
+
+    atualizarLaboratorioReta(false);
+
     function criarControladorPascalina(containerMaquina, opcoes = {}) {
         if (!containerMaquina) return null;
 
@@ -534,17 +980,6 @@ document.addEventListener('DOMContentLoaded', () => {
         },
         {
             id: 4,
-            categoria: 'Adição na Pascalina',
-            modo: 'pascalina',
-            valorInicial: 850,
-            respostaCorreta: 1220,
-            dicaPascalina: 'Partindo de 850, aumente 3 Centenas (+300) e 7 Dezenas (+70) na máquina!',
-            enunciado: 'A Pascalina está em <strong>850</strong>. Gire as rodas da máquina para somar <strong>370</strong> (<strong>850 + 370</strong>).',
-            explicacaoAcerto: 'Isso mesmo! 850 + 370 = 1.220!',
-            dicaErro: 'Dezenas: 5 + 7 = 12 (fica 2 e vai 1 centena). Centenas: 8 + 3 + 1 = 12 (fica 2 e vai 1 unidade de milhar). Forme 1.220 na máquina.'
-        },
-        {
-            id: 5,
             categoria: 'Subtração na Pascalina',
             modo: 'pascalina',
             valorInicial: 589,
@@ -555,7 +990,7 @@ document.addEventListener('DOMContentLoaded', () => {
             dicaErro: 'Subtraia em cada ordem girando as setas de baixo: Centenas: 5 - 2 = 3; Dezenas: 8 - 4 = 4; Unidades: 9 - 6 = 3. Forme 343.'
         },
         {
-            id: 6,
+            id: 5,
             categoria: 'Subtração com Empréstimo na Pascalina',
             modo: 'pascalina',
             valorInicial: 94,
@@ -566,18 +1001,7 @@ document.addEventListener('DOMContentLoaded', () => {
             dicaErro: 'Ao tirar 7 unidades de 4, a máquina empresta 1 dezena (14 - 7 = 7 unidades) e restam 8 - 3 = 5 dezenas. Deixe a Pascalina em 57.'
         },
         {
-            id: 7,
-            categoria: 'Subtração na Pascalina',
-            modo: 'pascalina',
-            valorInicial: 305,
-            respostaCorreta: 177,
-            dicaPascalina: 'A máquina está em 305. Diminua 1 Centena, 2 Dezenas e 8 Unidades!',
-            enunciado: 'Com a Pascalina em <strong>305</strong>, subtraia <strong>128</strong> (<strong>305 - 128</strong>) girando as rodas da máquina.',
-            explicacaoAcerto: 'Exato! 305 - 128 = 177!',
-            dicaErro: 'Para tirar 8 de 5 unidades, o empréstimo atravessa a dezena 0 vindo da centena (3 vira 2, dezena fica 9 e unidade 15 - 8 = 7). Depois 9 - 2 = 7 dezenas e 2 - 1 = 1 centena = 177.'
-        },
-        {
-            id: 8,
+            id: 6,
             categoria: 'Subtração na Pascalina',
             modo: 'pascalina',
             valorInicial: 1000,
@@ -588,7 +1012,7 @@ document.addEventListener('DOMContentLoaded', () => {
             dicaErro: 'Tirando 2 centenas, 4 dezenas e 5 unidades de 1.000 na máquina, obtemos 755.'
         },
         {
-            id: 9,
+            id: 7,
             categoria: 'Conceitos da Adição',
             modo: 'multipla',
             enunciado: 'Na operação de adição <strong>15 + 24 = 39</strong>, como são chamados os números <strong>15 e 24</strong> e como é chamado o resultado <strong>39</strong>?',
@@ -603,7 +1027,7 @@ document.addEventListener('DOMContentLoaded', () => {
             dicaErro: 'Lembre-se da teoria: os valores que somamos recebem o nome de parcelas, enquanto o resultado da adição é chamado de soma ou total.'
         },
         {
-            id: 10,
+            id: 8,
             categoria: 'Conceitos da Subtração',
             modo: 'multipla',
             enunciado: 'Na subtração <strong>50 - 18 = 32</strong>, qual é o nome dado ao resultado <strong>32</strong>?',
@@ -618,7 +1042,7 @@ document.addEventListener('DOMContentLoaded', () => {
             dicaErro: 'Na subtração, a quantidade inicial (50) é o minuendo, o que tiramos (18) é o subtraendo, e o que sobra (32) é o resto ou diferença.'
         },
         {
-            id: 11,
+            id: 9,
             categoria: 'Adição no Teclado',
             modo: 'teclado',
             respostaCorreta: 92,
@@ -627,25 +1051,7 @@ document.addEventListener('DOMContentLoaded', () => {
             dicaErro: 'Some as unidades: 7 + 5 = 12 (fica 2 e vai 1 dezena). Some as dezenas: 4 + 4 + 1 = 9 dezenas. Total: 92.'
         },
         {
-            id: 12,
-            categoria: 'Subtração no Teclado',
-            modo: 'teclado',
-            respostaCorreta: 38,
-            enunciado: 'Uma cesta tinha <strong>73 frutas</strong>. Durante o piquenique foram consumidas <strong>35 frutas</strong>. Quantas frutas restaram na cesta (<strong>73 - 35</strong>)?',
-            explicacaoAcerto: 'Correto! 73 - 35 = 38 frutas restantes!',
-            dicaErro: 'Nas unidades, 3 pede 1 dezena emprestada ao 7: 13 - 5 = 8 unidades. Nas dezenas restaram 6 - 3 = 3 dezenas. Resultado: 38.'
-        },
-        {
-            id: 13,
-            categoria: 'Adição no Teclado',
-            modo: 'teclado',
-            respostaCorreta: 614,
-            enunciado: 'Calcule o resultado da adição <strong>358 + 256</strong>:',
-            explicacaoAcerto: 'Perfeito! 358 + 256 = 614!',
-            dicaErro: 'Unidades: 8 + 6 = 14 (fica 4, vai 1). Dezenas: 5 + 5 + 1 = 11 (fica 1, vai 1). Centenas: 3 + 2 + 1 = 6. Resultado: 614.'
-        },
-        {
-            id: 14,
+            id: 10,
             categoria: 'Subtração no Teclado',
             modo: 'teclado',
             respostaCorreta: 264,
@@ -654,16 +1060,7 @@ document.addEventListener('DOMContentLoaded', () => {
             dicaErro: 'As 5 centenas emprestam 1 centena, deixando 4 centenas, 9 dezenas e 10 unidades: 10 - 6 = 4 unidades; 9 - 3 = 6 dezenas; 4 - 2 = 2 centenas. Total: 264.'
         },
         {
-            id: 15,
-            categoria: 'Quanto Falta (Subtração)',
-            modo: 'teclado',
-            respostaCorreta: 45,
-            enunciado: 'Você precisa juntar <strong>120 pontos</strong> em um jogo e já tem <strong>75 pontos</strong>. Quantos pontos faltam para alcançar a meta (<strong>120 - 75</strong>)?',
-            explicacaoAcerto: 'Isso aí! Para descobrir quanto falta, fazemos a diferença: 120 - 75 = 45 pontos!',
-            dicaErro: 'Para saber quanto falta de 75 até 120, subtraímos 120 - 75: 10 - 5 = 5 nas unidades e 11 - 7 = 4 nas dezenas. Faltam 45 pontos.'
-        },
-        {
-            id: 16,
+            id: 11,
             categoria: 'Operações Inversas',
             modo: 'multipla',
             enunciado: 'Se sabemos que <strong>140 + 85 = 225</strong>, qual é o resultado de <strong>225 - 85</strong> sem precisar refazer toda a conta?',
@@ -678,16 +1075,7 @@ document.addEventListener('DOMContentLoaded', () => {
             dicaErro: 'A adição e a subtração são operações inversas: se juntamos 140 com 85 e deu 225, ao retirar 85 de 225 voltamos exatamente para 140.'
         },
         {
-            id: 17,
-            categoria: 'Adição com 3 Parcelas',
-            modo: 'teclado',
-            respostaCorreta: 100,
-            enunciado: 'Três cestas de piquenique têm <strong>32</strong>, <strong>28</strong> e <strong>40</strong> frutas. Qual é a soma das três cestas (<strong>32 + 28 + 40</strong>)?',
-            explicacaoAcerto: 'Muito bem! 32 + 28 = 60, e 60 + 40 = 100 frutas!',
-            dicaErro: 'Some primeiro as duas primeiras parcelas: 32 + 28 = 60. Depois some o resultado com a terceira parcela: 60 + 40 = 100.'
-        },
-        {
-            id: 18,
+            id: 12,
             categoria: 'Problema de Adição e Subtração',
             modo: 'teclado',
             respostaCorreta: 65,
@@ -696,26 +1084,122 @@ document.addEventListener('DOMContentLoaded', () => {
             dicaErro: 'Faça em duas etapas: primeiro retire as 25 que caíram (80 - 25 = 55) e depois acrescente as 10 novas (55 + 10 = 65).'
         },
         {
+            id: 13,
+            categoria: 'Comparação na Reta Numérica',
+            modo: 'multipla',
+            retaVisual: {
+                min: -6,
+                max: 6,
+                legenda: 'Compare a posição de −5 e −2 na reta numérica:',
+                destaquesExtras: [
+                    { valor: -5, rotulo: '−5' },
+                    { valor: -2, rotulo: '−2' }
+                ]
+            },
+            enunciado: 'Observando os números inteiros <strong>−5</strong> e <strong>−2</strong> destacados na reta numérica acima, qual afirmação é <strong>verdadeira</strong>?',
+            opcoes: [
+                '−5 é maior que −2, porque 5 é maior que 2',
+                '−2 é maior que −5, pois está mais à direita na reta numérica',
+                'Os dois são maiores que zero',
+                '−5 e −2 têm o mesmo valor na reta'
+            ],
+            respostaCorreta: '−2 é maior que −5, pois está mais à direita na reta numérica',
+            explicacaoAcerto: 'Exato! Na reta numérica, quanto mais à direita, maior é o número: −2 > −5 (assim como −2 °C é menos frio que −5 °C!).',
+            dicaErro: 'Lembre-se: nos números negativos, quem está mais perto do zero (mais à direita) é o maior! Compare na reta: −2 fica à direita de −5.'
+        },
+        {
+            id: 14,
+            categoria: 'Números Opostos na Reta',
+            modo: 'teclado',
+            retaVisual: {
+                min: -6,
+                max: 6,
+                legenda: 'Use a reta como espelho a partir do zero (origem):',
+                destaquesExtras: [
+                    { valor: 0, rotulo: 'Origem' },
+                    { valor: 4, rotulo: '+4' }
+                ]
+            },
+            respostaCorreta: -4,
+            enunciado: 'Observe o <strong>+4</strong> na reta acima (4 passos à direita do zero). Qual é o número inteiro <strong>oposto (simétrico)</strong> de <strong>+4</strong>, situado à mesma distância no lado negativo?',
+            explicacaoAcerto: 'Muito bem! O oposto de +4 é −4: ambos estão a 4 passos do zero em lados contrários (+4 − 4 = 0)!',
+            dicaErro: 'Conte 4 unidades para a esquerda a partir do zero na reta acima. Use o sinal de menos (-) para digitar −4!'
+        },
+        {
+            id: 15,
+            categoria: 'Subtração Abaixo de Zero',
+            modo: 'teclado',
+            retaVisual: {
+                min: -6,
+                max: 6,
+                legenda: 'Parta do +3 na reta acima e caminhe 7 casas para a esquerda (←):',
+                destaquesExtras: [
+                    { valor: 3, rotulo: 'Início: +3' }
+                ]
+            },
+            respostaCorreta: -4,
+            enunciado: 'A temperatura em uma cidade serrana era de <strong>+3 °C</strong> à tarde. À noite, ela caiu <strong>7 °C</strong> (<strong>3 − 7</strong>). Qual temperatura o termômetro passou a marcar?',
+            explicacaoAcerto: 'Perfeito! Partindo do +3 e andando 7 casas para a esquerda, passamos pelo 0 e chegamos a −4 °C!',
+            dicaErro: 'Conte 7 passos para a esquerda na reta saindo do +3: +2, +1, 0, −1, −2, −3, −4!'
+        },
+        {
+            id: 16,
+            categoria: 'Soma Partindo de Negativo',
+            modo: 'teclado',
+            retaVisual: {
+                min: -6,
+                max: 6,
+                legenda: 'Parta do −3 na reta acima e caminhe 5 casas para a direita (→):',
+                destaquesExtras: [
+                    { valor: -3, rotulo: 'Início: −3' }
+                ]
+            },
+            respostaCorreta: 2,
+            enunciado: 'Um elevador estava no <strong>3º subsolo (−3)</strong> e subiu <strong>5 andares</strong> (<strong>−3 + 5</strong>). Em qual andar ele parou?',
+            explicacaoAcerto: 'Isso mesmo! Saindo de −3 e andando 5 casas para a direita (ou pagando uma dívida de 3 com 5), chegamos ao +2!',
+            dicaErro: 'Conte 5 passos para a direita na reta saindo do −3: −2, −1, 0, +1, +2!'
+        },
+        {
+            id: 17,
+            categoria: 'Juntando Números Negativos',
+            modo: 'teclado',
+            respostaCorreta: -9,
+            enunciado: 'No cofrinho, Lucas tinha uma dívida de <strong>R$ 4 (−4)</strong> e fez outra compra ficando devendo mais <strong>R$ 5 (−5)</strong>. Qual é o resultado de <strong>−4 − 5</strong>?',
+            explicacaoAcerto: 'Correto! Duas dívidas se somam na direção negativa: −4 − 5 = −9!',
+            dicaErro: 'Cuidado: em −4 − 5 você começa no −4 na reta e anda mais 5 casas para a esquerda! Juntando dívida de 4 com dívida de 5, você deve 9 (−9).'
+        },
+        {
+            id: 18,
+            categoria: 'Adição com Número Negativo',
+            modo: 'multipla',
+            enunciado: 'Como podemos simplificar e resolver a operação <strong>6 + (−8)</strong> usando a reta numérica ou a regra do cofrinho?',
+            opcoes: [
+                '6 + 8 = +14, pois sinais diferentes viram mais',
+                '6 − 8 = −2, pois adicionar uma dívida de 8 faz andar 8 casas para a esquerda',
+                '6 − 8 = +2, pois o resultado é sempre positivo',
+                '−6 − 8 = −14, pois os dois números ficam negativos'
+            ],
+            respostaCorreta: '6 − 8 = −2, pois adicionar uma dívida de 8 faz andar 8 casas para a esquerda',
+            explicacaoAcerto: 'Excelente! + (−8) equivale a − 8: quem tem 6 e assume uma dívida de 8 paga os 6 e fica devendo 2 (−2)!',
+            dicaErro: 'Quando aparece + (−8), estamos adicionando uma dívida de 8, ou seja, 6 − 8. Tenho 6 e devo 8 → saldo −2!'
+        },
+        {
             id: 19,
-            categoria: 'Desafio na Pascalina (Adição)',
-            modo: 'pascalina',
-            valorInicial: 1420,
-            respostaCorreta: 2105,
-            dicaPascalina: 'A Pascalina começa em 1.420. Aumente 6 Centenas, 8 Dezenas e 5 Unidades nas rodas!',
-            enunciado: 'Com a Pascalina em <strong>1.420</strong>, gire as rodas da máquina para <strong>somar 685</strong> (<strong>1.420 + 685</strong>).',
-            explicacaoAcerto: 'Brilhante! 1.420 + 685 = 2.105 formado na Pascalina!',
-            dicaErro: 'Partindo de 1.420: Unidades: 0 + 5 = 5. Dezenas: 2 + 8 = 10 (fica 0 e vai 1 centena). Centenas: 4 + 6 + 1 = 11 (fica 1 e vai 1 milhar). Milhares: 1 + 1 = 2. Forme 2.105.'
+            categoria: 'Subtraindo um Negativo − (−)',
+            modo: 'teclado',
+            respostaCorreta: 7,
+            enunciado: 'Em um jogo, Ana tinha <strong>2 pontos</strong> e uma penalidade de <strong>−5 pontos</strong> foi <strong>cancelada/retirada</strong>! Calcule o resultado de <strong>2 − (−5)</strong>:',
+            explicacaoAcerto: 'Brilhante! Cancelar uma dívida de 5 (ou pegar o oposto de −5) equivale a somar +5: 2 − (−5) = 2 + 5 = 7!',
+            dicaErro: 'Lembre-se: retirar uma dívida aumenta seu saldo! Dois sinais de menos colados no parêntese viram mais: 2 − (−5) = 2 + 5.'
         },
         {
             id: 20,
-            categoria: 'Desafio Final na Pascalina (Subtração)',
-            modo: 'pascalina',
-            valorInicial: 2350,
-            respostaCorreta: 1170,
-            dicaPascalina: 'Partindo de 2.350, diminua 1 Unidade de Milhar (-1.000), 1 Centena (-100) e 8 Dezenas (-80)!',
-            enunciado: 'Desafio Final! Com a Pascalina marcando <strong>2.350</strong>, subtraia <strong>1.180</strong> (<strong>2.350 - 1.180</strong>) girando as rodas da máquina.',
-            explicacaoAcerto: 'Parabéns! Você concluiu todas as 20 questões de Adição e Subtração do Módulo 2! 2.350 - 1.180 = 1.170!',
-            dicaErro: 'Em 2.350 - 1.180: Unidades: 0 - 0 = 0. Dezenas: 5 empresta 1 centena (15 - 8 = 7). Centenas: restaram 2 - 1 = 1. Milhares: 2 - 1 = 1. Forme 1.170 na máquina.'
+            categoria: 'Desafio Final na Reta Numérica',
+            modo: 'teclado',
+            respostaCorreta: 3,
+            enunciado: 'Desafio Final! Um submarino começou em <strong>−8</strong> metros, subiu <strong>5</strong> metros e depois teve um recuo de <strong>−6</strong> cancelado. Calcule <strong>−8 + 5 − (−6)</strong>:',
+            explicacaoAcerto: 'Parabéns! −8 + 5 = −3, e −3 − (−6) = −3 + 6 = +3! Você dominou a adição, a subtração, a reta numérica e os números inteiros!',
+            dicaErro: 'Resolva por partes: primeiro −8 + 5 = −3 (devo 8 e pago 5 → devo 3). Depois − (−6) vira + 6: −3 + 6 = 3!'
         }
     ];
 
@@ -912,7 +1396,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 elResumoFinal.style.display = 'flex';
                 elResumoFinal.innerHTML = `
                     <h3>Parabéns! Você concluiu todas as 20 questões do Módulo 2!</h3>
-                    <p>Você dominou a Adição, a Subtração, os conceitos de parcelas, soma, resto e os cálculos com vai-um e empréstimo!</p>
+                    <p>Você dominou a Adição, a Subtração, a Reta Numérica e as operações com números inteiros positivos e negativos!</p>
                     <button type="button" id="btn-reiniciar-exercicios" class="btn-secundario-modulo">Refazer Lista de 20 Questões</button>
                 `;
                 const btnReiniciar = document.getElementById('btn-reiniciar-exercicios');
@@ -950,7 +1434,25 @@ document.addEventListener('DOMContentLoaded', () => {
         }
 
         if (elQuadroVisual) {
-            if (q.quadroTokens && q.quadroTokens.length > 0) {
+            if (q.retaVisual) {
+                elQuadroVisual.style.display = 'flex';
+                elQuadroVisual.innerHTML = `
+                    <span class="quadro-visual-legenda">${q.retaVisual.legenda || 'Observe a reta numérica:'}</span>
+                    <div class="exercicio-reta-wrap">
+                        <svg id="exercicio-reta-svg-${q.id}" class="exercicio-reta-svg" viewBox="0 0 820 145" role="img" aria-label="Reta numérica da questão"></svg>
+                    </div>
+                `;
+                const svgEx = document.getElementById(`exercicio-reta-svg-${q.id}`);
+                desenharRetaSVG(svgEx, {
+                    min: q.retaVisual.min ?? -6,
+                    max: q.retaVisual.max ?? 6,
+                    partida: q.retaVisual.partida ?? 0,
+                    deslocamento: q.retaVisual.deslocamento ?? 0,
+                    passosVisiveis: Math.abs(q.retaVisual.deslocamento ?? 0),
+                    destaquesExtras: q.retaVisual.destaquesExtras || null,
+                    altura: 145
+                });
+            } else if (q.quadroTokens && q.quadroTokens.length > 0) {
                 elQuadroVisual.style.display = 'flex';
                 const tokensHTML = q.quadroTokens.map(t => {
                     if (t.ponto) {
@@ -1073,8 +1575,10 @@ document.addEventListener('DOMContentLoaded', () => {
             const q = QUESTOES_MODULO2[indiceQuestaoAtual];
             if (!q || q.modo !== 'teclado') return;
 
-            const textoDigitado = elInputResposta ? elInputResposta.value.trim() : '';
-            if (textoDigitado === '' || textoDigitado === '-') {
+            const textoDigitado = elInputResposta
+                ? elInputResposta.value.replace(/−/g, '-').replace(/\s+/g, '')
+                : '';
+            if (textoDigitado === '' || textoDigitado === '-' || textoDigitado === '+') {
                 mostrarAvisoLateral('Digite sua resposta!', 'Informe um número antes de responder.');
                 return;
             }
@@ -1127,4 +1631,13 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     renderizarQuestaoAtual();
+
+    const observadorModoCor = new MutationObserver(() => {
+        atualizarLaboratorioReta(false);
+        const qAtual = QUESTOES_MODULO2[indiceQuestaoAtual];
+        if (qAtual && qAtual.retaVisual) {
+            renderizarQuestaoAtual();
+        }
+    });
+    observadorModoCor.observe(document.body, { attributes: true, attributeFilter: ['class'] });
 });
