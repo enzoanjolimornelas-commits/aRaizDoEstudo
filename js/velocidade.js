@@ -319,7 +319,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
     function configurarTecladoVirtual() {
         if (!formulario) return;
-        const isMobile = window.matchMedia("(max-width: 768px)").matches || ('ontouchstart' in window);
+        const isMobile = window.matchMedia("(max-width: 768px)").matches;
         if (isMobile && resposta) {
             resposta.setAttribute('inputmode', 'none');
         }
@@ -667,7 +667,7 @@ document.addEventListener("DOMContentLoaded", () => {
                 `As folhas acabaram! Nível atingido: ${nivel}. O resultado correto era: ${resultado}`,
                 dica,
                 stats,
-                'Jogar Novamente (Enter)',
+                'Jogar Novamente.',
                 normalMode,
                 () => {
                     nivel = normalMode ? nivelInicialNormal : 1;
@@ -688,7 +688,7 @@ document.addEventListener("DOMContentLoaded", () => {
                 `Resposta correta: ${resultado}. Folhas restantes: ${vidas}`,
                 dica,
                 stats,
-                'Continuar Jogando (Enter)',
+                'Continuar Jogando',
                 false,
                 () => {
                     gerarNovaQuestao();
