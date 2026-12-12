@@ -2,7 +2,13 @@
 
 <img src="imagem.png" alt="Tela inicial do projeto A Raiz do Estudo apresentando uma árvore com módulos nas raízes">
 
+<img src="imagem3.png" alt="Exercícios de matemática">
+
 > Plataforma web de cursos interativos e lúdicos de matemática voltada inicialmente ao Ensino Fundamental (com expansão planejada para o Ensino Médio e Superior). A estilização é inspirada na natureza, organizando a sequência de módulos como as raízes de uma árvore e unindo teoria, história da matemática, jogos e foco em acessibilidade.
+
+<img src="imagem2.png" alt="Quiz de matemática">
+
+> Pratique sua velocidade! Aprenda matemática se divertindo.
 
 ## 🎯 Público-Alvo
 
