@@ -9,8 +9,11 @@ document.addEventListener('DOMContentLoaded', () => {
         '7. Múltiplos e Divisores',
         '8. Álgebra e Equações',
         '9. Equações do 2º Grau',
-        '10. Geometria Plana'
+        '10. Geometria Plana',
+        '11. Funções I'
     ];
+    const TOTAL_MODULOS_PROF = NOMES_MODULOS.length;
+    const TOTAL_QUESTOES_PROF = TOTAL_MODULOS_PROF * 20;
 
     const elCarregando = document.getElementById('prof-estado-carregando');
     const elLogin = document.getElementById('prof-estado-login');
@@ -108,7 +111,7 @@ document.addEventListener('DOMContentLoaded', () => {
         if (elKpiTotalAlunos) elKpiTotalAlunos.textContent = String(total);
         if (elKpiAlunosAtivos) elKpiAlunosAtivos.textContent = `${ativos} com atividade registrada`;
         if (elKpiMediaArvore) elKpiMediaArvore.textContent = formatarPercentual(mediaPerc);
-        if (elKpiMediaQuestoes) elKpiMediaQuestoes.textContent = `${mediaQ} de 200 questões em média`;
+        if (elKpiMediaQuestoes) elKpiMediaQuestoes.textContent = `${mediaQ} de ${TOTAL_QUESTOES_PROF} questões em média`;
         if (elKpiTotalModulos) elKpiTotalModulos.textContent = String(somaModulosConcluidos);
         if (elKpiArvoreCompleta) elKpiArvoreCompleta.textContent = `${arvoreCompleta} concluíram 100% da árvore`;
 
@@ -134,7 +137,7 @@ document.addEventListener('DOMContentLoaded', () => {
         elModulosStats.innerHTML = '';
         const totalAlunos = alunosCarregados.length;
 
-        for (let m = 1; m <= 10; m++) {
+        for (let m = 1; m <= TOTAL_MODULOS_PROF; m++) {
             const modId = `modulo${m}`;
             let somaQuestoesMod = 0;
             let concluiramMod = 0;
@@ -325,7 +328,7 @@ document.addEventListener('DOMContentLoaded', () => {
             const gradeModulos = document.createElement('div');
             gradeModulos.className = 'prof-aluno-modulos-grade';
 
-            for (let m = 1; m <= 10; m++) {
+            for (let m = 1; m <= TOTAL_MODULOS_PROF; m++) {
                 const mod = resumo.modulos[`modulo${m}`];
                 const chip = document.createElement('span');
                 chip.className = 'prof-mod-chip';
@@ -339,12 +342,12 @@ document.addEventListener('DOMContentLoaded', () => {
             const detalhes = document.createElement('details');
             detalhes.className = 'prof-aluno-detalhes';
             const sumario = document.createElement('summary');
-            sumario.textContent = 'Ver detalhamento dos 10 módulos';
+            sumario.textContent = `Ver detalhamento dos ${TOTAL_MODULOS_PROF} módulos`;
             detalhes.appendChild(sumario);
 
             const listaDetalhes = document.createElement('div');
             listaDetalhes.className = 'prof-detalhes-grid';
-            for (let m = 1; m <= 10; m++) {
+            for (let m = 1; m <= TOTAL_MODULOS_PROF; m++) {
                 const mod = resumo.modulos[`modulo${m}`];
                 const itemDet = document.createElement('div');
                 itemDet.className = 'prof-detalhe-item';
@@ -384,7 +387,7 @@ document.addEventListener('DOMContentLoaded', () => {
             'E-mail',
             'Progresso Árvore (%)',
             'Módulos Concluídos',
-            'Questões Concluídas (de 200)',
+            `Questões Concluídas (de ${TOTAL_QUESTOES_PROF})`,
             'Recorde Normal',
             'Recorde Difícil',
             ...NOMES_MODULOS.map((n) => `${n} (de 20)`),
@@ -395,7 +398,7 @@ document.addEventListener('DOMContentLoaded', () => {
         lista.forEach((aluno) => {
             const r = aluno.resumoArvore;
             const colunasMod = [];
-            for (let m = 1; m <= 10; m++) {
+            for (let m = 1; m <= TOTAL_MODULOS_PROF; m++) {
                 colunasMod.push(r.modulos[`modulo${m}`].concluidas);
             }
             const linha = [

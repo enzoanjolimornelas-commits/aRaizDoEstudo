@@ -259,6 +259,17 @@ document.addEventListener('DOMContentLoaded', () => {
                 seletorNo: '.no-raiz-10'
             },
             {
+                id: 'modulo11',
+                numero: 11,
+                icone: 'f(x)',
+                titulo: 'Módulo 11: Funções I',
+                resumo: 'Entrada e saída, máquina industrial, funções afins, quadráticas e exponenciais',
+                palavras: 'modulo 11 m11 funcoes funcao funcoes i f(x) entrada e saida maquina industrial afim 1 grau reta quadratica 2 grau parabola vertice exponencial crescimento decaimento dominio imagem',
+                teoriaUrl: `${prefixoRaiz}modulos/modulo11.html`,
+                exerciciosUrl: `${prefixoRaiz}modulos/modulo11.html?etapa=exercicios`,
+                seletorNo: '.no-raiz-11'
+            },
+            {
                 id: 'velocidade',
                 numero: null,
                 icone: '⚡',
@@ -395,7 +406,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
                 const sugestoesBox = document.createElement('div');
                 sugestoesBox.className = 'pesquisa-sugestoes';
-                ['Frações', 'Bhaskara', 'MMC', 'Geometria', 'Seja Rápido'].forEach((sug) => {
+                ['Frações', 'Bhaskara', 'Funções', 'Geometria', 'Seja Rápido'].forEach((sug) => {
                     const chip = document.createElement('button');
                     chip.type = 'button';
                     chip.className = 'pesquisa-sugestao-chip';
@@ -544,7 +555,7 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
-    const TOTAL_MODULOS_ARVORE = 10;
+    const TOTAL_MODULOS_ARVORE = 11;
     const TOTAL_QUESTOES_MODULO = 20;
 
     function obterResumoProgressoArvore() {
@@ -623,7 +634,7 @@ document.addEventListener('DOMContentLoaded', () => {
                     <div class="progresso-arvore-barra" id="arvore-progresso-barra" style="width: 0%;"></div>
                 </div>
                 <div class="progresso-arvore-rodape">
-                    <span class="progresso-arvore-detalhes" id="arvore-progresso-detalhes">0 de 10 módulos concluídos • 0 de 200 questões</span>
+                    <span class="progresso-arvore-detalhes" id="arvore-progresso-detalhes">0 de 11 módulos concluídos • 0 de 220 questões</span>
                     <span class="progresso-arvore-status" id="arvore-progresso-status">Entre com Google para salvar seu progresso na nuvem</span>
                 </div>
             `;

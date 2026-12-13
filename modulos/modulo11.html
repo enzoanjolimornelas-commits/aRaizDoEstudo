@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Módulo 11: Funções I - A √Raiz do Estudo</title>
+    <link rel="stylesheet" href="../css/style.css?v=5">
+    <link rel="stylesheet" href="../css/modulos.css">
+    <link rel="stylesheet" href="../css/modulo2.css">
+    <link rel="stylesheet" href="../css/modulo11.css">
+    <script src="../js/script.js" defer></script>
+    <script type="module" src="../js/firebase-progress.js"></script>
+    <script src="../js/modulos.js" defer></script>
+    <script src="../js/modulo11Interacao.js" defer></script>
+</head>
+<body class="pagina-modulo">
+    <header>
+        <input type="search" placeholder="Pesquisar ramos, folhas ou raízes..." id="pesquisar">
+        <a href="../index.html" class="logo">
+            <h1>A √Raiz do Estudo</h1>
+        </a>
+        <div></div>
+    </header>
+
+    <main class="modulo-main">
+        <div class="modulo-quadro" data-paginas="7">
+            <nav class="modulo-abas" role="tablist" aria-label="Etapas do Módulo 11">
+                <button type="button" class="aba-btn ativa" id="aba-btn-teoria" role="tab" aria-selected="true" aria-controls="painel-teoria">
+                    Teoria
+                </button>
+                <button type="button" class="aba-btn" id="aba-btn-exercicios" role="tab" aria-selected="false" aria-controls="painel-exercicios">
+                    Exercícios
+                </button>
+            </nav>
+
+            <div id="painel-teoria" class="painel-aba ativo" role="tabpanel" aria-labelledby="aba-btn-teoria">
+                <div class="modulo-conteudo">
+                    <!-- PÁGINA 1: ENTRADA E SAÍDA + MÁQUINA INDUSTRIAL -->
+                    <section class="pagina ativa">
+                        <div class="teoria teoria-vertical">
+                            <div class="pascalina-cabecalho" style="align-self: center;">
+                                <h2>O que é uma Função? Entrada (x), Máquina Industrial e Saída f(x)</h2>
+                                <p>Pense em uma <strong>função</strong> como uma <strong>máquina industrial de entrada e saída</strong>: você coloca uma matéria-prima <strong>x</strong> (a <strong>entrada</strong>) no funil, a máquina aplica sua regra de fabricação e entrega na esteira um <strong>único</strong> produto pronto <strong>f(x)</strong> (a <strong>saída</strong>, também chamada de <strong>y</strong>).</p>
+                            </div>
+
+                            <div class="fn11-maquina-palco">
+                                <div class="fn11-maquina-topo">
+                                    <div class="fn11-pills" id="seletor-programa-maquina" role="group" aria-label="Escolha o programa da máquina industrial"></div>
+                                    <div class="fn11-maquina-controles">
+                                        <span class="fn11-rotulo-entrada">Entrada <strong>x</strong>:</span>
+                                        <button type="button" class="btn-fn11-fixo" id="btn-maq-x-menos" aria-label="Diminuir entrada x">-</button>
+                                        <strong id="visor-maq-x">3</strong>
+                                        <button type="button" class="btn-fn11-fixo" id="btn-maq-x-mais" aria-label="Aumentar entrada x">+</button>
+                                        <button type="button" class="btn-fn11-acionar" id="btn-acionar-maquina">⚙ Processar na Máquina</button>
+                                    </div>
+                                </div>
+
+                                <div class="fn11-maquina-cenografia" id="palco-maquina-industrial-svg" aria-live="polite"></div>
+
+                                <div class="fn11-esteira-passos" id="visor-passos-maquina"></div>
+                            </div>
+
+                            <div class="fn11-dupla">
+                                <div class="fn11-card">
+                                    <h3>1. Linguagem de Entrada e Saída</h3>
+                                    <div class="fn11-box-interno">
+                                        <p><strong>Entrada (x):</strong> valor que alimenta o funil (<em>variável independente</em>). O conjunto de entradas aceitas chama-se <strong>Domínio</strong>.</p>
+                                        <p><strong>Lei de Formação:</strong> a receita programada dentro da máquina (por exemplo, <span class="mono-f">f(x) = 2x + 1</span>).</p>
+                                        <p><strong>Saída (y = f(x)):</strong> resultado final que sai na bandeja (<em>variável dependente</em>, pois depende de x). Os resultados formam a <strong>Imagem</strong>.</p>
+                                    </div>
+                                </div>
+
+                                <div class="fn11-card">
+                                    <h3>2. A Regra de Ouro de Toda Função</h3>
+                                    <div class="fn11-box-interno">
+                                        <p>Uma máquina industrial confiável <strong>nunca é indecisa</strong>: <strong>cada entrada x produz uma única saída f(x)</strong>.</p>
+                                        <p>Duas entradas diferentes até podem gerar a mesma saída (em <span class="mono-f">f(x) = x<sup>2</sup></span>, tanto <span class="mono-f">x = 3</span> quanto <span class="mono-f">x = −3</span> geram saída <span class="mono-f">9</span>), mas <strong>um mesmo x jamais pode gerar duas saídas distintas</strong>!</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- PÁGINA 2: FUNÇÃO AFIM -->
+                    <section class="pagina">
+                        <div class="teoria teoria-vertical">
+                            <div class="pascalina-cabecalho" style="align-self: center;">
+                                <h2>1. Função Afim (1º Grau): f(x) = ax + b</h2>
+                                <p>Na <strong>função afim</strong>, a máquina opera em ritmo constante pela lei <strong>f(x) = ax + b</strong> (com <strong>a ≠ 0</strong>). Em uma fábrica, <strong>b</strong> representa o valor fixo inicial e <strong>a</strong> é quanto a saída aumenta ou diminui a cada unidade de <strong>x</strong>. Seu gráfico é sempre uma <strong>linha reta</strong>!</p>
+                            </div>
+
+                            <div class="fn11-dupla">
+                                <div class="fn11-card">
+                                    <h3>Coeficientes a e b + Zero da Função</h3>
+                                    <div class="fn11-box-interno">
+                                        <p><strong>Taxa de variação (a — coeficiente angular):</strong> controla a inclinação da reta.<br>• Se <strong>a &gt; 0</strong>: função <strong>crescente</strong> (a reta sobe).<br>• Se <strong>a &lt; 0</strong>: função <strong>decrescente</strong> (a reta desce).</p>
+                                        <p><strong>Valor inicial (b — coeficiente linear):</strong> é a saída quando <span class="mono-f">x = 0</span> (<span class="mono-f">f(0) = b</span>). É onde a reta corta o <strong>eixo y</strong>, no ponto <strong>(0, b)</strong>. <em>(Se b = 0, temos f(x) = ax, que passa pela origem!)</em></p>
+                                        <p><strong>Zero ou Raiz da função:</strong> é a entrada <strong>x</strong> que zera a saída (<span class="mono-f">f(x) = 0 → ax + b = 0 → x = −b/a</span>), onde a reta corta o <strong>eixo x</strong>.</p>
+                                    </div>
+                                    <p class="fn11-selo-final">Ex.: C(x) = 3x + 10 → fixo R$ 10 + R$ 3 por peça</p>
+                                </div>
+
+                                <div class="fn11-card">
+                                    <h3>Teste a Reta de f(x) = ax + b</h3>
+                                    <p>Altere <strong>a</strong> e <strong>b</strong> para ver a inclinação, o corte em <strong>y</strong> e a raiz em tempo real:</p>
+                                    <div class="fn11-pills" id="seletor-afim-presets"></div>
+                                    <div class="fn11-controles-lista" id="controles-afim-teoria"></div>
+                                    <div class="fn11-svg-palco" id="palco-afim-svg"></div>
+                                    <div class="fn11-box-interno" id="texto-afim-teoria"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- PÁGINA 3: FUNÇÃO QUADRÁTICA -->
+                    <section class="pagina">
+                        <div class="teoria teoria-vertical">
+                            <div class="pascalina-cabecalho" style="align-self: center;">
+                                <h2>2. Função Quadrática (2º Grau): f(x) = ax² + bx + c</h2>
+                                <p>Quando a máquina eleva a entrada ao quadrado, temos a <strong>função quadrática</strong>: <strong>f(x) = ax<sup>2</sup> + bx + c</strong> (com <strong>a ≠ 0</strong>). Seu gráfico é uma curva simétrica chamada <strong>parábola</strong>, muito usada para encontrar <strong>lucro máximo</strong>, <strong>custo mínimo</strong> e trajetórias!</p>
+                            </div>
+
+                            <div class="fn11-dupla">
+                                <div class="fn11-card">
+                                    <h3>Concavidade, Raízes (Δ) e Vértice (V)</h3>
+                                    <div class="fn11-box-interno">
+                                        <p><strong>Concavidade (sinal de a):</strong><br>• <strong>a &gt; 0</strong>: aberta <strong>para cima (∪)</strong> → possui <strong>valor mínimo</strong>.<br>• <strong>a &lt; 0</strong>: aberta <strong>para baixo (∩)</strong> → possui <strong>valor máximo</strong>.</p>
+                                        <p><strong>Corte no eixo y:</strong> para <span class="mono-f">x = 0</span>, temos <span class="mono-f">f(0) = c</span> → ponto <strong>(0, c)</strong>.</p>
+                                        <p><strong>Zeros/Raízes (f(x) = 0):</strong> usamos <span class="mono-f">Δ = b<sup>2</sup> − 4ac</span>. Se <strong>Δ &gt; 0</strong>, corta o eixo x em 2 pontos; <strong>Δ = 0</strong>, toca em 1 ponto; <strong>Δ &lt; 0</strong>, não corta o eixo x.</p>
+                                        <p><strong>Vértice V(x<sub>v</sub>, y<sub>v</sub>):</strong> ponto de máximo ou mínimo:<br><span class="mono-f">x<sub>v</sub> = <span class="frac-f"><span>−b</span><span>2a</span></span></span> &nbsp;e&nbsp; <span class="mono-f">y<sub>v</sub> = <span class="frac-f"><span>−Δ</span><span>4a</span></span></span> (ou <span class="mono-f">y<sub>v</sub> = f(x<sub>v</sub>)</span>).</p>
+                                    </div>
+                                </div>
+
+                                <div class="fn11-card">
+                                    <h3>Explore a Parábola e seu Vértice</h3>
+                                    <p>Escolha um modelo de parábola para observar raízes, corte em <strong>y</strong> e vértice:</p>
+                                    <div class="fn11-pills" id="seletor-quad-presets"></div>
+                                    <div class="fn11-svg-palco" id="palco-quad-svg"></div>
+                                    <div class="fn11-box-interno" id="texto-quad-teoria"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- PÁGINA 4: FUNÇÃO EXPONENCIAL -->
+                    <section class="pagina">
+                        <div class="teoria teoria-vertical">
+                            <div class="pascalina-cabecalho" style="align-self: center;">
+                                <h2>3. Função Exponencial: f(x) = a · bˣ (Entrada no Expoente!)</h2>
+                                <p>Na <strong>função exponencial</strong>, a entrada <strong>x</strong> vai para o <strong>expoente</strong>: <strong>f(x) = b<sup>x</sup></strong> ou <strong>f(x) = a · b<sup>x</sup></strong> (com <strong>a ≠ 0</strong>, base <strong>b &gt; 0</strong> e <strong>b ≠ 1</strong>). A cada passo em <strong>x</strong>, a máquina <strong>multiplica</strong> a saída pela base <strong>b</strong>!</p>
+                            </div>
+
+                            <div class="fn11-dupla">
+                                <div class="fn11-card">
+                                    <h3>Regras da Base, Crescimento e Decaimento</h3>
+                                    <div class="fn11-box-interno">
+                                        <p><strong>Por que b &gt; 0 e b ≠ 1?</strong> Se <span class="mono-f">b = 1</span>, teríamos <span class="mono-f">1<sup>x</sup> = 1</span> (saída travada); e base negativa impediria expoentes fracionários reais.</p>
+                                        <p><strong>Ponto inicial (x = 0):</strong> como <span class="mono-f">b<sup>0</sup> = 1</span>, temos <span class="mono-f">f(0) = a · 1 = a</span>. Em <span class="mono-f">f(x) = b<sup>x</sup></span>, o gráfico passa sempre por <strong>(0, 1)</strong>!</p>
+                                        <p><strong>Com a &gt; 0:</strong><br>• <strong>b &gt; 1 → Crescente:</strong> multiplica e acelera rápido (ex.: <span class="mono-f">2<sup>x</sup></span> dobra a cada etapa: 1, 2, 4, 8, 16...).<br>• <strong>0 &lt; b &lt; 1 → Decrescente:</strong> reduz a cada etapa sem zerar (ex.: <span class="mono-f">(1/2)<sup>x</sup> = 0,5<sup>x</sup></span> cai pela metade: 1; 0,5; 0,25...).</p>
+                                    </div>
+                                    <p class="fn11-selo-final">Para a &gt; 0, a curva nunca toca y = 0 (bˣ &gt; 0 sempre!)</p>
+                                </div>
+
+                                <div class="fn11-card">
+                                    <h3>Simulador da Máquina Exponencial</h3>
+                                    <p>Escolha a lei exponencial e avance a entrada <strong>x</strong> para ver as multiplicações sucessivas:</p>
+                                    <div class="fn11-pills" id="seletor-exp-presets"></div>
+                                    <div class="fn11-controle-linha">
+                                        <span>Entrada <strong>x</strong>:</span>
+                                        <button type="button" class="btn-fn11-fixo" id="btn-exp-x-menos" aria-label="Diminuir x na exponencial">-</button>
+                                        <strong id="visor-exp-x">3</strong>
+                                        <button type="button" class="btn-fn11-fixo" id="btn-exp-x-mais" aria-label="Aumentar x na exponencial">+</button>
+                                    </div>
+                                    <div class="fn11-svg-palco" id="palco-exp-svg"></div>
+                                    <div class="fn11-box-interno" id="texto-exp-teoria"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- PÁGINA 5: COMPARATIVO + EXEMPLOS RESOLVIDOS -->
+                    <section class="pagina">
+                        <div class="teoria teoria-vertical">
+                            <div class="pascalina-cabecalho" style="align-self: center;">
+                                <h2>As 3 Funções Lado a Lado + Exemplos Resolvidos</h2>
+                                <p>Compare como cada máquina transforma a entrada <strong>x</strong> e acompanhe 5 exemplos resolvidos passo a passo:</p>
+                            </div>
+
+                            <div class="fn11-tabela-wrap">
+                                <table class="fn11-tabela">
+                                    <thead>
+                                        <tr>
+                                            <th>Tipo de Função</th>
+                                            <th>Lei da Máquina</th>
+                                            <th>Como a Saída Evolui</th>
+                                            <th>Gráfico e Destaques</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td><strong>Afim (1º Grau)</strong></td>
+                                            <td><span class="mono-f">f(x) = ax + b</span> (a ≠ 0)</td>
+                                            <td>Soma ou subtrai <strong>a</strong> de forma constante a cada +1 em x</td>
+                                            <td><strong>Reta</strong> • Corta y em (0, b) • Raiz x = −b/a</td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong>Quadrática (2º Grau)</strong></td>
+                                            <td><span class="mono-f">f(x) = ax<sup>2</sup> + bx + c</span> (a ≠ 0)</td>
+                                            <td>Possui termo <strong>x<sup>2</sup></strong>; cresce/decresce de forma simétrica</td>
+                                            <td><strong>Parábola</strong> • Vértice V(x<sub>v</sub>, y<sub>v</sub>) de máx. ou mín.</td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong>Exponencial</strong></td>
+                                            <td><span class="mono-f">f(x) = a · b<sup>x</sup></span> (b &gt; 0, b ≠ 1)</td>
+                                            <td><strong>Multiplica</strong> por <strong>b</strong> a cada +1 em x (x no expoente)</td>
+                                            <td><strong>Curva exponencial</strong> • Corta y em (0, a)</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+
+                            <div class="fn11-palco-largo">
+                                <div class="fn11-pills" id="seletor-exemplos-fn11"></div>
+                                <div class="fn11-exemplo-grade">
+                                    <div class="fn11-svg-palco fn11-svg-palco-grande" id="palco-exemplo-fn11-svg"></div>
+                                    <div class="fn11-explicacao" id="texto-exemplo-fn11"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- PÁGINA 6: LABORATÓRIO INDUSTRIAL E GRÁFICO -->
+                    <section class="pagina">
+                        <div class="picnic-secao">
+                            <div class="pascalina-cabecalho">
+                                <h2>Laboratório Industrial das Funções</h2>
+                                <p>Configure qualquer uma das 3 máquinas — ou compare <strong>2x</strong>, <strong>x<sup>2</sup></strong> e <strong>2<sup>x</sup></strong> juntas no mesmo gráfico — para inspecionar a tabela de entradas e saídas em tempo real:</p>
+                            </div>
+
+                            <div class="fn11-palco-largo">
+                                <div class="fn11-pills" id="lab-fn11-seletor"></div>
+                                <div class="fn11-controles-lista" id="lab-fn11-controles"></div>
+                                <div class="fn11-exemplo-grade">
+                                    <div class="fn11-svg-palco fn11-svg-palco-grande" id="lab-fn11-svg"></div>
+                                    <div class="fn11-saida-escura" id="lab-fn11-saida"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- PÁGINA 7: CUIDADOS ESSENCIAIS + VERIFICAÇÃO RÁPIDA -->
+                    <section class="pagina">
+                        <div class="picnic-secao">
+                            <div class="pascalina-cabecalho">
+                                <h2>Cuidados Essenciais + Verificação Rápida</h2>
+                                <p>Evite as 4 confusões mais comuns ao trabalhar com funções afins, quadráticas e exponenciais:</p>
+                            </div>
+
+                            <div class="erros-fn11-grade">
+                                <div class="erro-fn11-card">
+                                    <h3>1. Quadrática (x²) vs Exponencial (2ˣ)</h3>
+                                    <p>Em <strong>f(x) = x<sup>2</sup></strong>, a entrada fica na base (expoente fixo 2). Em <strong>f(x) = 2<sup>x</sup></strong>, a base 2 é fixa e a entrada <strong>x</strong> está no expoente!</p>
+                                </div>
+                                <div class="erro-fn11-card">
+                                    <h3>2. Potência primeiro em a · bˣ</h3>
+                                    <p>Em <strong>f(x) = 3 · 2<sup>x</sup></strong>, resolva <strong>2<sup>x</sup> primeiro</strong> e só depois multiplique por 3. Nunca junte 3 · 2 para fazer 6<sup>x</sup>!</p>
+                                </div>
+                                <div class="erro-fn11-card">
+                                    <h3>3. Parênteses com entrada negativa</h3>
+                                    <p>Ao colocar <strong>x = −3</strong> em <strong>f(x) = x<sup>2</sup> − 2x</strong>, use parênteses: <span class="mono-f">(−3)<sup>2</sup> − 2·(−3) = 9 + 6 = 15</span>.</p>
+                                </div>
+                                <div class="erro-fn11-card">
+                                    <h3>4. Calcular f(0) vs Achar f(x) = 0</h3>
+                                    <p><strong>f(0)</strong> troca x por 0 (acha onde corta o eixo y). Já <strong>f(x) = 0</strong> iguala a saída a zero para descobrir a entrada <strong>x</strong> (a raiz)!</p>
+                                </div>
+                            </div>
+
+                            <div class="checagem11-lista" id="checagem-modulo11">
+                                <div class="checagem11-item" data-correta="b">
+                                    <p class="checagem11-pergunta"><strong>1.</strong> Uma máquina industrial triplica a produção a cada ciclo, seguindo a lei <strong>f(x) = 4 · 3<sup>x</sup></strong>. Qual é o tipo dessa função e qual é a saída para a entrada <strong>x = 2</strong>?</p>
+                                    <div class="checagem11-opcoes">
+                                        <button type="button" class="checagem11-opcao" data-opcao="a">Função afim; a saída é 12² = 144</button>
+                                        <button type="button" class="checagem11-opcao" data-opcao="b">Função exponencial; calculamos 3² = 9 primeiro e depois 4 · 9 = 36</button>
+                                        <button type="button" class="checagem11-opcao" data-opcao="c">Função quadrática; a saída é 4 · 6 = 24</button>
+                                    </div>
+                                    <p class="checagem11-feedback" data-certo="Perfeito! Como x está no expoente, é uma função exponencial. Calculamos a potência 3² = 9 primeiro e multiplicamos por 4: f(2) = 36!" data-errado="Observe onde está o x: ele está no expoente de 3ˣ (função exponencial)! Resolva a potência 3² = 9 primeiro e depois multiplique por 4."></p>
+                                </div>
+
+                                <div class="checagem11-item" data-correta="c">
+                                    <p class="checagem11-pergunta"><strong>2.</strong> Sobre o gráfico das funções <strong>f(x) = −2x + 8</strong> e <strong>g(x) = −x<sup>2</sup> + 4x</strong>, o que podemos afirmar corretamente?</p>
+                                    <div class="checagem11-opcoes">
+                                        <button type="button" class="checagem11-opcao" data-opcao="a">Ambas têm gráficos em formato de reta crescente</button>
+                                        <button type="button" class="checagem11-opcao" data-opcao="b">f(x) é uma parábola com mínimo e g(x) é uma reta decrescente</button>
+                                        <button type="button" class="checagem11-opcao" data-opcao="c">f(x) é uma função afim decrescente (reta que desce, pois a = −2 &lt; 0) e g(x) é uma função quadrática com concavidade para baixo e ponto de máximo</button>
+                                    </div>
+                                    <p class="checagem11-feedback" data-certo="Exato! Em f(x) = −2x + 8 temos uma reta decrescente (a = −2 < 0); em g(x) = −x² + 4x temos uma parábola voltada para baixo (a = −1 < 0), que atinge um valor máximo no vértice!" data-errado="Olhe o grau de x e o sinal de a: f(x) = −2x + 8 é do 1º grau com a < 0 (reta decrescente), enquanto g(x) = −x² + 4x tem x² com a < 0 (parábola aberta para baixo, com ponto de máximo)!"></p>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+                </div>
+
+                <div class="modulo-botoes">
+                    <button type="button" id="btn-voltar">Voltar</button>
+                    <span id="indicador-pagina" class="indicador-pagina">Página 1 de 7</span>
+                    <button type="button" id="btn-avancar">Avançar</button>
+                </div>
+            </div>
+
+            <!-- PAINEL DE EXERCÍCIOS (20 QUESTÕES) -->
+            <div id="painel-exercicios" class="painel-aba" role="tabpanel" aria-labelledby="aba-btn-exercicios">
+                <div class="exercicios-wrapper">
+                    <div class="exercicios-topo">
+                        <div class="exercicios-status">
+                            <span id="exercicio-progresso-texto" class="badge-progresso">Questão 1 de 20</span>
+                            <span id="exercicio-tipo-badge" class="badge-tipo-questao">Funções I</span>
+                            <span id="exercicio-placar" class="badge-placar">Acertos: 0 / 20</span>
+                        </div>
+                        <div class="exercicios-trilha" id="exercicios-trilha" aria-label="Navegação pelas 20 questões"></div>
+                    </div>
+
+                    <div class="exercicio-card" id="exercicio-card">
+                        <h3 id="exercicio-titulo" class="exercicio-titulo">Questão 1</h3>
+                        <p id="exercicio-enunciado" class="exercicio-enunciado"></p>
+
+                        <div id="exercicio-quadro-visual" class="exercicio-quadro-visual" style="display: none;"></div>
+
+                        <div id="exercicio-construtor-area" class="exercicio-pascalina-area exercicio-construtor-area" style="display: none;">
+                            <div class="exercicio-pascalina-instrucao">
+                                <span id="exercicio-construtor-dica">Calibre os parâmetros da máquina usando os botões abaixo!</span>
+                                <button type="button" id="btn-resetar-construtor" class="btn-mini-pascalina">Reiniciar máquina</button>
+                            </div>
+                            <div id="painel-construtor-controles" class="fn11-controles-lista"></div>
+                            <div class="pascalina-ex-status">
+                                <span id="construtor-status-texto">Configuração atual</span>
+                                <button type="button" id="btn-responder-construtor" class="btn-destaque-modulo">Confirmar Máquina</button>
+                            </div>
+                        </div>
+
+                        <div id="exercicio-input-box" class="exercicio-input-box" style="display: none;">
+                            <label for="exercicio-input-resposta">Digite sua resposta:</label>
+                            <div class="exercicio-input-linha">
+                                <input type="text" id="exercicio-input-resposta" placeholder="Digite o resultado..." autocomplete="off">
+                                <button type="button" id="btn-verificar-input" class="btn-destaque-modulo">Responder</button>
+                            </div>
+                        </div>
+
+                        <div id="exercicio-opcoes" class="exercicio-opcoes" style="display: none;"></div>
+
+                        <div id="exercicio-feedback-inline" class="exercicio-feedback-inline" style="display: none;"></div>
+
+                        <div id="exercicio-resumo-final" class="exercicio-resumo-final" style="display: none;"></div>
+                    </div>
+
+                    <div class="exercicios-rodape">
+                        <button type="button" id="btn-questao-anterior">← Questão Anterior</button>
+                        <button type="button" id="btn-proxima-questao">Próxima Questão →</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+</body>
+</html>

@@ -1,0 +1,947 @@
+.frac-f {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    vertical-align: middle;
+    font-family: 'Courier Prime', monospace;
+    font-weight: bold;
+    line-height: 1.05;
+    margin: 0 0.16rem;
+}
+
+.frac-f > span:first-child {
+    border-bottom: 2px solid currentColor;
+    padding: 0 0.24rem 0.08rem;
+}
+
+.frac-f > span:last-child {
+    padding: 0.08rem 0.24rem 0;
+}
+
+.mono-f {
+    font-family: 'Courier Prime', monospace;
+    font-weight: bold;
+    color: #3E2723;
+}
+
+/* PALCO DA MÁQUINA INDUSTRIAL (PÁGINA 1 E EXERCÍCIOS) */
+.fn11-maquina-palco {
+    background-color: #F6DFC9;
+    border: 3px solid #3E2723;
+    border-radius: 14px;
+    padding: 1rem 1.15rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.8rem;
+    width: 100%;
+    box-shadow: inset 0 2px 6px rgba(255, 255, 255, 0.5);
+}
+
+.fn11-maquina-topo {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.7rem;
+}
+
+.fn11-maquina-controles {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    background-color: #FFFDF7;
+    border: 2px solid #3E2723;
+    border-radius: 10px;
+    padding: 0.35rem 0.65rem;
+}
+
+.fn11-rotulo-entrada {
+    font-size: 0.9rem;
+    color: #1F1F1F;
+}
+
+.fn11-maquina-controles > strong {
+    min-width: 2.3rem;
+    text-align: center;
+    font-family: 'Courier Prime', monospace;
+    font-size: 1.25rem;
+    color: #1F1F1F;
+}
+
+.btn-fn11-acionar {
+    background-color: #3A5A40;
+    color: #F5F5DC;
+    border: 2px solid #344E41;
+    border-bottom-width: 3px;
+    border-radius: 9px;
+    padding: 0.4rem 0.8rem;
+    font-size: 0.88rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.15s ease, transform 0.1s ease;
+}
+
+.btn-fn11-acionar:hover {
+    background-color: #588157;
+}
+
+.btn-fn11-acionar:active {
+    transform: translateY(1px);
+}
+
+.fn11-maquina-cenografia {
+    background-color: #F7DEC6;
+    border: 2px dashed rgba(62, 39, 35, 0.35);
+    border-radius: 12px;
+    padding: 0.55rem 0.75rem;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 200px;
+}
+
+.fn11-maquina-cenografia svg {
+    width: 100%;
+    max-width: 640px;
+    height: auto;
+    overflow: visible;
+}
+
+.fn11-esteira-passos {
+    background-color: #3E2723;
+    color: #F5F5DC;
+    border: 2px solid #A3B18A;
+    border-radius: 10px;
+    padding: 0.65rem 0.95rem;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.55rem;
+    font-size: 0.93rem;
+    line-height: 1.4;
+}
+
+.fn11-esteira-passos strong {
+    color: #A3B18A;
+    font-family: 'Courier Prime', monospace;
+}
+
+.fn11-historico-chips {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.38rem;
+}
+
+.fn11-hist-chip {
+    background-color: rgba(245, 245, 220, 0.13);
+    border: 1px solid rgba(163, 177, 138, 0.55);
+    color: #F5F5DC;
+    border-radius: 999px;
+    padding: 0.18rem 0.55rem;
+    font-family: 'Courier Prime', monospace;
+    font-size: 0.82rem;
+}
+
+.fn11-hist-chip.recente {
+    background-color: #36C986;
+    color: #10251B;
+    border-color: #1D2233;
+    font-weight: bold;
+}
+
+/* ANIMAÇÕES DA MÁQUINA INDUSTRIAL */
+@keyframes quedaFunilFn11 {
+    0% {
+        transform: translate(-52px, -22px) scale(0.92);
+        opacity: 0;
+    }
+    25% {
+        transform: translate(0, -14px) scale(1.05);
+        opacity: 1;
+    }
+    70% {
+        transform: translate(0, 14px) scale(0.85);
+        opacity: 1;
+    }
+    100% {
+        transform: translate(0, 26px) scale(0.45);
+        opacity: 0;
+    }
+}
+
+@keyframes vibraCorpoMaquinaFn11 {
+    0%, 100% { transform: translateY(0); }
+    25% { transform: translateY(-2px); }
+    50% { transform: translateY(1.5px); }
+    75% { transform: translateY(-1.5px); }
+}
+
+@keyframes deslizaChaveFn11 {
+    0%, 100% { transform: translateX(0); }
+    45% { transform: translateX(-16px); }
+}
+
+@keyframes saidaProdutoCuboFn11 {
+    0% {
+        transform: translateX(-22px) scale(0.55);
+        opacity: 0.15;
+    }
+    55% {
+        transform: translateX(-12px) scale(0.75);
+        opacity: 0.45;
+    }
+    82% {
+        transform: translateX(4px) scale(1.08);
+        opacity: 1;
+    }
+    100% {
+        transform: translateX(0) scale(1);
+        opacity: 1;
+    }
+}
+
+.maquina-processando .maq-ficha-entrada {
+    animation: quedaFunilFn11 0.62s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.maquina-processando .maq-corpo-grupo {
+    animation: vibraCorpoMaquinaFn11 0.45s ease 0.18s;
+}
+
+.maquina-processando .maq-chave-knob {
+    animation: deslizaChaveFn11 0.55s ease 0.15s;
+}
+
+.maquina-processando .maq-cubo-saida {
+    animation: saidaProdutoCuboFn11 0.68s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* LAYOUT DE CARDS E PALCOS */
+.fn11-dupla {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+    width: 100%;
+    align-items: stretch;
+}
+
+.fn11-card,
+.fn11-palco-largo {
+    background-color: #F5F5DC;
+    border: 2px solid #3E2723;
+    border-radius: 12px;
+    padding: 0.95rem 1.05rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.65rem;
+}
+
+.fn11-palco-largo {
+    width: 100%;
+    border-width: 3px;
+    border-radius: 14px;
+    gap: 0.85rem;
+}
+
+.fn11-card h3 {
+    color: #344E41;
+    font-size: 1.06rem;
+}
+
+.fn11-card p,
+.fn11-box-interno p,
+.fn11-explicacao p {
+    color: #1F1F1F;
+    font-size: 0.93rem;
+    line-height: 1.45;
+}
+
+.fn11-box-interno {
+    background-color: #FFFDF7;
+    border: 1.5px dashed #8b572a;
+    border-radius: 10px;
+    padding: 0.68rem 0.85rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.42rem;
+}
+
+.fn11-selo-final,
+.fn11-card p.fn11-selo-final,
+.fn11-explicacao p.fn11-selo-final {
+    background-color: #3A5A40;
+    color: #F5F5DC;
+    border-radius: 8px;
+    padding: 0.4rem 0.75rem;
+    font-family: 'Courier Prime', monospace;
+    font-weight: bold;
+    text-align: center;
+}
+
+.fn11-pills {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.42rem;
+}
+
+.btn-fn11-pill {
+    padding: 0.38rem 0.72rem;
+    font-family: 'Courier Prime', monospace;
+    font-size: 0.85rem;
+    font-weight: bold;
+    border-radius: 9px;
+    background-color: #DAD7CD;
+    color: #344E41;
+    border: 2px solid #588157;
+    border-bottom-width: 3px;
+    cursor: pointer;
+}
+
+.btn-fn11-pill.ativo {
+    background-color: #3A5A40;
+    color: #F5F5DC;
+    border-color: #344E41;
+}
+
+/* PALCOS DE GRÁFICOS SVG */
+.fn11-svg-palco {
+    background-color: #3E2723;
+    border: 2px solid #A3B18A;
+    border-radius: 10px;
+    padding: 0.55rem 0.65rem;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 170px;
+}
+
+.fn11-svg-palco-grande {
+    min-height: 205px;
+}
+
+.fn11-svg-palco svg,
+.quadro-fn11-svg svg {
+    width: 100%;
+    max-width: 310px;
+    max-height: 215px;
+    height: auto;
+    overflow: visible;
+}
+
+.quadro-fn11-svg.quadro-fn11-maquina {
+    background-color: #F7DEC6;
+    border: 2px solid #3E2723;
+    border-radius: 12px;
+    padding: 0.45rem 0.65rem;
+}
+
+.quadro-fn11-svg.quadro-fn11-maquina svg {
+    max-width: 470px;
+    max-height: 195px;
+}
+
+.fn11-svg-palco.palco-maquina-claro {
+    background-color: #F7DEC6;
+    border-color: #3E2723;
+}
+
+.fn11-svg-palco.palco-maquina-claro svg {
+    max-width: 420px;
+}
+
+.quadro-fn11-svg {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    padding: 0.25rem 0;
+}
+
+/* ELEMENTOS DO PLANO CARTESIANO SVG */
+.fn11-grade-linha {
+    stroke: rgba(245, 245, 220, 0.14);
+    stroke-width: 1;
+}
+
+.fn11-eixo-linha {
+    stroke: rgba(245, 245, 220, 0.72);
+    stroke-width: 1.8;
+}
+
+.fn11-eixo-seta {
+    fill: rgba(245, 245, 220, 0.78);
+}
+
+.fn11-eixo-texto {
+    fill: #EADBC8;
+    font-family: 'Courier Prime', monospace;
+    font-size: 10.5px;
+    font-weight: bold;
+}
+
+.fn11-curva-principal {
+    fill: none;
+    stroke: #80ED99;
+    stroke-width: 3.1;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.fn11-curva-sec-1 {
+    fill: none;
+    stroke: #FFD166;
+    stroke-width: 2.7;
+    stroke-linecap: round;
+    stroke-dasharray: 5 3;
+}
+
+.fn11-curva-sec-2 {
+    fill: none;
+    stroke: #72EFDD;
+    stroke-width: 2.8;
+    stroke-linecap: round;
+}
+
+.fn11-guia-tracejada {
+    stroke: rgba(255, 209, 102, 0.65);
+    stroke-width: 1.4;
+    stroke-dasharray: 3.5 3.5;
+}
+
+.fn11-ponto-y {
+    fill: #FFD166;
+    stroke: #3E2723;
+    stroke-width: 1.8;
+}
+
+.fn11-ponto-raiz {
+    fill: #FF758F;
+    stroke: #3E2723;
+    stroke-width: 1.8;
+}
+
+.fn11-ponto-vertice {
+    fill: #72EFDD;
+    stroke: #3E2723;
+    stroke-width: 1.8;
+}
+
+.fn11-rotulo-grafico {
+    fill: #FFFDF7;
+    font-family: 'Courier Prime', monospace;
+    font-size: 10.5px;
+    font-weight: bold;
+}
+
+.fn11-rotulo-fundo {
+    fill: rgba(31, 24, 21, 0.82);
+    stroke: rgba(163, 177, 138, 0.45);
+    stroke-width: 1;
+}
+
+/* CONTROLES NUMÉRICOS */
+.fn11-controle-linha {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.55rem;
+    color: #1F1F1F;
+    font-size: 0.92rem;
+}
+
+.fn11-controle-linha strong {
+    min-width: 2.6rem;
+    text-align: center;
+    font-family: 'Courier Prime', monospace;
+    font-size: 1.22rem;
+    color: #1F1F1F;
+}
+
+.fn11-controles-lista {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.65rem;
+    width: 100%;
+}
+
+.fn11-controle-item {
+    background-color: #EADBC8;
+    border: 2px solid #3E2723;
+    border-radius: 10px;
+    padding: 0.42rem 0.75rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.28rem;
+    min-width: 120px;
+}
+
+.fn11-controle-item > span {
+    font-size: 0.8rem;
+    font-weight: bold;
+    color: #3E2723;
+}
+
+.fn11-controle-btns {
+    display: flex;
+    align-items: center;
+    gap: 0.48rem;
+}
+
+.fn11-controle-btns strong {
+    min-width: 2.4rem;
+    text-align: center;
+    font-family: 'Courier Prime', monospace;
+    font-size: 1.18rem;
+    color: #1F1F1F;
+}
+
+.btn-fn11-fixo,
+.btn-fn11-fixo:hover,
+.btn-fn11-fixo:active {
+    width: 32px;
+    min-width: 32px;
+    max-width: 32px;
+    height: 32px;
+    min-height: 32px;
+    max-height: 32px;
+    flex: 0 0 32px;
+    padding: 0;
+    margin: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.15rem;
+    line-height: 1;
+    border-radius: 8px;
+    background-color: #3A5A40;
+    color: #F5F5DC;
+    border: 2px solid #344E41;
+    border-bottom-width: 3px;
+    transform: none;
+    touch-action: manipulation;
+    cursor: pointer;
+}
+
+.btn-fn11-fixo:hover {
+    background-color: #588157;
+}
+
+/* TABELAS COMPARATIVAS E DO LABORATÓRIO */
+.fn11-tabela-wrap {
+    width: 100%;
+    overflow-x: auto;
+    background-color: #F5F5DC;
+    border: 2px solid #3E2723;
+    border-radius: 12px;
+}
+
+.fn11-tabela {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 520px;
+}
+
+.fn11-tabela th,
+.fn11-tabela td {
+    padding: 0.6rem 0.8rem;
+    text-align: left;
+    border-bottom: 1.5px solid rgba(62, 39, 35, 0.25);
+    color: #1F1F1F;
+    font-size: 0.9rem;
+    vertical-align: middle;
+}
+
+.fn11-tabela thead th {
+    background-color: #3A5A40;
+    color: #F5F5DC;
+    font-size: 0.92rem;
+}
+
+.fn11-tabela tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.fn11-tabela tbody tr:nth-child(even) td {
+    background-color: #FFFDF7;
+}
+
+.fn11-exemplo-grade {
+    display: grid;
+    grid-template-columns: 0.98fr 1.12fr;
+    gap: 1rem;
+    align-items: center;
+    width: 100%;
+}
+
+.fn11-explicacao {
+    background-color: #EADBC8;
+    border: 2px solid #3E2723;
+    border-radius: 12px;
+    padding: 0.9rem 1rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.48rem;
+    color: #1F1F1F;
+}
+
+.fn11-explicacao h3 {
+    color: #344E41;
+    font-size: 1.04rem;
+}
+
+.fn11-explicacao p strong {
+    color: #3E2723;
+}
+
+.fn11-saida-escura {
+    background-color: #3E2723;
+    color: #F5F5DC;
+    border: 2px solid #A3B18A;
+    border-radius: 12px;
+    padding: 0.85rem 1rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    font-size: 0.92rem;
+    line-height: 1.45;
+}
+
+.fn11-saida-escura strong {
+    color: #A3B18A;
+}
+
+.fn11-tabela-lab {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 0.2rem;
+    font-family: 'Courier Prime', monospace;
+    font-size: 0.85rem;
+}
+
+.fn11-tabela-lab th,
+.fn11-tabela-lab td {
+    border: 1px solid rgba(163, 177, 138, 0.4);
+    padding: 0.3rem 0.45rem;
+    text-align: center;
+    color: #F5F5DC;
+}
+
+.fn11-tabela-lab th {
+    background-color: rgba(163, 177, 138, 0.22);
+    color: #FFD166;
+}
+
+.fn11-legenda-curvas {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.65rem;
+    font-family: 'Courier Prime', monospace;
+    font-size: 0.83rem;
+}
+
+.fn11-leg-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.32rem;
+}
+
+.fn11-leg-cor {
+    width: 14px;
+    height: 4px;
+    border-radius: 99px;
+    display: inline-block;
+}
+
+/* CUIDADOS ESSENCIAIS E CHECAGEM RÁPIDA */
+.erros-fn11-grade {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0.75rem;
+    width: 100%;
+}
+
+.erro-fn11-card {
+    background-color: #F5F5DC;
+    border: 2px solid #3E2723;
+    border-left: 6px solid #c1121f;
+    border-radius: 10px;
+    padding: 0.75rem 0.9rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+}
+
+.erro-fn11-card h3 {
+    color: #344E41;
+    font-size: 0.98rem;
+}
+
+.erro-fn11-card p {
+    color: #1F1F1F;
+    font-size: 0.89rem;
+    line-height: 1.4;
+}
+
+.checagem11-lista {
+    display: flex;
+    flex-direction: column;
+    gap: 0.8rem;
+    width: 100%;
+}
+
+.checagem11-item {
+    background-color: #F5F5DC;
+    border: 2px solid #3E2723;
+    border-radius: 12px;
+    padding: 0.85rem 1rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.55rem;
+}
+
+.checagem11-pergunta {
+    color: #1F1F1F;
+    font-size: 0.96rem;
+    line-height: 1.45;
+}
+
+.checagem11-opcoes {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 0.55rem;
+}
+
+.checagem11-opcao {
+    background-color: #EADBC8;
+    color: #1F1F1F;
+    border: 2px solid #3E2723;
+    border-bottom-width: 4px;
+    border-radius: 10px;
+    padding: 0.6rem 0.8rem;
+    font-size: 0.9rem;
+    text-align: left;
+    line-height: 1.35;
+    cursor: pointer;
+}
+
+.checagem11-opcao.opcao-correta {
+    background-color: #588157 !important;
+    color: #F5F5DC !important;
+    border-color: #344E41 !important;
+}
+
+.checagem11-opcao.opcao-errada {
+    background-color: #c1121f !important;
+    color: #F5F5DC !important;
+    border-color: #780000 !important;
+}
+
+.checagem11-feedback {
+    display: none;
+    border-radius: 8px;
+    padding: 0.55rem 0.8rem;
+    font-size: 0.9rem;
+    line-height: 1.4;
+}
+
+.checagem11-feedback.checagem-certo {
+    display: block;
+    background-color: #3A5A40;
+    color: #F5F5DC;
+    border-left: 5px solid #A3B18A;
+}
+
+.checagem11-feedback.checagem-errado {
+    display: block;
+    background-color: #780000;
+    color: #F5F5DC;
+    border-left: 5px solid #EADBC8;
+}
+
+/* ACESSIBILIDADE: MODOS DE DALTONISMO E ALTO CONTRASTE */
+body.modo-daltonico .fn11-card,
+body.modo-daltonico .fn11-palco-largo,
+body.modo-daltonico .fn11-maquina-palco,
+body.modo-daltonico .fn11-tabela-wrap,
+body.modo-daltonico .erro-fn11-card,
+body.modo-daltonico .checagem11-item {
+    background-color: var(--dal-card-claro-bg) !important;
+    color: var(--dal-card-claro-texto) !important;
+    border-color: var(--dal-card-claro-borda) !important;
+}
+
+body.modo-daltonico .fn11-maquina-cenografia,
+body.modo-daltonico .fn11-svg-palco.palco-maquina-claro,
+body.modo-daltonico .quadro-fn11-svg.quadro-fn11-maquina {
+    background-color: var(--dal-quadro-bg) !important;
+    border-color: var(--dal-card-claro-borda) !important;
+}
+
+body.modo-daltonico .erro-fn11-card {
+    border-left-color: var(--dal-erro-bg) !important;
+}
+
+body.modo-daltonico .fn11-explicacao,
+body.modo-daltonico .fn11-controle-item,
+body.modo-daltonico .fn11-maquina-controles,
+body.modo-daltonico .checagem11-opcao,
+body.modo-daltonico .btn-fn11-pill:not(.ativo) {
+    background-color: var(--dal-quadro-bg) !important;
+    color: var(--dal-card-claro-texto) !important;
+    border-color: var(--dal-card-claro-borda) !important;
+}
+
+body.modo-daltonico .fn11-box-interno,
+body.modo-daltonico .fn11-tabela tbody tr:nth-child(even) td {
+    background-color: var(--dal-input-bg) !important;
+    border-color: var(--dal-input-borda) !important;
+}
+
+body.modo-daltonico .fn11-tabela tbody tr:nth-child(odd) td {
+    background-color: var(--dal-card-claro-bg) !important;
+}
+
+body.modo-daltonico .fn11-card h3,
+body.modo-daltonico .fn11-card p:not(.fn11-selo-final),
+body.modo-daltonico .fn11-box-interno p,
+body.modo-daltonico .fn11-explicacao h3,
+body.modo-daltonico .fn11-explicacao p:not(.fn11-selo-final),
+body.modo-daltonico .fn11-explicacao p:not(.fn11-selo-final) strong,
+body.modo-daltonico .mono-f,
+body.modo-daltonico .fn11-rotulo-entrada,
+body.modo-daltonico .fn11-maquina-controles > strong,
+body.modo-daltonico .fn11-controle-linha,
+body.modo-daltonico .fn11-controle-linha strong,
+body.modo-daltonico .fn11-controle-item > span,
+body.modo-daltonico .fn11-controle-btns strong,
+body.modo-daltonico .fn11-tabela td,
+body.modo-daltonico .erro-fn11-card h3,
+body.modo-daltonico .erro-fn11-card p,
+body.modo-daltonico .checagem11-pergunta {
+    color: var(--dal-card-claro-texto) !important;
+}
+
+body.modo-daltonico .fn11-tabela thead th,
+body.modo-daltonico .fn11-selo-final,
+body.modo-daltonico .fn11-card p.fn11-selo-final,
+body.modo-daltonico .fn11-explicacao p.fn11-selo-final,
+body.modo-daltonico .btn-fn11-pill.ativo,
+body.modo-daltonico .checagem11-opcao.opcao-correta,
+body.modo-daltonico .checagem11-feedback.checagem-certo {
+    background-color: var(--dal-acerto-bg) !important;
+    color: var(--dal-badge-acao-texto) !important;
+    border-color: var(--dal-acerto-borda) !important;
+}
+
+body.modo-daltonico .btn-fn11-fixo,
+body.modo-daltonico .btn-fn11-acionar {
+    background-color: var(--dal-badge-acao-bg) !important;
+    color: var(--dal-badge-acao-texto) !important;
+    border-color: var(--dal-card-claro-borda) !important;
+}
+
+body.modo-daltonico .btn-fn11-fixo:hover,
+body.modo-daltonico .btn-fn11-acionar:hover {
+    background-color: var(--dal-badge-acao-hover) !important;
+}
+
+body.modo-daltonico .fn11-svg-palco:not(.palco-maquina-claro),
+body.modo-daltonico .fn11-saida-escura,
+body.modo-daltonico .fn11-esteira-passos {
+    background-color: var(--dal-painel-escuro-bg) !important;
+    color: var(--dal-painel-escuro-texto) !important;
+    border-color: var(--dal-painel-escuro-borda) !important;
+}
+
+body.modo-daltonico .fn11-saida-escura strong,
+body.modo-daltonico .fn11-esteira-passos strong {
+    color: var(--dal-painel-escuro-destaque) !important;
+}
+
+body.modo-daltonico .fn11-curva-principal {
+    stroke: #FFB000 !important;
+}
+
+body.modo-daltonico .fn11-curva-sec-1 {
+    stroke: #FFFFFF !important;
+}
+
+body.modo-daltonico .fn11-curva-sec-2 {
+    stroke: #56B4E9 !important;
+}
+
+body.modo-daltonico .fn11-ponto-y {
+    fill: #FFB000 !important;
+    stroke: #000000 !important;
+}
+
+body.modo-daltonico .fn11-ponto-raiz {
+    fill: #FFFFFF !important;
+    stroke: #000000 !important;
+}
+
+body.modo-daltonico .fn11-ponto-vertice {
+    fill: #56B4E9 !important;
+    stroke: #000000 !important;
+}
+
+body.modo-daltonico .fn11-hist-chip.recente {
+    background-color: #FFB000 !important;
+    color: #0F203E !important;
+}
+
+body.modo-daltonico .checagem11-opcao.opcao-errada,
+body.modo-daltonico .checagem11-feedback.checagem-errado {
+    background-color: var(--dal-erro-bg) !important;
+    color: #FFFFFF !important;
+    border-color: var(--dal-erro-borda) !important;
+}
+
+@media (max-width: 768px) {
+    .fn11-dupla,
+    .fn11-exemplo-grade,
+    .erros-fn11-grade,
+    .checagem11-opcoes {
+        grid-template-columns: 1fr;
+    }
+
+    .fn11-maquina-topo {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .fn11-maquina-cenografia {
+        min-height: 155px;
+        padding: 0.4rem 0.35rem;
+    }
+
+    .fn11-esteira-passos {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .fn11-tabela {
+        min-width: 460px;
+    }
+
+    .fn11-tabela th,
+    .fn11-tabela td {
+        padding: 0.5rem 0.65rem;
+        font-size: 0.84rem;
+    }
+
+    #btn-responder-construtor {
+        width: 100%;
+        padding: 0.75rem 1rem;
+        font-size: 1rem;
+        border-radius: 12px;
+        border-bottom-width: 4px;
+    }
+}
