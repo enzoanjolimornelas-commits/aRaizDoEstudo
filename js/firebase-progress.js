@@ -621,7 +621,9 @@ function obterContainerHeader() {
 
     let headerDiv = headerElement.querySelector('.header-direita');
     if (!headerDiv) {
-        const filhosDiv = Array.from(headerElement.children).filter(el => el.tagName === 'DIV');
+        const filhosDiv = Array.from(headerElement.children).filter(
+            el => el.tagName === 'DIV' && !el.classList.contains('pesquisa-wrapper')
+        );
         headerDiv = filhosDiv[filhosDiv.length - 1] || null;
     }
     if (!headerDiv) {
