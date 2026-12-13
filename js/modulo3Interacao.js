@@ -1167,10 +1167,15 @@ document.addEventListener('DOMContentLoaded', () => {
     const questoesConcluidas = new Set();
 
     function salvarQuestoesNoLocalStorage() {
-        localStorage.setItem(CHAVE_STORAGE_QUESTOES, JSON.stringify(Array.from(questoesConcluidas)));
+        const lista = Array.from(questoesConcluidas);
+        localStorage.setItem(CHAVE_STORAGE_QUESTOES, JSON.stringify(lista));
+        if (window.RaizFirebase && typeof window.RaizFirebase.salvarQuestoesModulo === 'function') {
+            window.RaizFirebase.salvarQuestoesModulo('modulo3', lista, QUESTOES_MODULO3.length);
+        }
     }
 
     function carregarQuestoesDoLocalStorage() {
+        questoesConcluidas.clear();
         try {
             const salvo = JSON.parse(localStorage.getItem(CHAVE_STORAGE_QUESTOES));
             if (Array.isArray(salvo)) {
@@ -1587,4 +1592,10 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     renderizarQuestaoAtual();
+
+    window.addEventListener('raiz-progresso-atualizado', (ev) => {
+        if (ev && ev.detail && ev.detail.origem === 'local') return;
+        carregarQuestoesDoLocalStorage();
+        renderizarQuestaoAtual();
+    });
 });

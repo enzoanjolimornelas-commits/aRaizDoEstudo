@@ -313,8 +313,15 @@ document.addEventListener("DOMContentLoaded", () => {
             headerDiv.className = 'header-direita';
             headerElement.appendChild(headerDiv);
         }
-        headerDiv.innerHTML = '';
-        headerDiv.appendChild(seletorDaltonismo);
+        headerDiv.classList.add('header-controles-direita');
+        const seletorAntigo = headerDiv.querySelector('#seletor-daltonismo');
+        if (seletorAntigo) seletorAntigo.remove();
+        const authExistente = headerDiv.querySelector('#firebase-auth-container');
+        if (authExistente) {
+            headerDiv.insertBefore(seletorDaltonismo, authExistente);
+        } else {
+            headerDiv.appendChild(seletorDaltonismo);
+        }
     }
 
     function configurarTecladoVirtual() {
@@ -529,6 +536,9 @@ document.addEventListener("DOMContentLoaded", () => {
         const atualMax = obterNivelMaximoNormal();
         if (nivel > atualMax) {
             localStorage.setItem(CHAVE_CHECKPOINT_NORMAL, String(nivel));
+            if (window.RaizFirebase && typeof window.RaizFirebase.salvarVelocidade === 'function') {
+                window.RaizFirebase.salvarVelocidade({ nivelMaxNormal: nivel });
+            }
         }
     }
 
@@ -543,6 +553,19 @@ document.addEventListener("DOMContentLoaded", () => {
             if (recorde) {
                 recorde.textContent = `Recorde: ${save}`;
                 recorde.style.display = 'block';
+            }
+            if (window.RaizFirebase && typeof window.RaizFirebase.salvarVelocidade === 'function') {
+                if (normalMode) {
+                    window.RaizFirebase.salvarVelocidade({
+                        saveNormal: nivel,
+                        nivelMaxNormal: Math.max(nivel, obterNivelMaximoNormal())
+                    });
+                } else {
+                    window.RaizFirebase.salvarVelocidade({ saveDificil: nivel });
+                }
+            }
+            if (typeof atualizarBadgesRecordeDificuldade === 'function') {
+                atualizarBadgesRecordeDificuldade();
             }
         }
     }
@@ -1229,10 +1252,42 @@ document.addEventListener("DOMContentLoaded", () => {
     const pD = document.createElement("p");
     pD.textContent = 'Menos tempo e apenas uma vida';
 
+    const badgeRecNormal = document.createElement("span");
+    badgeRecNormal.className = "recorde-modo-badge";
+    badgeRecNormal.id = "recorde-card-normal";
+    badgeRecNormal.style.display = "none";
+
+    const badgeRecDificil = document.createElement("span");
+    badgeRecDificil.className = "recorde-modo-badge";
+    badgeRecDificil.id = "recorde-card-dificil";
+    badgeRecDificil.style.display = "none";
+
+    function atualizarBadgesRecordeDificuldade() {
+        const recNormal = Number(localStorage.getItem("saveNormal")) || 0;
+        const recDificil = Number(localStorage.getItem("saveDificil")) || 0;
+
+        if (recNormal > 1) {
+            badgeRecNormal.textContent = `Seu Recorde: Nível ${recNormal}`;
+            badgeRecNormal.style.display = "inline-flex";
+        } else {
+            badgeRecNormal.style.display = "none";
+        }
+
+        if (recDificil > 1) {
+            badgeRecDificil.textContent = `Seu Recorde: Nível ${recDificil}`;
+            badgeRecDificil.style.display = "inline-flex";
+        } else {
+            badgeRecDificil.style.display = "none";
+        }
+    }
+
     normal.appendChild(h2F);
     normal.appendChild(pF);
+    normal.appendChild(badgeRecNormal);
     dificil.appendChild(h2D);
     dificil.appendChild(pD);
+    dificil.appendChild(badgeRecDificil);
+    atualizarBadgesRecordeDificuldade();
 
     containerOpcoes.appendChild(normal);
     containerOpcoes.appendChild(dificil);
@@ -1369,6 +1424,16 @@ document.addEventListener("DOMContentLoaded", () => {
         gerarNovaQuestao();
         if (resposta && !window.matchMedia("(max-width: 768px)").matches) {
             resposta.focus();
+        }
+    });
+
+    window.addEventListener('raiz-progresso-atualizado', () => {
+        atualizarBadgesRecordeDificuldade();
+        if (jogoAtivo) {
+            carregarRecorde();
+        }
+        if (overlayCheckpoints.style.display === 'flex') {
+            abrirSelecaoCheckpointsNormal();
         }
     });
 });

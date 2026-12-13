@@ -12,6 +12,11 @@ document.addEventListener('DOMContentLoaded', () => {
     const navAbas = document.querySelector('.modulo-abas');
 
     let barraProgressoTeoriaFill = null;
+    let seloModuloConcluido = null;
+
+    const nomeArquivoModulo = window.location.pathname.split('/').pop() || 'modulo';
+    const matchModuloId = nomeArquivoModulo.match(/(modulo\d+)/i);
+    const moduloAtualId = matchModuloId ? matchModuloId[1].toLowerCase() : null;
 
     if (navAbas) {
         const topoDuo = document.createElement('div');
@@ -21,10 +26,26 @@ document.addEventListener('DOMContentLoaded', () => {
             <div class="duo-progresso-trilha" aria-hidden="true">
                 <div class="duo-progresso-preenchimento" id="duo-progresso-fill"></div>
             </div>
+            <span class="badge-modulo-concluido-pagina" id="badge-modulo-concluido-pagina" style="display: none;">✓ Módulo Concluído</span>
         `;
         navAbas.parentNode.insertBefore(topoDuo, navAbas);
         barraProgressoTeoriaFill = topoDuo.querySelector('#duo-progresso-fill');
+        seloModuloConcluido = topoDuo.querySelector('#badge-modulo-concluido-pagina');
     }
+
+    function atualizarSeloModuloConcluido() {
+        if (!seloModuloConcluido || !moduloAtualId) return;
+        let concluido = false;
+        try {
+            const salvo = JSON.parse(localStorage.getItem(`${moduloAtualId}_questoes_concluidas`));
+            concluido = Array.isArray(salvo) && salvo.length >= 20;
+        } catch (_) {
+            concluido = false;
+        }
+        seloModuloConcluido.style.display = concluido ? 'inline-flex' : 'none';
+    }
+
+    atualizarSeloModuloConcluido();
 
     function atualizarBarraTopo(percentual) {
         if (barraProgressoTeoriaFill) {
@@ -100,16 +121,25 @@ document.addEventListener('DOMContentLoaded', () => {
     const paginas = Array.from(document.querySelectorAll('.pagina'));
     let paginaAtual = 0;
 
-    const chaveProgresso = 'progresso_' + (window.location.pathname.split('/').pop() || 'modulo');
+    const chaveProgresso = 'progresso_' + nomeArquivoModulo;
 
     function salvarNoLocalStorage() {
         localStorage.setItem(chaveProgresso, JSON.stringify(paginaAtual));
+        if (moduloAtualId && window.RaizFirebase && typeof window.RaizFirebase.salvarPaginaTeoriaModulo === 'function') {
+            window.RaizFirebase.salvarPaginaTeoriaModulo(moduloAtualId, paginaAtual);
+        }
     }
 
     function carregarDoLocalStorage() {
-        const salvo = JSON.parse(localStorage.getItem(chaveProgresso));
-        if (salvo !== null && !isNaN(salvo) && salvo >= 0 && salvo < paginas.length) {
-            paginaAtual = Number(salvo);
+        try {
+            const salvo = JSON.parse(localStorage.getItem(chaveProgresso));
+            if (salvo !== null && !isNaN(salvo) && salvo >= 0 && salvo < paginas.length) {
+                paginaAtual = Number(salvo);
+            } else {
+                paginaAtual = 0;
+            }
+        } catch (_) {
+            paginaAtual = 0;
         }
     }
 
@@ -144,6 +174,15 @@ document.addEventListener('DOMContentLoaded', () => {
     if (paginas.length > 0) {
         atualizarPagina();
     }
+
+    window.addEventListener('raiz-progresso-atualizado', (ev) => {
+        atualizarSeloModuloConcluido();
+        if (ev && ev.detail && ev.detail.origem === 'local') return;
+        carregarDoLocalStorage();
+        if (paginas.length > 0) {
+            atualizarPagina();
+        }
+    });
 
     if (btnVoltar) {
         btnVoltar.addEventListener('click', () => {

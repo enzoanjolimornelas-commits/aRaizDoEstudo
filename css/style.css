@@ -2468,3 +2468,569 @@ footer > p > a {
         display: none;
     }
 }
+
+/* ============================================================
+   FIREBASE AUTH + PROGRESSO NA ÁRVORE + MÓDULO CONCLUÍDO
+   ============================================================ */
+
+.header-controles-direita {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 0.65rem;
+    flex-wrap: wrap;
+}
+
+.firebase-auth-container {
+    display: inline-flex;
+    align-items: center;
+}
+
+.auth-status-carregando {
+    color: #DAD7CD;
+    font-size: 0.85rem;
+    font-weight: 600;
+    padding: 0.45rem 0.75rem;
+    border-radius: 8px;
+    background-color: rgba(52, 78, 65, 0.7);
+}
+
+.btn-auth-google {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    background-color: #FFFFFF;
+    color: #2B2B2B;
+    border: 2px solid #DAD7CD;
+    border-radius: 8px;
+    padding: 0.52rem 0.9rem;
+    font-size: 0.88rem;
+    font-weight: 700;
+    line-height: 1.1;
+    box-shadow: 0 3px 8px rgba(0, 0, 0, 0.18);
+    white-space: nowrap;
+}
+
+.btn-auth-google:hover {
+    background-color: #F5F5DC;
+    box-shadow: 0 0 0 3px #A3B18A, 0 4px 10px rgba(0, 0, 0, 0.25);
+    transform: translateY(-1px);
+}
+
+.icone-google-svg {
+    width: 18px;
+    height: 18px;
+    flex-shrink: 0;
+}
+
+.usuario-auth-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    background-color: #344E41;
+    color: #F5F5DC;
+    border: 2px solid #A3B18A;
+    border-radius: 999px;
+    padding: 0.25rem 0.35rem 0.25rem 0.3rem;
+    box-shadow: 0 3px 8px rgba(0, 0, 0, 0.2);
+}
+
+.auth-avatar {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid #DAD7CD;
+    flex-shrink: 0;
+}
+
+.auth-avatar-inicial {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background-color: #588157;
+    color: #F5F5DC;
+    font-size: 0.85rem;
+    font-weight: 700;
+}
+
+.auth-nome-usuario {
+    font-size: 0.86rem;
+    font-weight: 700;
+    color: #F5F5DC;
+    max-width: 115px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.auth-sync-indicador {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    flex-shrink: 0;
+}
+
+.auth-sync-indicador.salvo {
+    background-color: #80ED99;
+    box-shadow: 0 0 6px rgba(128, 237, 153, 0.8);
+}
+
+.auth-sync-indicador.sincronizando {
+    background-color: #FFD166;
+    animation: pulsoSyncFirebase 1s infinite ease-in-out;
+}
+
+@keyframes pulsoSyncFirebase {
+    0%, 100% { opacity: 0.4; transform: scale(0.85); }
+    50% { opacity: 1; transform: scale(1.2); }
+}
+
+.btn-auth-sair {
+    background-color: #DAD7CD;
+    color: #344E41;
+    border: none;
+    border-radius: 999px;
+    padding: 0.28rem 0.72rem;
+    font-size: 0.78rem;
+    font-weight: 700;
+    box-shadow: none;
+}
+
+.btn-auth-sair:hover {
+    background-color: #F5F5DC;
+    box-shadow: none;
+    transform: none;
+}
+
+.toast-firebase-auth {
+    position: fixed;
+    right: 1.25rem;
+    bottom: 1.25rem;
+    z-index: 2500;
+    background-color: #344E41;
+    color: #F5F5DC;
+    border: 2px solid #A3B18A;
+    border-radius: 12px;
+    padding: 0.75rem 1.1rem;
+    font-size: 0.92rem;
+    font-weight: 600;
+    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.28);
+    max-width: min(360px, calc(100vw - 2rem));
+    opacity: 0;
+    transform: translateY(18px);
+    pointer-events: none;
+    transition: opacity 0.25s ease, transform 0.25s ease;
+}
+
+.toast-firebase-auth.mostrar {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.toast-firebase-auth.toast-sucesso {
+    background-color: #2D6A4F;
+    border-color: #95D5B2;
+}
+
+.toast-firebase-auth.toast-erro {
+    background-color: #7F1D1D;
+    border-color: #FCA5A5;
+}
+
+/* Painel de Porcentagem na Árvore */
+.progresso-arvore-card {
+    width: min(640px, 92vw);
+    background: linear-gradient(180deg, #3E2723 0%, #344E41 100%);
+    color: #F5F5DC;
+    border: 3px solid #588157;
+    border-radius: 16px;
+    padding: 1rem 1.35rem;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+    text-align: left;
+}
+
+.progresso-arvore-topo {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.75rem;
+}
+
+.progresso-arvore-titulo {
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: #F5F5DC;
+    letter-spacing: 0.3px;
+}
+
+.progresso-arvore-percentual {
+    font-size: 1.55rem;
+    font-weight: 700;
+    color: #B7E4C7;
+    line-height: 1;
+}
+
+.progresso-arvore-trilha {
+    width: 100%;
+    height: 15px;
+    background-color: rgba(218, 215, 205, 0.22);
+    border: 1.5px solid rgba(163, 177, 138, 0.75);
+    border-radius: 999px;
+    overflow: hidden;
+}
+
+.progresso-arvore-barra {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, #588157 0%, #80ED99 100%);
+    border-radius: 999px;
+    transition: width 0.45s ease;
+}
+
+.progresso-arvore-rodape {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 0.35rem 1rem;
+    font-size: 0.85rem;
+}
+
+.progresso-arvore-detalhes {
+    color: #DAD7CD;
+    font-weight: 600;
+}
+
+.progresso-arvore-status {
+    color: #A3B18A;
+    font-size: 0.8rem;
+}
+
+.progresso-arvore-status.sincronizado {
+    color: #B7E4C7;
+    font-weight: 600;
+}
+
+/* Selo "Módulo Concluído" nos nós da árvore */
+.no-raiz.modulo-concluido .circulo-modulo {
+    background-color: #E9F5DB;
+    border-color: #2D6A4F;
+    color: #1B4332;
+    box-shadow: 0 0 0 3px rgba(128, 237, 153, 0.65), 0 7px 16px rgba(0, 0, 0, 0.4);
+}
+
+.selo-check-circulo {
+    position: absolute;
+    top: -5px;
+    right: -6px;
+    width: clamp(22px, 3vw, 28px);
+    height: clamp(22px, 3vw, 28px);
+    border-radius: 50%;
+    background-color: #2D6A4F;
+    color: #FFFFFF;
+    border: 2.5px solid #F5F5DC;
+    box-shadow: 0 3px 8px rgba(0, 0, 0, 0.35);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    pointer-events: none;
+}
+
+.selo-check-circulo svg {
+    width: 68%;
+    height: 68%;
+    fill: currentColor;
+}
+
+.badge-modulo-concluido {
+    margin-top: 3px;
+    background-color: #2D6A4F;
+    color: #FFFFFF;
+    border: 1.5px solid #B7E4C7;
+    border-radius: 999px;
+    padding: 0.12rem 0.55rem;
+    font-size: 0.68rem;
+    font-weight: 700;
+    white-space: nowrap;
+    box-shadow: 0 3px 7px rgba(0, 0, 0, 0.35);
+    pointer-events: none;
+}
+
+.status-modulo-arvore {
+    font-size: 0.78rem;
+    font-weight: 700;
+    padding: 0.22rem 0.5rem;
+    border-radius: 6px;
+    background-color: rgba(255, 255, 255, 0.1);
+    color: #DAD7CD;
+    text-align: center;
+}
+
+.status-modulo-arvore.em-andamento {
+    background-color: rgba(163, 177, 138, 0.25);
+    color: #E9F5DB;
+}
+
+.status-modulo-arvore.concluido {
+    background-color: #2D6A4F;
+    color: #FFFFFF;
+    border: 1px solid #95D5B2;
+}
+
+/* Selo "Módulo Concluído" dentro das páginas de módulo */
+.badge-modulo-concluido-pagina {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    background-color: #2D6A4F;
+    color: #FFFFFF;
+    border: 2px solid #95D5B2;
+    border-radius: 999px;
+    padding: 0.28rem 0.75rem;
+    font-size: 0.8rem;
+    font-weight: 700;
+    white-space: nowrap;
+    flex-shrink: 0;
+}
+
+/* Recorde exibido nos cards de dificuldade do Seja Rápido */
+.recorde-modo-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: 0.35rem;
+    padding: 0.22rem 0.7rem;
+    border-radius: 999px;
+    background-color: rgba(245, 245, 220, 0.18);
+    border: 1.5px solid #DAD7CD;
+    color: #F5F5DC;
+    font-size: 0.85rem;
+    font-weight: 700;
+}
+
+/* Compatibilidade com modos de daltonismo e alto contraste */
+body.modo-daltonico .btn-auth-google {
+    background-color: var(--dal-input-bg) !important;
+    color: var(--dal-input-texto) !important;
+    border-color: var(--dal-input-borda) !important;
+}
+
+body.modo-daltonico .usuario-auth-pill {
+    background-color: var(--dal-painel-escuro-bg) !important;
+    color: var(--dal-painel-escuro-texto) !important;
+    border-color: var(--dal-painel-escuro-borda) !important;
+}
+
+body.modo-daltonico .auth-nome-usuario {
+    color: var(--dal-painel-escuro-texto) !important;
+}
+
+body.modo-daltonico .btn-auth-sair {
+    background-color: var(--dal-input-bg) !important;
+    color: var(--dal-input-texto) !important;
+}
+
+body.modo-daltonico .progresso-arvore-card {
+    background: var(--dal-painel-escuro-bg) !important;
+    border-color: var(--dal-painel-escuro-borda) !important;
+    color: var(--dal-painel-escuro-texto) !important;
+}
+
+body.modo-daltonico .progresso-arvore-titulo,
+body.modo-daltonico .progresso-arvore-detalhes {
+    color: var(--dal-painel-escuro-texto) !important;
+}
+
+body.modo-daltonico .progresso-arvore-percentual,
+body.modo-daltonico .progresso-arvore-status {
+    color: var(--dal-painel-escuro-destaque) !important;
+}
+
+body.modo-daltonico .progresso-arvore-barra {
+    background: var(--dal-badge-acao-bg) !important;
+}
+
+body.modo-daltonico .selo-check-circulo,
+body.modo-daltonico .badge-modulo-concluido,
+body.modo-daltonico .status-modulo-arvore.concluido,
+body.modo-daltonico .badge-modulo-concluido-pagina {
+    background-color: var(--dal-badge-acao-bg) !important;
+    color: var(--dal-badge-acao-texto) !important;
+    border-color: var(--dal-painel-escuro-destaque) !important;
+}
+
+body.modo-daltonico .no-raiz.modulo-concluido .circulo-modulo {
+    border-color: var(--dal-badge-acao-bg) !important;
+    box-shadow: 0 0 0 3px var(--dal-painel-escuro-destaque), 0 7px 16px rgba(0, 0, 0, 0.4) !important;
+}
+
+@media (max-width: 768px) {
+    body:not(.pagina-velocidade) header {
+        flex-direction: column;
+        align-items: stretch;
+        justify-content: center;
+        padding: 0.75rem 0.9rem 0.85rem;
+        gap: 0.6rem;
+    }
+
+    body:not(.pagina-velocidade) header .logo {
+        order: 1;
+        width: 100%;
+        text-align: center;
+    }
+
+    body:not(.pagina-velocidade) header .logo h1 {
+        font-size: 1.35rem;
+        text-align: center;
+        line-height: 1.2;
+    }
+
+    body:not(.pagina-velocidade) header .header-controles-direita {
+        order: 2;
+        width: 100%;
+        display: flex;
+        flex-wrap: nowrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.5rem;
+    }
+
+    body:not(.pagina-velocidade) header #seletor-daltonismo {
+        flex: 1 1 0;
+        min-width: 0;
+        width: 100%;
+        max-width: none;
+        height: 38px;
+        padding: 0 0.55rem;
+        font-size: 0.82rem;
+        text-overflow: ellipsis;
+    }
+
+    body:not(.pagina-velocidade) header #pesquisar {
+        order: 3;
+        width: 100%;
+        max-width: 100%;
+        height: 38px;
+        padding: 0 0.95rem;
+        font-size: 0.88rem;
+    }
+
+    .header-controles-direita {
+        gap: 0.45rem;
+    }
+
+    .firebase-auth-container {
+        flex: 0 0 auto;
+    }
+
+    .auth-status-carregando {
+        height: 38px;
+        display: inline-flex;
+        align-items: center;
+        padding: 0 0.65rem;
+        font-size: 0.78rem;
+    }
+
+    .btn-auth-google {
+        height: 38px;
+        padding: 0 0.7rem;
+        font-size: 0.8rem;
+        gap: 0.38rem;
+    }
+
+    .icone-google-svg {
+        width: 16px;
+        height: 16px;
+    }
+
+    .usuario-auth-pill {
+        height: 38px;
+        gap: 0.38rem;
+        padding: 0 0.32rem 0 0.28rem;
+    }
+
+    .auth-avatar {
+        width: 24px;
+        height: 24px;
+    }
+
+    .auth-nome-usuario {
+        max-width: 78px;
+        font-size: 0.8rem;
+    }
+
+    .btn-auth-sair {
+        padding: 0.24rem 0.55rem;
+        font-size: 0.74rem;
+    }
+
+    .progresso-arvore-card {
+        width: 94vw;
+        padding: 0.8rem 1rem;
+    }
+
+    .progresso-arvore-percentual {
+        font-size: 1.3rem;
+    }
+
+    .badge-modulo-concluido {
+        font-size: 0.62rem;
+        padding: 0.1rem 0.45rem;
+    }
+
+    .badge-modulo-concluido-pagina {
+        font-size: 0.72rem;
+        padding: 0.2rem 0.55rem;
+    }
+
+    body.pagina-velocidade header {
+        grid-template-columns: auto 1fr;
+        grid-template-areas:
+            "esq logo"
+            "dir dir";
+        padding: 0.55rem 0.8rem;
+        gap: 0.5rem;
+    }
+
+    body.pagina-velocidade .header-direita {
+        width: 100%;
+        justify-content: space-between;
+        flex-wrap: nowrap;
+        gap: 0.5rem;
+    }
+
+    body.pagina-velocidade #seletor-daltonismo {
+        flex: 1 1 0;
+        min-width: 0;
+        max-width: none;
+        height: 36px;
+        padding: 0 0.5rem;
+        font-size: 0.8rem;
+    }
+
+    body.pagina-velocidade .btn-auth-google,
+    body.pagina-velocidade .usuario-auth-pill {
+        height: 36px;
+    }
+}
+
+@media (max-width: 390px) {
+    body:not(.pagina-velocidade) header .logo h1 {
+        font-size: 1.2rem;
+    }
+
+    .btn-auth-google {
+        padding: 0 0.55rem;
+        font-size: 0.74rem;
+        gap: 0.3rem;
+    }
+
+    .auth-nome-usuario {
+        max-width: 58px;
+    }
+}
