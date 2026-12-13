@@ -26,7 +26,10 @@ document.addEventListener('DOMContentLoaded', () => {
             <div class="duo-progresso-trilha" aria-hidden="true">
                 <div class="duo-progresso-preenchimento" id="duo-progresso-fill"></div>
             </div>
-            <span class="badge-modulo-concluido-pagina" id="badge-modulo-concluido-pagina" style="display: none;">✓ Módulo Concluído</span>
+            <span class="badge-modulo-concluido-pagina" id="badge-modulo-concluido-pagina" title="Módulo Concluído" style="display: none;">
+                <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
+                <span class="sr-only">Módulo Concluído</span>
+            </span>
         `;
         navAbas.parentNode.insertBefore(topoDuo, navAbas);
         barraProgressoTeoriaFill = topoDuo.querySelector('#duo-progresso-fill');

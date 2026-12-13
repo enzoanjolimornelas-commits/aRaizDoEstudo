@@ -291,9 +291,8 @@ document.addEventListener('DOMContentLoaded', () => {
                     if (!seloCheck) {
                         seloCheck = document.createElement('span');
                         seloCheck.className = 'selo-check-circulo';
-                        seloCheck.setAttribute('aria-label', 'Módulo Concluído');
                         seloCheck.setAttribute('title', 'Módulo Concluído');
-                        seloCheck.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>';
+                        seloCheck.innerHTML = '<svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg><span class="sr-only">Módulo Concluído</span>';
                         wrapper.appendChild(seloCheck);
                     }
                 } else if (seloCheck) {
@@ -301,16 +300,9 @@ document.addEventListener('DOMContentLoaded', () => {
                 }
             }
 
-            let badgeNo = no.querySelector('.badge-modulo-concluido');
-            if (dadosMod.concluido) {
-                if (!badgeNo) {
-                    badgeNo = document.createElement('span');
-                    badgeNo.className = 'badge-modulo-concluido';
-                    badgeNo.textContent = '✓ Módulo Concluído';
-                    no.appendChild(badgeNo);
-                }
-            } else if (badgeNo) {
-                badgeNo.remove();
+            const badgeNoAntigo = no.querySelector('.badge-modulo-concluido');
+            if (badgeNoAntigo) {
+                badgeNoAntigo.remove();
             }
 
             if (rotulo) {
@@ -326,7 +318,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 }
                 if (dadosMod.concluido) {
                     statusEl.className = 'status-modulo-arvore concluido';
-                    statusEl.textContent = '✓ Módulo Concluído';
+                    statusEl.innerHTML = `${dadosMod.concluidas} / ${dadosMod.total} questões (100%)<span class="sr-only"> — Módulo Concluído</span>`;
                 } else if (dadosMod.concluidas > 0) {
                     statusEl.className = 'status-modulo-arvore em-andamento';
                     statusEl.textContent = `${dadosMod.concluidas} / ${dadosMod.total} questões (${dadosMod.percentual}%)`;
