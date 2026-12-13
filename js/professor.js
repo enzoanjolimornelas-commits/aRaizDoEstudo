@@ -10,7 +10,8 @@ document.addEventListener('DOMContentLoaded', () => {
         '8. Álgebra e Equações',
         '9. Equações do 2º Grau',
         '10. Geometria Plana',
-        '11. Funções I'
+        '11. Funções I',
+        '12. Porcentagem'
     ];
     const TOTAL_MODULOS_PROF = NOMES_MODULOS.length;
     const TOTAL_QUESTOES_PROF = TOTAL_MODULOS_PROF * 20;

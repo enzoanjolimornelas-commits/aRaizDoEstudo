@@ -32,7 +32,7 @@ const firebaseConfig = {
     measurementId: "G-D9SY1DLZHB"
 };
 
-const TOTAL_MODULOS_ARVORE = 11;
+const TOTAL_MODULOS_ARVORE = 12;
 const TOTAL_QUESTOES_POR_MODULO = 20;
 const TOTAL_QUESTOES_ARVORE = TOTAL_MODULOS_ARVORE * TOTAL_QUESTOES_POR_MODULO;
 const CHAVE_ULTIMO_UID = 'raiz_firebase_last_uid';

@@ -198,7 +198,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 icone: '½ 0,5',
                 titulo: 'Módulo 5: Frações e Decimais',
                 resumo: 'Frações equivalentes, numerador, denominador e vírgula',
-                palavras: 'modulo 5 m5 fracoes fracao numeros decimais decimal partes virgula equivalentes numerador denominador simplificacao metade porcentagem',
+                palavras: 'modulo 5 m5 fracoes fracao numeros decimais decimal partes virgula equivalentes numerador denominador simplificacao metade',
                 teoriaUrl: `${prefixoRaiz}modulos/modulo5.html`,
                 exerciciosUrl: `${prefixoRaiz}modulos/modulo5.html?etapa=exercicios`,
                 seletorNo: '.no-raiz-5'
@@ -268,6 +268,17 @@ document.addEventListener('DOMContentLoaded', () => {
                 teoriaUrl: `${prefixoRaiz}modulos/modulo11.html`,
                 exerciciosUrl: `${prefixoRaiz}modulos/modulo11.html?etapa=exercicios`,
                 seletorNo: '.no-raiz-11'
+            },
+            {
+                id: 'modulo12',
+                numero: 12,
+                icone: '%',
+                titulo: 'Módulo 12: Porcentagem',
+                resumo: 'Partes de 100, cálculo percentual, descontos, acréscimos e taxas sucessivas',
+                palavras: 'modulo 12 m12 porcentagem porcento por cento % partes de 100 malha desconto descontos acrescimo aumento juros promocao taxa percentual sucessivos',
+                teoriaUrl: `${prefixoRaiz}modulos/modulo12.html`,
+                exerciciosUrl: `${prefixoRaiz}modulos/modulo12.html?etapa=exercicios`,
+                seletorNo: '.no-raiz-12'
             },
             {
                 id: 'velocidade',
@@ -406,7 +417,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
                 const sugestoesBox = document.createElement('div');
                 sugestoesBox.className = 'pesquisa-sugestoes';
-                ['Frações', 'Bhaskara', 'Funções', 'Geometria', 'Seja Rápido'].forEach((sug) => {
+                ['Porcentagem', 'Funções', 'Bhaskara', 'Geometria', 'Seja Rápido'].forEach((sug) => {
                     const chip = document.createElement('button');
                     chip.type = 'button';
                     chip.className = 'pesquisa-sugestao-chip';
@@ -555,7 +566,7 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
-    const TOTAL_MODULOS_ARVORE = 11;
+    const TOTAL_MODULOS_ARVORE = 12;
     const TOTAL_QUESTOES_MODULO = 20;
 
     function obterResumoProgressoArvore() {
@@ -634,7 +645,7 @@ document.addEventListener('DOMContentLoaded', () => {
                     <div class="progresso-arvore-barra" id="arvore-progresso-barra" style="width: 0%;"></div>
                 </div>
                 <div class="progresso-arvore-rodape">
-                    <span class="progresso-arvore-detalhes" id="arvore-progresso-detalhes">0 de 11 módulos concluídos • 0 de 220 questões</span>
+                    <span class="progresso-arvore-detalhes" id="arvore-progresso-detalhes">0 de 12 módulos concluídos • 0 de 240 questões</span>
                     <span class="progresso-arvore-status" id="arvore-progresso-status">Entre com Google para salvar seu progresso na nuvem</span>
                 </div>
             `;

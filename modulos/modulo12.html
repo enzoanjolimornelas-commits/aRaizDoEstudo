@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Módulo 12: Porcentagem - A √Raiz do Estudo</title>
+    <link rel="stylesheet" href="../css/style.css?v=5">
+    <link rel="stylesheet" href="../css/modulos.css">
+    <link rel="stylesheet" href="../css/modulo2.css">
+    <link rel="stylesheet" href="../css/modulo12.css">
+    <script src="../js/script.js" defer></script>
+    <script type="module" src="../js/firebase-progress.js"></script>
+    <script src="../js/modulos.js" defer></script>
+    <script src="../js/modulo12Interacao.js" defer></script>
+</head>
+<body class="pagina-modulo">
+    <header>
+        <input type="search" placeholder="Pesquisar ramos, folhas ou raízes..." id="pesquisar">
+        <a href="../index.html" class="logo">
+            <h1>A √Raiz do Estudo</h1>
+        </a>
+        <div></div>
+    </header>
+
+    <main class="modulo-main">
+        <div class="modulo-quadro" data-paginas="7">
+            <nav class="modulo-abas" role="tablist" aria-label="Etapas do Módulo 12">
+                <button type="button" class="aba-btn ativa" id="aba-btn-teoria" role="tab" aria-selected="true" aria-controls="painel-teoria">
+                    Teoria
+                </button>
+                <button type="button" class="aba-btn" id="aba-btn-exercicios" role="tab" aria-selected="false" aria-controls="painel-exercicios">
+                    Exercícios
+                </button>
+            </nav>
+
+            <div id="painel-teoria" class="painel-aba ativo" role="tabpanel" aria-labelledby="aba-btn-teoria">
+                <div class="modulo-conteudo">
+                    <!-- PÁGINA 1: PORCENTAGEM = PARTES DE 100 (MALHA 10x10 INTERATIVA) -->
+                    <section class="pagina ativa">
+                        <div class="teoria teoria-vertical">
+                            <div class="pascalina-cabecalho" style="align-self: center;">
+                                <h2>O que é Porcentagem (%)? Partes de 100!</h2>
+                                <p>A palavra <strong>porcentagem</strong> vem de <em>"por cento"</em>: significa dividir um todo qualquer em <strong>100 partes iguais</strong> e observar quantas dessas partes estamos pegando. O símbolo <strong>%</strong> indica diretamente <strong>"em cada 100"</strong>!</p>
+                            </div>
+
+                            <div class="pct12-dupla">
+                                <div class="pct12-card">
+                                    <h3>Malha de 100 Partes (clique nos quadradinhos!)</h3>
+                                    <div class="pct12-pills" id="seletor-malha-rapida"></div>
+                                    <div class="pct12-controle-linha">
+                                        <button type="button" class="btn-pct12-passo" id="btn-malha-menos10" aria-label="Diminuir 10 partes">-10</button>
+                                        <button type="button" class="btn-pct12-fixo" id="btn-malha-menos1" aria-label="Diminuir 1 parte">-</button>
+                                        <strong id="visor-malha-teoria">35%</strong>
+                                        <button type="button" class="btn-pct12-fixo" id="btn-malha-mais1" aria-label="Aumentar 1 parte">+</button>
+                                        <button type="button" class="btn-pct12-passo" id="btn-malha-mais10" aria-label="Aumentar 10 partes">+10</button>
+                                    </div>
+                                    <div class="pct12-malha-wrap">
+                                        <div class="pct12-malha-100" id="malha-100-teoria" role="group" aria-label="Malha interativa com 100 quadradinhos"></div>
+                                    </div>
+                                    <div class="pct12-box-interno" id="resumo-malha-teoria"></div>
+                                </div>
+
+                                <div class="pct12-card">
+                                    <h3>Atalhos Diretos na Escala de 100</h3>
+                                    <p>Como você já conhece frações e decimais do Módulo 5, repare como certas fatias de 100 permitem calcular de cabeça na hora:</p>
+                                    <div class="pct12-box-interno">
+                                        <p><strong>100% (100 de 100):</strong> o <strong>todo inteiro</strong> (× 1).</p>
+                                        <p><strong>50% (50 de 100):</strong> cabe 2 vezes em 100 → basta <strong>dividir por 2</strong> (metade).</p>
+                                        <p><strong>25% (25 de 100):</strong> cabe 4 vezes em 100 → basta <strong>dividir por 4</strong>.</p>
+                                        <p><strong>20% (20 de 100):</strong> cabe 5 vezes em 100 → basta <strong>dividir por 5</strong>.</p>
+                                        <p><strong>10% (10 de 100):</strong> cabe 10 vezes em 100 → basta <strong>dividir por 10</strong>.</p>
+                                        <p><strong>1% (1 de 100):</strong> 1 única parte → basta <strong>dividir por 100</strong>.</p>
+                                    </div>
+                                    <p class="pct12-selo-final">Pintadas + Restantes = 100% (o todo completo!)</p>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- PÁGINA 2: CALCULANDO p% DE UM VALOR -->
+                    <section class="pagina">
+                        <div class="teoria teoria-vertical">
+                            <div class="pascalina-cabecalho" style="align-self: center;">
+                                <h2>Calculando p% de um Valor: Regra Geral e Blocos Mentais</h2>
+                                <p>Se um valor total representa as <strong>100 partes (100%)</strong>, descobrir <strong>1%</strong> é achar o tamanho de <strong>1 parte</strong> (dividindo por 100) e depois multiplicar pela quantidade <strong>p</strong> de partes desejadas!</p>
+                            </div>
+
+                            <div class="pct12-dupla">
+                                <div class="pct12-card">
+                                    <h3>1. Três Caminhos equivalentes</h3>
+                                    <div class="pct12-box-interno">
+                                        <p><strong>Exemplo: Quanto é 35% de 200?</strong></p>
+                                        <p><strong>• Por blocos de 100:</strong> 35% pega <strong>35 a cada 100</strong>. Como 200 tem <strong>2 blocos de 100</strong>, pegamos <span class="mono-p">35 + 35 = 70</span>.</p>
+                                        <p><strong>• Regra direta:</strong> multiplique e divida por 100:<br><span class="mono-p"><span class="frac-p"><span>35 × 200</span><span>100</span></span> = <span class="frac-p"><span>7000</span><span>100</span></span> = 70</span>.</p>
+                                        <p><strong>• Pelo fator decimal:</strong> <span class="mono-p">0,35 × 200 = 70</span>.</p>
+                                    </div>
+                                    <p class="pct12-selo-final">p% de V = (p × V) ÷ 100</p>
+                                </div>
+
+                                <div class="pct12-card">
+                                    <h3>2. Monte de Cabeça com 10%, 5% e 1%</h3>
+                                    <p>Escolha um valor e uma taxa para ver como decompor sem calculadora:</p>
+                                    <div class="pct12-pills" id="seletor-valor-mental"></div>
+                                    <div class="pct12-pills" id="seletor-taxa-mental"></div>
+                                    <div class="pct12-svg-palco" id="palco-barra-mental-svg"></div>
+                                    <div class="pct12-box-interno" id="texto-mental-teoria"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- PÁGINA 3: DESCOBRINDO A TAXA % E DESCOBRINDO O TODO (100%) -->
+                    <section class="pagina">
+                        <div class="teoria teoria-vertical">
+                            <div class="pascalina-cabecalho" style="align-self: center;">
+                                <h2>Quantos % uma Parte Representa? E como Achar o Todo (100%)?</h2>
+                                <p>Nem sempre queremos calcular uma fatia: às vezes já temos a parte e o total (e queremos a <strong>taxa %</strong>), ou conhecemos uma porcentagem e queremos descobrir o <strong>total original (100%)</strong>!</p>
+                            </div>
+
+                            <div class="pct12-dupla">
+                                <div class="pct12-card">
+                                    <h3>Caso A: Achar a Taxa % e Achar o 100%</h3>
+                                    <div class="pct12-box-interno">
+                                        <p><strong>1. Achar quantos % uma parte vale do todo:</strong><br>Leve a comparação para a base 100 fazendo <span class="mono-p">(Parte ÷ Todo) × 100</span>.<br><em>Ex.:</em> 15 acertos em 20 questões → <span class="mono-p">(15 ÷ 20) × 100 = 0,75 × 100 = <strong>75%</strong></span> (ou: 20 × 5 = 100, logo 15 × 5 = 75 em 100!).</p>
+                                        <p><strong>2. Achar o todo (100%) conhecendo uma parte:</strong><br><em>Ex.:</em> 12 alunos são canhotos e representam <strong>30%</strong> da sala. Qual é o total (100%)?<br>Se <span class="mono-p">30% = 12</span>, dividindo por 3 achamos <span class="mono-p">10% = 4</span>; multiplicando por 10 achamos <span class="mono-p"><strong>100% = 40 alunos</strong></span>!</p>
+                                    </div>
+                                </div>
+
+                                <div class="pct12-card">
+                                    <h3>Simulador de Tanque: Parte vs Todo</h3>
+                                    <p>Ajuste a <strong>parte</strong> e o <strong>todo</strong> para converter a medida para a escala de 100:</p>
+                                    <div class="pct12-controles-lista" id="controles-tanque-teoria"></div>
+                                    <div class="pct12-svg-palco" id="palco-tanque-svg"></div>
+                                    <div class="pct12-box-interno" id="texto-tanque-teoria"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- PÁGINA 4: DESCONTOS, ACRÉSCIMOS E PORCENTAGENS > 100% -->
+                    <section class="pagina">
+                        <div class="teoria teoria-vertical">
+                            <div class="pascalina-cabecalho" style="align-self: center;">
+                                <h2>Descontos, Acréscimos e Porcentagens Acima de 100%</h2>
+                                <p>Em compras, contas e reajustes, o valor inicial é sempre o nosso <strong>100%</strong>. <strong>Descontar</strong> retira partes de 100; <strong>acrescentar</strong> adiciona novas partes além das 100 originais!</p>
+                            </div>
+
+                            <div class="pct12-dupla">
+                                <div class="pct12-card">
+                                    <h3>Fator Direto (Pagar o que sobra ou o que soma)</h3>
+                                    <div class="pct12-box-interno">
+                                        <p><strong>Desconto (−p%):</strong> se um produto tem <strong>20% de desconto</strong>, das 100 partes tiramos 20 e você paga <strong>80%</strong> (<span class="mono-p">100% − 20% = 80% → × 0,80</span>).<br><em>Ex.:</em> R$ 150 com −20% → <span class="mono-p">150 × 0,80 = <strong>R$ 120</strong></span> (desconto de R$ 30).</p>
+                                        <p><strong>Acréscimo (+p%):</strong> com <strong>15% de aumento</strong>, às 100 partes somamos 15 e o novo valor vira <strong>115%</strong> (<span class="mono-p">100% + 15% = 115% → × 1,15</span>).<br><em>Ex.:</em> R$ 200 com +15% → <span class="mono-p">200 × 1,15 = <strong>R$ 230</strong></span>.</p>
+                                        <p><strong>Mais de 100%:</strong> <strong>200%</strong> é o dobro (200 partes comparadas a 100); <strong>150%</strong> é o valor inteiro mais metade!</p>
+                                    </div>
+                                </div>
+
+                                <div class="pct12-card">
+                                    <h3>Simulador de Etiqueta de Preço</h3>
+                                    <p>Escolha a operação e ajuste a taxa para comparar com a barra original de 100%:</p>
+                                    <div class="pct12-pills" id="seletor-modo-etiqueta"></div>
+                                    <div class="pct12-controles-lista" id="controles-etiqueta-teoria"></div>
+                                    <div class="pct12-svg-palco" id="palco-etiqueta-svg"></div>
+                                    <div class="pct12-box-interno" id="texto-etiqueta-teoria"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- PÁGINA 5: PORCENTAGENS SUCESSIVAS + 5 EXEMPLOS RESOLVIDOS -->
+                    <section class="pagina">
+                        <div class="teoria teoria-vertical">
+                            <div class="pascalina-cabecalho" style="align-self: center;">
+                                <h2>Porcentagens Sucessivas + Exemplos Resolvidos</h2>
+                                <p>Quando ocorrem <strong>duas porcentagens seguidas</strong>, a segunda taxa incide sobre o <strong>novo valor atualizado</strong> (que vira o novo 100%), e <strong>não</strong> sobre o valor antigo! Por isso, subir 10% e depois cair 10% leva a <strong>99%</strong> (<span class="mono-p">1,10 × 0,90 = 0,99</span>), e não de volta a 100%.</p>
+                            </div>
+
+                            <div class="pct12-palco-largo">
+                                <div class="pct12-pills" id="seletor-exemplos-pct12"></div>
+                                <div class="pct12-exemplo-grade">
+                                    <div class="pct12-svg-palco pct12-svg-palco-grande" id="palco-exemplo-pct12-svg"></div>
+                                    <div class="pct12-explicacao" id="texto-exemplo-pct12"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- PÁGINA 6: LABORATÓRIO VISUAL DE PORCENTAGEM -->
+                    <section class="pagina">
+                        <div class="picnic-secao">
+                            <div class="pascalina-cabecalho">
+                                <h2>Laboratório Visual de Porcentagem</h2>
+                                <p>Veja quanto vale cada quadradinho de <strong>1%</strong> em diferentes totais, compare descontos e acréscimos ou simule duas porcentagens sucessivas:</p>
+                            </div>
+
+                            <div class="pct12-palco-largo">
+                                <div class="pct12-pills" id="lab-pct12-seletor"></div>
+                                <div class="pct12-controles-lista" id="lab-pct12-controles"></div>
+                                <div class="pct12-exemplo-grade">
+                                    <div class="pct12-svg-palco pct12-svg-palco-grande" id="lab-pct12-svg"></div>
+                                    <div class="pct12-saida-escura" id="lab-pct12-saida"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- PÁGINA 7: CUIDADOS ESSENCIAIS + VERIFICAÇÃO RÁPIDA -->
+                    <section class="pagina">
+                        <div class="picnic-secao">
+                            <div class="pascalina-cabecalho">
+                                <h2>Cuidados Essenciais + Verificação Rápida</h2>
+                                <p>Fique atento às 4 pegadinhas clássicas de porcentagem antes de partir para as 20 questões:</p>
+                            </div>
+
+                            <div class="erros-pct12-grade">
+                                <div class="erro-pct12-card">
+                                    <h3>1. Pergunte sempre: "% de qual total?"</h3>
+                                    <p>Toda porcentagem depende do seu <strong>100%</strong>: 10% de 50 vale 5, enquanto 10% de 800 vale 80.</p>
+                                </div>
+                                <div class="erro-pct12-card">
+                                    <h3>2. Taxas sucessivas não se somam</h3>
+                                    <p>Dois descontos seguidos de <strong>20% e 10%</strong> dão <span class="mono-p">0,80 × 0,90 = 0,72</span> (paga 72% → <strong>desconto real de 28%</strong>, e não 30%!).</p>
+                                </div>
+                                <div class="erro-pct12-card">
+                                    <h3>3. Não confunda 5% com 50%</h3>
+                                    <p><strong>50%</strong> são 50 partes de 100 (metade). Já <strong>5%</strong> são apenas <strong>5 partes de 100</strong> (dez vezes menor que 50%!).</p>
+                                </div>
+                                <div class="erro-pct12-card">
+                                    <h3>4. Valor do Desconto vs Preço Pago</h3>
+                                    <p>Confira o que o enunciado pede: o <strong>desconto economizado (p%)</strong> ou o <strong>valor final pago (100% − p%)</strong>!</p>
+                                </div>
+                            </div>
+
+                            <div class="checagem12-lista" id="checagem-modulo12">
+                                <div class="checagem12-item" data-correta="a">
+                                    <p class="checagem12-pergunta"><strong>1.</strong> Se dividirmos uma bateria em <strong>100 partes iguais</strong> e <strong>28 partes</strong> já foram consumidas, quantos por cento de carga ainda restam?</p>
+                                    <div class="checagem12-opcoes">
+                                        <button type="button" class="checagem12-opcao" data-opcao="a">Restam 72%, pois o todo completo tem 100 partes (100% − 28% = 72%)</button>
+                                        <button type="button" class="checagem12-opcao" data-opcao="b">Restam 82%, pois 100 − 28 = 82</button>
+                                        <button type="button" class="checagem12-opcao" data-opcao="c">Restam 28%, pois consumo e restante são sempre iguais</button>
+                                    </div>
+                                    <p class="checagem12-feedback" data-certo="Exato! Como o inteiro completo corresponde a 100 partes (100%), se 28 partes foram usadas, sobram 100 − 28 = 72 partes, ou seja, 72%!" data-errado="Lembre-se de que o todo completo vale 100 partes (100%). Subtraia 100 − 28 com atenção: sobram 72 partes (72%)!"></p>
+                                </div>
+
+                                <div class="checagem12-item" data-correta="c">
+                                    <p class="checagem12-pergunta"><strong>2.</strong> Uma camisa de <strong>R$ 100</strong> sofreu um aumento de <strong>30%</strong> e, semanas depois, entrou em oferta com <strong>30% de desconto</strong> sobre o novo preço. Qual passou a ser o preço da camisa?</p>
+                                    <div class="checagem12-opcoes">
+                                        <button type="button" class="checagem12-opcao" data-opcao="a">Voltou exatamente para R$ 100, porque +30% e −30% se anulam</button>
+                                        <button type="button" class="checagem12-opcao" data-opcao="b">Ficou R$ 109, porque o aumento sempre vence o desconto</button>
+                                        <button type="button" class="checagem12-opcao" data-opcao="c">Ficou R$ 91, pois subiu para R$ 130 e depois 30% de 130 retirou R$ 39 (130 − 39 = 91)</button>
+                                    </div>
+                                    <p class="checagem12-feedback" data-certo="Perfeito! Após subir 30%, o novo 100% virou R$ 130. Como 30% de 130 é R$ 39, o preço caiu para 130 − 39 = R$ 91!" data-errado="Cuidado com a armadilha! Primeiro o preço sobe para R$ 130. Depois, os 30% de desconto são calculados sobre R$ 130 (retirando R$ 39), resultando em R$ 91!"></p>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+                </div>
+
+                <div class="modulo-botoes">
+                    <button type="button" id="btn-voltar">Voltar</button>
+                    <span id="indicador-pagina" class="indicador-pagina">Página 1 de 7</span>
+                    <button type="button" id="btn-avancar">Avançar</button>
+                </div>
+            </div>
+
+            <!-- PAINEL DE EXERCÍCIOS (20 QUESTÕES) -->
+            <div id="painel-exercicios" class="painel-aba" role="tabpanel" aria-labelledby="aba-btn-exercicios">
+                <div class="exercicios-wrapper">
+                    <div class="exercicios-topo">
+                        <div class="exercicios-status">
+                            <span id="exercicio-progresso-texto" class="badge-progresso">Questão 1 de 20</span>
+                            <span id="exercicio-tipo-badge" class="badge-tipo-questao">Porcentagem</span>
+                            <span id="exercicio-placar" class="badge-placar">Acertos: 0 / 20</span>
+                        </div>
+                        <div class="exercicios-trilha" id="exercicios-trilha" aria-label="Navegação pelas 20 questões"></div>
+                    </div>
+
+                    <div class="exercicio-card" id="exercicio-card">
+                        <h3 id="exercicio-titulo" class="exercicio-titulo">Questão 1</h3>
+                        <p id="exercicio-enunciado" class="exercicio-enunciado"></p>
+
+                        <div id="exercicio-quadro-visual" class="exercicio-quadro-visual" style="display: none;"></div>
+
+                        <div id="exercicio-construtor-area" class="exercicio-pascalina-area exercicio-construtor-area" style="display: none;">
+                            <div class="exercicio-pascalina-instrucao">
+                                <span id="exercicio-construtor-dica">Ajuste a quantidade de partes de 100 usando os botões abaixo!</span>
+                                <button type="button" id="btn-resetar-construtor" class="btn-mini-pascalina">Reiniciar painel</button>
+                            </div>
+                            <div id="painel-construtor-controles" class="pct12-controles-lista"></div>
+                            <div class="pascalina-ex-status">
+                                <span id="construtor-status-texto">Valor atual</span>
+                                <button type="button" id="btn-responder-construtor" class="btn-destaque-modulo">Confirmar Resposta</button>
+                            </div>
+                        </div>
+
+                        <div id="exercicio-input-box" class="exercicio-input-box" style="display: none;">
+                            <label for="exercicio-input-resposta">Digite sua resposta:</label>
+                            <div class="exercicio-input-linha">
+                                <input type="text" id="exercicio-input-resposta" placeholder="Digite o resultado..." autocomplete="off">
+                                <button type="button" id="btn-verificar-input" class="btn-destaque-modulo">Responder</button>
+                            </div>
+                        </div>
+
+                        <div id="exercicio-opcoes" class="exercicio-opcoes" style="display: none;"></div>
+
+                        <div id="exercicio-feedback-inline" class="exercicio-feedback-inline" style="display: none;"></div>
+
+                        <div id="exercicio-resumo-final" class="exercicio-resumo-final" style="display: none;"></div>
+                    </div>
+
+                    <div class="exercicios-rodape">
+                        <button type="button" id="btn-questao-anterior">← Questão Anterior</button>
+                        <button type="button" id="btn-proxima-questao">Próxima Questão →</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+</body>
+</html>
