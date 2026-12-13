@@ -1233,7 +1233,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const dificil = document.createElement("div");
 
     overlayDificuldade.classList.add("modal-dificuldade-overlay");
-    caixaDificuldade.classList.add("popup-dificuldade");
+    caixaDificuldade.classList.add("popup-dificuldade", "popup-dificuldade-com-ranking");
     tituloModal.classList.add("popup-dificuldade-titulo");
     containerOpcoes.classList.add("popup-dificuldade-opcoes");
 
@@ -1292,11 +1292,229 @@ document.addEventListener("DOMContentLoaded", () => {
     containerOpcoes.appendChild(normal);
     containerOpcoes.appendChild(dificil);
 
+    const secaoRanking = document.createElement("section");
+    secaoRanking.id = "popup-ranking-velocidade";
+    secaoRanking.className = "popup-ranking-secao";
+    secaoRanking.setAttribute("aria-label", "Ranking Top 20 do Seja Rápido");
+
+    const rankingTopo = document.createElement("div");
+    rankingTopo.className = "popup-ranking-topo";
+
+    const rankingTitulo = document.createElement("h4");
+    rankingTitulo.className = "popup-ranking-titulo";
+    rankingTitulo.textContent = "Ranking Top 20";
+
+    const rankingAbas = document.createElement("div");
+    rankingAbas.className = "popup-ranking-abas";
+    rankingAbas.setAttribute("role", "tablist");
+    rankingAbas.setAttribute("aria-label", "Escolher ranking por modo");
+
+    const btnAbaRankingNormal = document.createElement("button");
+    btnAbaRankingNormal.type = "button";
+    btnAbaRankingNormal.id = "aba-ranking-normal";
+    btnAbaRankingNormal.className = "btn-aba-ranking ativa";
+    btnAbaRankingNormal.setAttribute("role", "tab");
+    btnAbaRankingNormal.setAttribute("aria-selected", "true");
+    btnAbaRankingNormal.textContent = "Normal";
+
+    const btnAbaRankingDificil = document.createElement("button");
+    btnAbaRankingDificil.type = "button";
+    btnAbaRankingDificil.id = "aba-ranking-dificil";
+    btnAbaRankingDificil.className = "btn-aba-ranking";
+    btnAbaRankingDificil.setAttribute("role", "tab");
+    btnAbaRankingDificil.setAttribute("aria-selected", "false");
+    btnAbaRankingDificil.textContent = "Difícil";
+
+    rankingAbas.appendChild(btnAbaRankingNormal);
+    rankingAbas.appendChild(btnAbaRankingDificil);
+    rankingTopo.appendChild(rankingTitulo);
+    rankingTopo.appendChild(rankingAbas);
+
+    const rankingListaEl = document.createElement("ol");
+    rankingListaEl.id = "popup-ranking-lista";
+    rankingListaEl.className = "popup-ranking-lista";
+    rankingListaEl.setAttribute("aria-live", "polite");
+
+    const rankingRodapeEl = document.createElement("div");
+    rankingRodapeEl.id = "popup-ranking-rodape";
+    rankingRodapeEl.className = "popup-ranking-rodape";
+
+    secaoRanking.appendChild(rankingTopo);
+    secaoRanking.appendChild(rankingListaEl);
+    secaoRanking.appendChild(rankingRodapeEl);
+
+    let abaRankingAtiva = 'normal';
+    let tokenBuscaRanking = 0;
+
+    function atualizarRodapeRanking() {
+        rankingRodapeEl.innerHTML = '';
+        const usuario = window.RaizFirebase && typeof window.RaizFirebase.obterUsuarioAtual === 'function'
+            ? window.RaizFirebase.obterUsuarioAtual()
+            : null;
+
+        if (usuario) {
+            const infoSpan = document.createElement("span");
+            infoSpan.className = "popup-ranking-dica";
+            const primeiroNome = (usuario.displayName || usuario.email || 'sua conta').split(' ')[0];
+            infoSpan.textContent = `Participando como ${primeiroNome}`;
+
+            const btnAtualizar = document.createElement("button");
+            btnAtualizar.type = "button";
+            btnAtualizar.className = "btn-atualizar-ranking";
+            btnAtualizar.textContent = "↻ Atualizar";
+            btnAtualizar.addEventListener("click", () => {
+                carregarRankingPopup(abaRankingAtiva);
+            });
+
+            rankingRodapeEl.appendChild(infoSpan);
+            rankingRodapeEl.appendChild(btnAtualizar);
+        } else {
+            const btnEntrarRanking = document.createElement("button");
+            btnEntrarRanking.type = "button";
+            btnEntrarRanking.className = "btn-ranking-login-google";
+            btnEntrarRanking.innerHTML = `
+                <svg class="icone-google-svg" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true">
+                    <path fill="#4285F4" d="M23.49 12.27c0-.79-.07-1.55-.2-2.27H12v4.3h6.44a5.5 5.5 0 0 1-2.39 3.61v3h3.87c2.26-2.08 3.57-5.15 3.57-8.64z"/>
+                    <path fill="#34A853" d="M12 24c3.24 0 5.95-1.07 7.93-2.91l-3.87-3c-1.07.72-2.45 1.15-4.06 1.15-3.12 0-5.77-2.11-6.72-4.95H1.28v3.1A12 12 0 0 0 12 24z"/>
+                    <path fill="#FBBC05" d="M5.28 14.29A7.22 7.22 0 0 1 4.9 12c0-.79.14-1.56.38-2.29v-3.1H1.28A12 12 0 0 0 0 12c0 1.94.46 3.77 1.28 5.39l4-3.1z"/>
+                    <path fill="#EA4335" d="M12 4.76c1.76 0 3.34.61 4.58 1.8l3.44-3.44C17.95 1.19 15.24 0 12 0A12 12 0 0 0 1.28 6.61l4 3.1c.95-2.84 3.6-4.95 6.72-4.95z"/>
+                </svg>
+                <span>Entrar com Google para entrar no ranking</span>
+            `;
+            btnEntrarRanking.addEventListener("click", () => {
+                if (window.RaizFirebase && typeof window.RaizFirebase.entrarComGoogle === 'function') {
+                    window.RaizFirebase.entrarComGoogle();
+                }
+            });
+            rankingRodapeEl.appendChild(btnEntrarRanking);
+        }
+    }
+
+    function renderizarMensagemRanking(texto, classeExtra = '') {
+        rankingListaEl.innerHTML = '';
+        const li = document.createElement("li");
+        li.className = `popup-ranking-estado ${classeExtra}`.trim();
+        li.textContent = texto;
+        rankingListaEl.appendChild(li);
+    }
+
+    async function carregarRankingPopup(modo = abaRankingAtiva) {
+        abaRankingAtiva = modo === 'dificil' ? 'dificil' : 'normal';
+        btnAbaRankingNormal.classList.toggle("ativa", abaRankingAtiva === 'normal');
+        btnAbaRankingNormal.setAttribute("aria-selected", String(abaRankingAtiva === 'normal'));
+        btnAbaRankingDificil.classList.toggle("ativa", abaRankingAtiva === 'dificil');
+        btnAbaRankingDificil.setAttribute("aria-selected", String(abaRankingAtiva === 'dificil'));
+        atualizarRodapeRanking();
+
+        if (!window.RaizFirebase || typeof window.RaizFirebase.buscarRankingVelocidade !== 'function') {
+            renderizarMensagemRanking('Conectando ao ranking...');
+            return;
+        }
+
+        const meuToken = ++tokenBuscaRanking;
+        renderizarMensagemRanking('Carregando Top 20...');
+
+        try {
+            const lista = await window.RaizFirebase.buscarRankingVelocidade(abaRankingAtiva, 20);
+            if (meuToken !== tokenBuscaRanking) return;
+
+            if (!lista || lista.length === 0) {
+                const rotuloModo = abaRankingAtiva === 'dificil' ? 'Modo Difícil' : 'Modo Normal';
+                renderizarMensagemRanking(`Nenhum recorde registrado ainda no ${rotuloModo}. Seja o primeiro!`);
+                return;
+            }
+
+            const usuario = window.RaizFirebase.obterUsuarioAtual ? window.RaizFirebase.obterUsuarioAtual() : null;
+            const meuUid = usuario ? usuario.uid : null;
+            rankingListaEl.innerHTML = '';
+
+            lista.slice(0, 20).forEach((item, idx) => {
+                const pos = idx + 1;
+                const li = document.createElement("li");
+                li.className = "popup-ranking-item";
+                if (pos === 1) li.classList.add("top-1");
+                else if (pos === 2) li.classList.add("top-2");
+                else if (pos === 3) li.classList.add("top-3");
+                if (meuUid && item.uid === meuUid) li.classList.add("eh-voce");
+
+                const posEl = document.createElement("span");
+                posEl.className = "ranking-posicao";
+                posEl.textContent = `${pos}º`;
+
+                const inicial = (item.nome && item.nome.trim()[0] ? item.nome.trim()[0] : 'E').toUpperCase();
+                let avatarEl;
+                if (item.foto) {
+                    avatarEl = document.createElement("img");
+                    avatarEl.className = "ranking-avatar";
+                    avatarEl.src = item.foto;
+                    avatarEl.alt = "";
+                    avatarEl.width = 26;
+                    avatarEl.height = 26;
+                    avatarEl.referrerPolicy = "no-referrer";
+                    avatarEl.addEventListener("error", () => {
+                        const fallback = document.createElement("span");
+                        fallback.className = "ranking-avatar ranking-avatar-inicial";
+                        fallback.setAttribute("aria-hidden", "true");
+                        fallback.textContent = inicial;
+                        avatarEl.replaceWith(fallback);
+                    });
+                } else {
+                    avatarEl = document.createElement("span");
+                    avatarEl.className = "ranking-avatar ranking-avatar-inicial";
+                    avatarEl.setAttribute("aria-hidden", "true");
+                    avatarEl.textContent = inicial;
+                }
+
+                const nomeEl = document.createElement("span");
+                nomeEl.className = "ranking-nome";
+                nomeEl.textContent = item.nome || 'Estudante';
+                if (meuUid && item.uid === meuUid) {
+                    const tagVoce = document.createElement("span");
+                    tagVoce.className = "ranking-tag-voce";
+                    tagVoce.textContent = "Você";
+                    nomeEl.appendChild(tagVoce);
+                }
+
+                const nivelEl = document.createElement("strong");
+                nivelEl.className = "ranking-nivel";
+                nivelEl.textContent = `Nível ${item.nivel}`;
+
+                li.appendChild(posEl);
+                li.appendChild(avatarEl);
+                li.appendChild(nomeEl);
+                li.appendChild(nivelEl);
+                rankingListaEl.appendChild(li);
+            });
+        } catch (erro) {
+            if (meuToken !== tokenBuscaRanking) return;
+            console.error('[Ranking] Erro ao carregar Top 20:', erro);
+            if (erro && erro.code === 'permission-denied') {
+                renderizarMensagemRanking('Libere a coleção "rankings" nas regras do Cloud Firestore para exibir o Top 20.', 'erro');
+            } else {
+                renderizarMensagemRanking('Não foi possível carregar o ranking agora. Tente atualizar.', 'erro');
+            }
+        }
+    }
+
+    btnAbaRankingNormal.addEventListener("click", () => {
+        if (abaRankingAtiva !== 'normal') {
+            carregarRankingPopup('normal');
+        }
+    });
+
+    btnAbaRankingDificil.addEventListener("click", () => {
+        if (abaRankingAtiva !== 'dificil') {
+            carregarRankingPopup('dificil');
+        }
+    });
+
     caixaDificuldade.appendChild(tituloModal);
     caixaDificuldade.appendChild(containerOpcoes);
+    caixaDificuldade.appendChild(secaoRanking);
     overlayDificuldade.appendChild(caixaDificuldade);
 
     document.body.appendChild(overlayDificuldade);
+    carregarRankingPopup('normal');
 
     const overlayCheckpoints = document.createElement("div");
     overlayCheckpoints.classList.add("modal-dificuldade-overlay", "modal-checkpoints-overlay");
@@ -1392,6 +1610,7 @@ document.addEventListener("DOMContentLoaded", () => {
     btnVoltarDificuldade.addEventListener('click', () => {
         overlayCheckpoints.style.display = 'none';
         overlayDificuldade.style.display = 'flex';
+        carregarRankingPopup(abaRankingAtiva);
     });
 
     if (modalBtnEtapas) {
@@ -1427,8 +1646,16 @@ document.addEventListener("DOMContentLoaded", () => {
         }
     });
 
+    window.addEventListener('raiz-firebase-pronto', () => {
+        carregarRankingPopup(abaRankingAtiva);
+    });
+
     window.addEventListener('raiz-progresso-atualizado', () => {
         atualizarBadgesRecordeDificuldade();
+        atualizarRodapeRanking();
+        if (overlayDificuldade.style.display !== 'none') {
+            carregarRankingPopup(abaRankingAtiva);
+        }
         if (jogoAtivo) {
             carregarRecorde();
         }

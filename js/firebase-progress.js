@@ -13,6 +13,12 @@ import {
     doc,
     getDoc,
     setDoc,
+    collection,
+    getDocs,
+    query,
+    where,
+    orderBy,
+    limit,
     serverTimestamp
 } from 'https://www.gstatic.com/firebasejs/11.6.0/firebase-firestore.js';
 
@@ -329,6 +335,89 @@ function mostrarToastFirebase(mensagem, tipo = 'info') {
     }, 4200);
 }
 
+async function sincronizarRankingUsuario(user, velocidade) {
+    if (!user || !velocidade) return;
+    const scoreNormal = Math.max(0, Math.floor(Number(velocidade.saveNormal) || 0));
+    const scoreDificil = Math.max(0, Math.floor(Number(velocidade.saveDificil) || 0));
+    if (scoreNormal <= 1 && scoreDificil <= 1) return;
+
+    try {
+        const refRanking = doc(db, 'rankings', user.uid);
+        await setDoc(refRanking, {
+            uid: user.uid,
+            nome: user.displayName || 'Estudante',
+            foto: user.photoURL || '',
+            scoreNormal,
+            scoreDificil,
+            atualizadoEm: serverTimestamp()
+        }, { merge: true });
+    } catch (erro) {
+        console.warn('[Firebase] Não foi possível atualizar ranking público:', erro);
+    }
+}
+
+async function buscarRankingVelocidade(modo = 'normal', limite = 20) {
+    const campo = modo === 'dificil' ? 'scoreDificil' : 'scoreNormal';
+    const maxItens = Math.max(1, Math.min(20, Math.floor(Number(limite) || 20)));
+    const q = query(
+        collection(db, 'rankings'),
+        where(campo, '>', 1),
+        orderBy(campo, 'desc'),
+        limit(maxItens)
+    );
+    const snapshot = await getDocs(q);
+    const lista = [];
+    snapshot.forEach((docSnap) => {
+        const data = docSnap.data() || {};
+        const nivel = Math.floor(Number(data[campo]) || 0);
+        if (nivel > 1) {
+            lista.push({
+                uid: data.uid || docSnap.id,
+                nome: data.nome || 'Estudante',
+                foto: data.foto || '',
+                nivel
+            });
+        }
+    });
+    return lista;
+}
+
+async function listarTodosUsuariosProfessor() {
+    if (!usuarioAtual) {
+        const erro = new Error('Usuário não autenticado.');
+        erro.code = 'unauthenticated';
+        throw erro;
+    }
+
+    const snapshot = await getDocs(collection(db, 'users'));
+    const alunos = [];
+    snapshot.forEach((docSnap) => {
+        const raw = docSnap.data() || {};
+        const dadosNormalizados = normalizarDadosRemotos(raw);
+        const resumo = calcularResumoArvore(dadosNormalizados);
+        const perfil = raw.perfil && typeof raw.perfil === 'object' ? raw.perfil : {};
+        let atualizadoEmMs = 0;
+        if (raw.atualizadoEm && typeof raw.atualizadoEm.toMillis === 'function') {
+            atualizadoEmMs = raw.atualizadoEm.toMillis();
+        } else if (raw.atualizadoEm && typeof raw.atualizadoEm.seconds === 'number') {
+            atualizadoEmMs = raw.atualizadoEm.seconds * 1000;
+        }
+
+        alunos.push({
+            uid: docSnap.id,
+            nome: perfil.nome || 'Estudante sem nome',
+            email: perfil.email || '',
+            foto: perfil.foto || '',
+            modulos: dadosNormalizados.modulos,
+            velocidade: dadosNormalizados.velocidade,
+            resumoArvore: resumo,
+            atualizadoEmMs
+        });
+    });
+
+    return alunos;
+}
+
 async function gravarDocumentoCompleto(user, dados) {
     if (!user) return;
     const resumo = calcularResumoArvore(dados);
@@ -350,6 +439,8 @@ async function gravarDocumentoCompleto(user, dados) {
         },
         atualizadoEm: serverTimestamp()
     }, { merge: true });
+
+    await sincronizarRankingUsuario(user, dados.velocidade);
 }
 
 async function sincronizarAoAutenticar(user) {
@@ -476,6 +567,11 @@ async function salvarVelocidade(parcial = {}) {
             },
             atualizadoEm: serverTimestamp()
         }, { merge: true });
+
+        await sincronizarRankingUsuario(usuarioAtual, {
+            saveNormal,
+            saveDificil
+        });
     } catch (erro) {
         console.error('[Firebase] Erro ao salvar recordes de velocidade:', erro);
     }
@@ -640,11 +736,15 @@ window.RaizFirebase = {
     salvarQuestoesModulo,
     salvarPaginaTeoriaModulo,
     salvarVelocidade,
+    buscarRankingVelocidade,
+    listarTodosUsuariosProfessor,
     obterResumoArvore: () => calcularResumoArvore(),
     obterUsuarioAtual: () => usuarioAtual,
     estaAutenticado: () => Boolean(usuarioAtual),
     atualizarUIAuth
 };
+
+window.dispatchEvent(new CustomEvent('raiz-firebase-pronto'));
 
 function iniciarFirebaseUI() {
     atualizarUIAuth();
