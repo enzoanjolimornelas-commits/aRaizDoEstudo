@@ -1046,7 +1046,7 @@ document.addEventListener('DOMContentLoaded', () => {
             categoria: 'Adição no Teclado',
             modo: 'teclado',
             respostaCorreta: 92,
-            enunciado: 'Em um piquenique, a primeira cesta tem <strong>47 maçãs</strong> e a segunda cesta tem <strong>45 maçãs</strong>. Quantas maçãs há no total (<strong>47 + 45</strong>)?',
+            enunciado: 'Em um piquenique, a primeira cesta tem <strong>47 maçãs</strong> e a segunda cesta tem <strong>45 maçãs</strong>. Quantas maçãs há no total?',
             explicacaoAcerto: 'Muito bem! 47 + 45 = 92 maçãs no total!',
             dicaErro: 'Some as unidades: 7 + 5 = 12 (fica 2 e vai 1 dezena). Some as dezenas: 4 + 4 + 1 = 9 dezenas. Total: 92.'
         },
@@ -1079,7 +1079,7 @@ document.addEventListener('DOMContentLoaded', () => {
             categoria: 'Problema de Adição e Subtração',
             modo: 'teclado',
             respostaCorreta: 65,
-            enunciado: 'Uma árvore tinha <strong>80 maçãs</strong>. Caíram <strong>25 maçãs</strong> pela manhã, mas nasceram <strong>10 maçãs</strong> novas. Com quantas maçãs a árvore ficou (<strong>80 - 25 + 10</strong>)?',
+            enunciado: 'Uma árvore tinha <strong>80 maçãs</strong>. Caíram <strong>25 maçãs</strong> pela manhã, mas nasceram <strong>10 maçãs</strong> novas. Com quantas maçãs a árvore ficou?',
             explicacaoAcerto: 'Correto! 80 - 25 = 55, e 55 + 10 = 65 maçãs!',
             dicaErro: 'Faça em duas etapas: primeiro retire as 25 que caíram (80 - 25 = 55) e depois acrescente as 10 novas (55 + 10 = 65).'
         },
@@ -1138,7 +1138,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 ]
             },
             respostaCorreta: -4,
-            enunciado: 'A temperatura em uma cidade serrana era de <strong>+3 °C</strong> à tarde. À noite, ela caiu <strong>7 °C</strong> (<strong>3 − 7</strong>). Qual temperatura o termômetro passou a marcar?',
+            enunciado: 'A temperatura em uma cidade serrana era de <strong>+3 °C</strong> à tarde. À noite, ela caiu <strong>7 °C</strong>. Qual temperatura o termômetro passou a marcar?',
             explicacaoAcerto: 'Perfeito! Partindo do +3 e andando 7 casas para a esquerda, passamos pelo 0 e chegamos a −4 °C!',
             dicaErro: 'Conte 7 passos para a esquerda na reta saindo do +3: +2, +1, 0, −1, −2, −3, −4!'
         },
@@ -1155,7 +1155,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 ]
             },
             respostaCorreta: 2,
-            enunciado: 'Um elevador estava no <strong>3º subsolo (−3)</strong> e subiu <strong>5 andares</strong> (<strong>−3 + 5</strong>). Em qual andar ele parou?',
+            enunciado: 'Um elevador estava no <strong>3º subsolo (−3)</strong> e subiu <strong>5 andares</strong>. Em qual andar ele parou?',
             explicacaoAcerto: 'Isso mesmo! Saindo de −3 e andando 5 casas para a direita (ou pagando uma dívida de 3 com 5), chegamos ao +2!',
             dicaErro: 'Conte 5 passos para a direita na reta saindo do −3: −2, −1, 0, +1, +2!'
         },
@@ -1164,7 +1164,7 @@ document.addEventListener('DOMContentLoaded', () => {
             categoria: 'Juntando Números Negativos',
             modo: 'teclado',
             respostaCorreta: -9,
-            enunciado: 'No cofrinho, Lucas tinha uma dívida de <strong>R$ 4 (−4)</strong> e fez outra compra ficando devendo mais <strong>R$ 5 (−5)</strong>. Qual é o resultado de <strong>−4 − 5</strong>?',
+            enunciado: 'No cofrinho, Lucas tinha uma dívida de <strong>R$ 4</strong> e fez outra compra ficando devendo mais <strong>R$ 5</strong>. Qual é a dívida total de Lucas?',
             explicacaoAcerto: 'Correto! Duas dívidas se somam na direção negativa: −4 − 5 = −9!',
             dicaErro: 'Cuidado: em −4 − 5 você começa no −4 na reta e anda mais 5 casas para a esquerda! Juntando dívida de 4 com dívida de 5, você deve 9 (−9).'
         },
@@ -1188,7 +1188,7 @@ document.addEventListener('DOMContentLoaded', () => {
             categoria: 'Subtraindo um Negativo − (−)',
             modo: 'teclado',
             respostaCorreta: 7,
-            enunciado: 'Em um jogo, Ana tinha <strong>2 pontos</strong> e uma penalidade de <strong>−5 pontos</strong> foi <strong>cancelada/retirada</strong>! Calcule o resultado de <strong>2 − (−5)</strong>:',
+            enunciado: 'Em um jogo, Ana tinha <strong>2 pontos</strong> e uma penalidade de <strong>−5 pontos</strong> foi <strong>cancelada/retirada</strong>! Calcule os pontos totais de Ana!',
             explicacaoAcerto: 'Brilhante! Cancelar uma dívida de 5 (ou pegar o oposto de −5) equivale a somar +5: 2 − (−5) = 2 + 5 = 7!',
             dicaErro: 'Lembre-se: retirar uma dívida aumenta seu saldo! Dois sinais de menos colados no parêntese viram mais: 2 − (−5) = 2 + 5.'
         },

@@ -458,7 +458,7 @@ document.addEventListener('DOMContentLoaded', () => {
             categoria: 'Casas Decimais',
             modo: 'multipla',
             quadroHTML: '4,375',
-            enunciado: 'No número decimal <strong>4,375</strong>, qual algarismo ocupa a casa dos <strong>centésimos</strong> (2ª casa depois da vírgula)?',
+            enunciado: 'No número decimal <strong>4,375</strong>, qual algarismo ocupa a casa dos <strong>centésimos</strong>?',
             opcoes: [
                 '7',
                 '3',
@@ -592,7 +592,7 @@ document.addEventListener('DOMContentLoaded', () => {
             numCorreto: 1,
             denCorreto: 4,
             dicaBarra: 'Transforme 1/2 em quartos (2/4) e depois retire de 3/4 na barra de 4 partes!',
-            enunciado: 'Resolva a subtração <strong>3/4 − 1/2</strong> e monte o resultado na barra dividida em <strong>4 partes iguais</strong>.',
+            enunciado: 'Resolva a subtração <strong>3/4 − 1/2</strong> e monte o resultado na barra.',
             explicacaoAcerto: 'Brilhante! Como 1/2 equivale a 2/4, fazemos 3/4 − 2/4 = 1/4!',
             dicaErro: '1/2 é o mesmo que 2/4. Tirando 2/4 de 3/4 restam 3 − 2 = 1 quarto (1/4): 4 partes na barra e 1 pintada.'
         },
@@ -602,7 +602,7 @@ document.addEventListener('DOMContentLoaded', () => {
             modo: 'teclado',
             quadroHTML: '2,35 + 1,40',
             respostaCorreta: 3.75,
-            enunciado: 'Na padaria, você comprou uma fruta por <strong>R$ 2,35</strong> e um pão por <strong>R$ 1,40</strong>. Alinhe vírgula debaixo de vírgula e calcule o total (<strong>2,35 + 1,40</strong>):',
+            enunciado: 'Na padaria, você comprou uma fruta por <strong>R$ 2,35</strong> e um pão por <strong>R$ 1,40</strong>. Alinhe vírgula debaixo de vírgula e calcule o total:',
             explicacaoAcerto: 'Correto! Somando centésimos e décimos (35 + 40 = 75) e inteiros (2 + 1 = 3), o total é 3,75!',
             dicaErro: 'Alinhe vírgula com vírgula: 2,35 + 1,40 → parte decimal: 35 + 40 = 75; parte inteira: 2 + 1 = 3 → 3,75.'
         },
@@ -612,7 +612,7 @@ document.addEventListener('DOMContentLoaded', () => {
             modo: 'teclado',
             quadroHTML: '5,4 − 1,25',
             respostaCorreta: 4.15,
-            enunciado: 'Calcule a subtração <strong>5,4 − 1,25</strong> lembrando de igualar as casas decimais com zero (<strong>5,40 − 1,25</strong>):',
+            enunciado: 'Calcule a subtração <strong>5,4 − 1,25</strong> lembrando de igualar as casas decimais com zero:',
             explicacaoAcerto: 'Excelente! Completando 5,4 para 5,40: 40 − 25 = 15 na parte decimal e 5 − 1 = 4 na parte inteira → 4,15!',
             dicaErro: 'Escreva 5,4 como 5,40 e alinhe com 1,25: 40 centésimos − 25 centésimos = 15 centésimos; 5 − 1 = 4 inteiros → 4,15.'
         },
@@ -638,7 +638,7 @@ document.addEventListener('DOMContentLoaded', () => {
             modo: 'teclado',
             quadroHTML: `3,5 − ${fracaoHTML(3, 4)} − 1,2`,
             respostaCorreta: 1.55,
-            enunciado: 'Desafio Final! Uma fita tinha <strong>3,5 metros</strong>. Foram cortados <strong>3/4 de metro</strong> (0,75 m) e depois mais <strong>1,2 metro</strong>. Quantos metros restaram?',
+            enunciado: 'Desafio Final! Uma fita tinha <strong>3,5 metros</strong>. Foram cortados <strong>3/4 de metro</strong> e depois mais <strong>1,2 metro</strong>. Quantos metros restaram?',
             explicacaoAcerto: 'Parabéns! 3,50 − 0,75 = 2,75, e 2,75 − 1,20 = 1,55 metro! Você concluiu todas as 20 questões do Módulo 5!',
             dicaErro: 'Iguale para duas casas decimais: 3/4 = 0,75; 3,5 = 3,50; 1,2 = 1,20. Primeiro: 3,50 − 0,75 = 2,75. Depois: 2,75 − 1,20 = 1,55.'
         }

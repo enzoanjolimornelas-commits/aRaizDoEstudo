@@ -969,7 +969,7 @@ document.addEventListener('DOMContentLoaded', () => {
             categoria: 'Multiplicação no Dia a Dia',
             modo: 'teclado',
             respostaCorreta: 48,
-            enunciado: 'Uma escola recebeu <strong>6 caixas</strong> com <strong>8 lápis</strong> em cada uma. Quantos lápis chegaram ao todo (<strong>6 × 8</strong>)?',
+            enunciado: 'Uma escola recebeu <strong>6 caixas</strong> com <strong>8 lápis</strong> em cada uma. Quantos lápis chegaram ao todo?',
             explicacaoAcerto: 'Muito bem! 6 × 8 = 48 lápis.',
             dicaErro: 'Pense em 6 grupos de 8: 8 + 8 + 8 + 8 + 8 + 8 = 48.'
         },
@@ -1073,7 +1073,7 @@ document.addEventListener('DOMContentLoaded', () => {
             categoria: 'Divisão no Teclado',
             modo: 'teclado',
             respostaCorreta: 7,
-            enunciado: 'Repartindo <strong>35 moedas</strong> igualmente entre <strong>5 pessoas</strong>, quantas moedas cada uma recebe (<strong>35 ÷ 5</strong>)?',
+            enunciado: 'Repartindo <strong>35 moedas</strong> igualmente entre <strong>5 pessoas</strong>, quantas moedas cada uma recebe?',
             explicacaoAcerto: 'Correto! 35 ÷ 5 = 7, porque 5 × 7 = 35.',
             dicaErro: 'Pense na multiplicação: qual número vezes 5 dá 35? Conte de 5 em 5: 5, 10, 15, 20, 25, 30, 35. Foram 7 vezes.'
         },
@@ -1082,7 +1082,7 @@ document.addEventListener('DOMContentLoaded', () => {
             categoria: 'Divisão no Teclado',
             modo: 'teclado',
             respostaCorreta: 6,
-            enunciado: 'Quantos grupos de <strong>8 estrelas</strong> cabem em <strong>48 estrelas</strong> (<strong>48 ÷ 8</strong>)?',
+            enunciado: 'Quantos grupos de <strong>8 estrelas</strong> cabem em <strong>48 estrelas</strong>?',
             explicacaoAcerto: 'Muito bem! 48 ÷ 8 = 6 grupos, porque 6 × 8 = 48.',
             dicaErro: 'Conte de 8 em 8 até chegar a 48: 8, 16, 24, 32, 40, 48. São 6 grupos.'
         },
